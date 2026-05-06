@@ -69,7 +69,8 @@
                     a && typeof a.ts === 'string' &&
                     Number.isFinite(a.level) &&
                     Number.isFinite(a.speed) &&
-                    Number.isFinite(a.accuracy)
+                    Number.isFinite(a.accuracy) &&
+                    a.speed <= 1000
                 );
             }
 
