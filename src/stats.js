@@ -10,6 +10,7 @@
         { name: 'Master',     minSpeed: 190, minAcc: 97, color: '#a78bfa' },
         { name: 'Grandmaster',minSpeed: 220, minAcc: 98, color: '#f43f5e' },
     ];
+
     function calcScore(speed, accuracy) {
         return Math.round(speed * Math.pow(accuracy / 100, 2));
     }
@@ -28,10 +29,22 @@
         return reached;
     }
 
+    // Returns position (%) on the skill bar proportional to speed within its tier segment.
+    function markerPos(speed, ti) {
+        const n = TIERS.length;
+        const segW = 100 / n;
+        if (ti < 0) return 0;
+        const lo = TIERS[ti].minSpeed;
+        const hi = ti < n - 1 ? TIERS[ti + 1].minSpeed : lo + 30;
+        const frac = Math.min((speed - lo) / (hi - lo), 1);
+        return segW * ti + segW * frac;
+    }
+
     function renderSkillScale(container, attempts) {
         if (!container) return;
 
-        const last = attempts.length ? attempts[attempts.length - 1] : null;
+        const valid = attempts.filter(a => a.speed <= 1000);
+        const last = valid.length ? valid[valid.length - 1] : null;
         const ti = last ? tierIndex(last.speed, last.accuracy) : -1;
 
         const n = TIERS.length;
@@ -48,17 +61,24 @@
 
         let markerHtml = '';
         if (last) {
-            const pos = ti >= 0
-                ? segW * ti + segW / 2
-                : 0;
-            const label = ti >= 0
-                ? TIERS[ti].name
-                : 'Onder Novice';
+            const pos = markerPos(last.speed, ti);
             markerHtml = `
                 <div class="ss-marker" style="left:${pos}%">
-                    <div class="ss-marker-bubble">${last.speed} APM · ${last.accuracy}%</div>
-                    <div class="ss-marker-pin"></div>
+                    <div class="ss-marker-label">${last.speed} APM · ${last.accuracy}%</div>
+                    <div class="ss-marker-arrow">▲</div>
                 </div>`;
+
+            // Personal best marker — only when the last attempt is not already the best
+            const best = valid.reduce((b, a) => a.speed > b.speed ? a : b, valid[0]);
+            if (best.speed > last.speed) {
+                const bestTi = tierIndex(best.speed, best.accuracy);
+                const bestPos = markerPos(best.speed, bestTi);
+                markerHtml += `
+                <div class="ss-marker ss-marker-best" style="left:${bestPos}%">
+                    <div class="ss-marker-label">PB: ${best.speed} APM</div>
+                    <div class="ss-marker-arrow">▲</div>
+                </div>`;
+            }
         }
 
         const noAttempt = !last ? '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>' : '';
@@ -71,6 +91,45 @@
             ${noAttempt}`;
     }
 
+    function renderSpeedChart(container, attempts, levelIndex) {
+        if (!container) return;
+        const pts = attempts
+            .filter(a => a.level === levelIndex)
+            .slice(-10);
+
+        if (pts.length < 2) {
+            container.innerHTML = '';
+            return;
+        }
+
+        const W = 300, H = 60, PAD = 6;
+        const speeds = pts.map(a => a.speed);
+        const minS = Math.min(...speeds);
+        const maxS = Math.max(...speeds);
+        const range = maxS - minS || 1;
+
+        const x = i => PAD + (i / (pts.length - 1)) * (W - PAD * 2);
+        const y = s => PAD + (1 - (s - minS) / range) * (H - PAD * 2);
+
+        const points = pts.map((a, i) => `${x(i)},${y(a.speed)}`).join(' ');
+        const dots = pts.map((a, i) => `<circle class="chart-dot" cx="${x(i)}" cy="${y(a.speed)}" r="3"/>`).join('');
+
+        container.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                <polyline class="chart-line" points="${points}"/>
+                ${dots}
+            </svg>`;
+    }
+
+    function getTrend(levelIndex, attempts) {
+        const lvl = attempts.filter(a => a.level === levelIndex);
+        if (lvl.length < 2) return null;
+        const last2 = lvl.slice(-2);
+        if (last2[1].speed > last2[0].speed) return 'up';
+        if (last2[1].speed < last2[0].speed) return 'down';
+        return null;
+    }
+
     function createStats(elements, state) {
         function updateDisplay() {
             const attempts = state.attempts || [];
@@ -78,6 +137,8 @@
 
             if (attempts.length === 0) {
                 elements.statsGrid.innerHTML = '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>';
+                renderSkillScale(elements.skillScale, attempts);
+                renderSpeedChart(elements.speedChart, attempts, state.currentLevel);
                 return;
             }
 
@@ -119,10 +180,11 @@
                     </div>`;
             }
             renderSkillScale(elements.skillScale, attempts);
+            renderSpeedChart(elements.speedChart, attempts, index);
         }
 
         return { updateDisplay, calcScore };
     }
 
-    app.stats = { createStats, calcScore };
+    app.stats = { createStats, calcScore, getTrend };
 })();

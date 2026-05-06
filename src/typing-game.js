@@ -111,6 +111,12 @@
             elements.accuracy.textContent = `${accuracy}%`;
             elements.progressBar.style.width = Math.min((typedText.length / exerciseText.length) * 100, 100) + '%';
 
+            if (elements.speedTrend) {
+                const trend = app.stats.getTrend(state.currentLevel, state.attempts || []);
+                elements.speedTrend.textContent = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '';
+                elements.speedTrend.className = trend ? `trend-${trend}` : '';
+            }
+
             return { charsPerMinute, accuracy };
         }
 

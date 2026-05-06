@@ -32,7 +32,9 @@
             cursorPosTotal: byId('cursor-pos-total') || document.createElement('span'),
             cursorPosCurrent: byId('cursor-pos-current') || document.createElement('span'),
             statsGrid: byId('stats-grid'),
-            skillScale: byId('skill-scale')
+            skillScale: byId('skill-scale'),
+            speedChart: byId('speed-chart'),
+            speedTrend: byId('speed-trend')
         };
 
         app.profiles.createProfileWidget();

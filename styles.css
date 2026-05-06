@@ -126,6 +126,36 @@ h1 {
     margin-top: 5px;
 }
 
+#speed-trend {
+    font-size: 16px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.trend-up   { color: #22c55e; }
+.trend-down { color: #ef4444; }
+
+#speed-chart {
+    margin-bottom: 16px;
+}
+
+#speed-chart svg {
+    width: 100%;
+    height: 60px;
+    display: block;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #667eea;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.chart-dot {
+    fill: #667eea;
+}
+
 .exercise-section {
     background: #f9f9f9;
     border: 2px solid #e0e0e0;
@@ -421,15 +451,13 @@ button {
     pointer-events: none;
 }
 
-.ss-marker-pin {
-    width: 0;
-    height: 0;
-    border-left: 7px solid transparent;
-    border-right: 7px solid transparent;
-    border-bottom: 10px solid #1e293b;
+.ss-marker-arrow {
+    font-size: 16px;
+    line-height: 1;
+    color: #1e293b;
 }
 
-.ss-marker-bubble {
+.ss-marker-label {
     background: #1e293b;
     color: #fff;
     font-size: 11px;
@@ -438,6 +466,15 @@ button {
     border-radius: 6px;
     white-space: nowrap;
     margin-bottom: 2px;
+}
+
+.ss-marker-best .ss-marker-arrow {
+    color: #64748b;
+}
+
+.ss-marker-best .ss-marker-label {
+    background: #64748b;
+    font-size: 10px;
 }
 
 .hs-formula {
