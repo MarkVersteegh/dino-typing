@@ -43,7 +43,7 @@
         const last     = levelValid.length ? levelValid[levelValid.length - 1] : null;
         const levelPB  = levelValid.length ? levelValid.reduce((b, a) => a.speed > b.speed ? a : b, levelValid[0]) : null;
 
-        const maxSpeed = overallPB.speed;
+        const maxSpeed = Math.max(250, overallPB.speed);
         const pct = s => (Math.min(s, maxSpeed) / maxSpeed * 100).toFixed(3);
         const ti = last ? tierIndex(last.speed, last.accuracy) : -1;
 
@@ -87,11 +87,11 @@
             </div>`;
         }
 
-        // Overall PB — always at right edge, unless current attempt IS the overall PB
+        // Overall PB — at proportional position, unless current attempt IS the overall PB
         if (overallPB.speed > lastSpeed) {
             const pbLevelName = app.config.levels[overallPB.level]?.name ?? '';
             markerHtml += `
-            <div class="ss-marker ss-marker-overall-pb" style="left:100%">
+            <div class="ss-marker ss-marker-overall-pb" style="left:${pct(overallPB.speed)}%">
                 <div class="ss-marker-label">PB: ${overallPB.speed} APM<span class="ss-marker-sublabel">${pbLevelName}</span></div>
                 <div class="ss-marker-arrow">▲</div>
             </div>`;
