@@ -29,66 +29,78 @@
         return reached;
     }
 
-    // Returns position (%) on the skill bar proportional to speed within its tier segment.
-    function markerPos(speed, ti) {
-        const n = TIERS.length;
-        const segW = 100 / n;
-        if (ti < 0) return 0;
-        const lo = TIERS[ti].minSpeed;
-        const hi = ti < n - 1 ? TIERS[ti + 1].minSpeed : lo + 30;
-        const frac = Math.min((speed - lo) / (hi - lo), 1);
-        return segW * ti + segW * frac;
-    }
-
-    function renderSkillScale(container, attempts) {
+    function renderSkillScale(container, attempts, levelIndex) {
         if (!container) return;
 
         const valid = attempts.filter(a => a.speed <= 1000);
-        const last = valid.length ? valid[valid.length - 1] : null;
-        const ti = last ? tierIndex(last.speed, last.accuracy) : -1;
-
-        const n = TIERS.length;
-        const segW = 100 / n;
-
-        const segments = TIERS.map((t, i) => {
-            const active = i === ti;
-            return `
-                <div class="ss-segment ${active ? 'ss-active' : ''}" style="background:${t.color}; opacity:${i > ti && ti >= 0 ? 0.35 : i <= ti ? 1 : 0.35}">
-                    <span class="ss-name">${t.name}</span>
-                    <span class="ss-thresh">${t.minSpeed} APM · ${t.minAcc}%</span>
-                </div>`;
-        }).join('');
-
-        let markerHtml = '';
-        if (last) {
-            const pos = markerPos(last.speed, ti);
-            markerHtml = `
-                <div class="ss-marker" style="left:${pos}%">
-                    <div class="ss-marker-label">${last.speed} APM · ${last.accuracy}%</div>
-                    <div class="ss-marker-arrow">▲</div>
-                </div>`;
-
-            // Personal best marker — only when the last attempt is not already the best
-            const best = valid.reduce((b, a) => a.speed > b.speed ? a : b, valid[0]);
-            if (best.speed > last.speed) {
-                const bestTi = tierIndex(best.speed, best.accuracy);
-                const bestPos = markerPos(best.speed, bestTi);
-                markerHtml += `
-                <div class="ss-marker ss-marker-best" style="left:${bestPos}%">
-                    <div class="ss-marker-label">PB: ${best.speed} APM</div>
-                    <div class="ss-marker-arrow">▲</div>
-                </div>`;
-            }
+        if (!valid.length) {
+            container.innerHTML = '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>';
+            return;
         }
 
-        const noAttempt = !last ? '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>' : '';
+        const overallPB = valid.reduce((b, a) => a.speed > b.speed ? a : b, valid[0]);
+        const levelValid = valid.filter(a => a.level === levelIndex);
+        const last     = levelValid.length ? levelValid[levelValid.length - 1] : null;
+        const levelPB  = levelValid.length ? levelValid.reduce((b, a) => a.speed > b.speed ? a : b, levelValid[0]) : null;
+
+        const maxSpeed = overallPB.speed;
+        const pct = s => (Math.min(s, maxSpeed) / maxSpeed * 100).toFixed(3);
+        const ti = last ? tierIndex(last.speed, last.accuracy) : -1;
+
+        // Pre-Bronze segment (0 → first tier threshold)
+        const preBronzeEnd = Math.min(TIERS[0].minSpeed, maxSpeed);
+        let segmentsHtml = `<div class="ss-segment ss-pre-tier" style="width:${pct(preBronzeEnd)}%">
+            <span class="ss-thresh">0</span>
+        </div>`;
+
+        for (let i = 0; i < TIERS.length; i++) {
+            const lo = TIERS[i].minSpeed;
+            if (lo >= maxSpeed) break;
+            const hi = i < TIERS.length - 1 ? TIERS[i + 1].minSpeed : maxSpeed;
+            const w = (pct(hi) - pct(lo)).toFixed(3);
+            const active = i === ti;
+            const opacity = i > ti && ti >= 0 ? 0.35 : i <= ti ? 1 : 0.35;
+            segmentsHtml += `<div class="ss-segment ${active ? 'ss-active' : ''}" style="width:${w}%; background:${TIERS[i].color}; opacity:${opacity}">
+                <span class="ss-name">${TIERS[i].name}</span>
+                <span class="ss-thresh">${TIERS[i].minSpeed}</span>
+            </div>`;
+        }
+
+        let markerHtml = '';
+
+        // Current attempt for this level
+        if (last) {
+            markerHtml += `
+            <div class="ss-marker" style="left:${pct(last.speed)}%">
+                <div class="ss-marker-label">${last.speed} APM · ${last.accuracy}%</div>
+                <div class="ss-marker-arrow">▲</div>
+            </div>`;
+        }
+
+        // Level PB — only when strictly better than current, and not equal to overall PB
+        const lastSpeed = last ? last.speed : -1;
+        if (levelPB && levelPB.speed > lastSpeed && levelPB.speed < overallPB.speed) {
+            markerHtml += `
+            <div class="ss-marker ss-marker-level-pb" style="left:${pct(levelPB.speed)}%">
+                <div class="ss-marker-label">PB niveau: ${levelPB.speed} APM</div>
+                <div class="ss-marker-arrow">▲</div>
+            </div>`;
+        }
+
+        // Overall PB — always at right edge, unless current attempt IS the overall PB
+        if (overallPB.speed > lastSpeed) {
+            markerHtml += `
+            <div class="ss-marker ss-marker-overall-pb" style="left:100%">
+                <div class="ss-marker-label">PB: ${overallPB.speed} APM</div>
+                <div class="ss-marker-arrow">▲</div>
+            </div>`;
+        }
 
         container.innerHTML = `
             <div class="ss-wrap">
-                <div class="ss-bar">${segments}</div>
+                <div class="ss-bar">${segmentsHtml}</div>
                 ${markerHtml}
-            </div>
-            ${noAttempt}`;
+            </div>`;
     }
 
     function renderSpeedChart(container, attempts, levelIndex) {
@@ -137,7 +149,7 @@
 
             if (attempts.length === 0) {
                 elements.statsGrid.innerHTML = '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>';
-                renderSkillScale(elements.skillScale, attempts);
+                renderSkillScale(elements.skillScale, attempts, state.currentLevel);
                 renderSpeedChart(elements.speedChart, attempts, state.currentLevel);
                 return;
             }
@@ -179,7 +191,7 @@
                         </table>
                     </div>`;
             }
-            renderSkillScale(elements.skillScale, attempts);
+            renderSkillScale(elements.skillScale, attempts, state.currentLevel);
             renderSpeedChart(elements.speedChart, attempts, index);
         }
 

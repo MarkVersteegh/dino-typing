@@ -413,13 +413,19 @@ button {
 }
 
 .ss-segment {
-    flex: 1;
+    flex: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
+    overflow: hidden;
+    min-width: 0;
     transition: opacity 0.2s;
+}
+
+.ss-pre-tier {
+    background: #cbd5e1;
 }
 
 .ss-segment.ss-active {
@@ -468,12 +474,21 @@ button {
     margin-bottom: 2px;
 }
 
-.ss-marker-best .ss-marker-arrow {
+.ss-marker-level-pb .ss-marker-arrow {
     color: #64748b;
 }
 
-.ss-marker-best .ss-marker-label {
+.ss-marker-level-pb .ss-marker-label {
     background: #64748b;
+    font-size: 10px;
+}
+
+.ss-marker-overall-pb .ss-marker-arrow {
+    color: #d97706;
+}
+
+.ss-marker-overall-pb .ss-marker-label {
+    background: #d97706;
     font-size: 10px;
 }
 
