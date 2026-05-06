@@ -89,9 +89,10 @@
 
         // Overall PB — always at right edge, unless current attempt IS the overall PB
         if (overallPB.speed > lastSpeed) {
+            const pbLevelName = app.config.levels[overallPB.level]?.name ?? '';
             markerHtml += `
             <div class="ss-marker ss-marker-overall-pb" style="left:100%">
-                <div class="ss-marker-label">PB: ${overallPB.speed} APM</div>
+                <div class="ss-marker-label">PB: ${overallPB.speed} APM<span class="ss-marker-sublabel">${pbLevelName}</span></div>
                 <div class="ss-marker-arrow">▲</div>
             </div>`;
         }

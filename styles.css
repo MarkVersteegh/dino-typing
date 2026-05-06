@@ -492,6 +492,20 @@ button {
     font-size: 10px;
 }
 
+.ss-marker-overall-pb {
+    pointer-events: auto;
+}
+
+.ss-marker-sublabel {
+    display: none;
+    margin-left: 6px;
+    opacity: 0.85;
+}
+
+.ss-marker-overall-pb:hover .ss-marker-sublabel {
+    display: inline;
+}
+
 .hs-formula {
     font-size: 12px;
     font-weight: 400;
