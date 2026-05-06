@@ -1,0 +1,1691 @@
+        {
+            id: 'acrocanthops',
+            name: 'Acrocanthops',
+            rarity: 'legendary',
+            unlockOrder: 87,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4650' },
+                { label: 'Damage', value: '1800' },
+                { label: 'Speed', value: '120' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'If this hybrid were a dog it would be bull terrier. Its lean and muscular body tapers down towards its hips, giving it maximum power when lunging forward.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('acrocanthops'), heroCandidates: heroCandidates('acrocanthops') },
+            external: jwaExternal('acrocanthops')
+        },
+        {
+            id: 'alankylosaurus',
+            name: 'Alankylosaurus',
+            rarity: 'legendary',
+            unlockOrder: 88,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1100' },
+                { label: 'Speed', value: '119' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Fusion of pterosaur and ankylosaurid DNA has given this flying hybrid uniquely strong defenses.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('alankylosaurus'), heroCandidates: heroCandidates('alankylosaurus') },
+            external: jwaExternal('alankylosaurus')
+        },
+        {
+            id: 'alloraptor',
+            name: 'Alloraptor',
+            rarity: 'legendary',
+            unlockOrder: 89,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '3300' },
+                { label: 'Damage', value: '1700' },
+                { label: 'Speed', value: '130' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '40%' },
+            ],
+            sections: {
+                description: 'A combination of problem-solving and stealth hunting skills makes this hybrid an unforgiving predator. The Alloraptor prefers to hunt alone, and normally targets smaller prey that can easily be transported back to its pack.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('alloraptor'), heroCandidates: heroCandidates('alloraptor') },
+            external: jwaExternal('alloraptor')
+        },
+        {
+            id: 'allosinosaurus',
+            name: 'Allosinosaurus',
+            rarity: 'legendary',
+            unlockOrder: 90,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1800' },
+                { label: 'Speed', value: '106' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '25%' },
+            ],
+            sections: {
+                description: 'Allosinosaurus is highly territorial. It can often be observed fighting for alpha position in herds, similar to a modern water buffalo. Geneticists believe the carnivore DNA spliced into this hybrid\'s genome amplified the Sinoceratops\' already territorial tendencies.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('allosinosaurus'), heroCandidates: heroCandidates('allosinosaurus') },
+            external: jwaExternal('allosinosaurus')
+        },
+        {
+            id: 'ankylodactylus',
+            name: 'Ankylodactylus',
+            rarity: 'legendary',
+            unlockOrder: 91,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '3150' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The flying forager Ankylodactylus can be found roosting in the high branches of trees or hunting for fruit and insects on the forest floor. The pigments of its armor change from orange to deep red depending on its diet.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('ankylodactylus'), heroCandidates: heroCandidates('ankylodactylus') },
+            external: jwaExternal('ankylodactylus')
+        },
+        {
+            id: 'ankylomoloch',
+            name: 'Ankylomoloch',
+            rarity: 'legendary',
+            unlockOrder: 92,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4050' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '118' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'The cranial dome of the Ankylomoloch is believed to be the strongest of any Jurassic World creature. This is because this dome must hold up not only against headbutts, but the powerful club of other Anklylosaurs!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('ankylomoloch'), heroCandidates: heroCandidates('ankylomoloch') },
+            external: jwaExternal('ankylomoloch')
+        },
+        {
+            id: 'ankyntrosaurus',
+            name: 'Ankyntrosaurus',
+            rarity: 'legendary',
+            unlockOrder: 93,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '109' },
+                { label: 'Armor', value: '40%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This heavily armored horned lizard is a gentle giant. Along with its defensive spikes, it inherited herd behavior from the Kentrosaurus. It grazes in groups larger than any other Ankylosaur.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('ankyntrosaurus'), heroCandidates: heroCandidates('ankyntrosaurus') },
+            external: jwaExternal('ankyntrosaurus')
+        },
+        {
+            id: 'aquicomilus',
+            name: 'Aquicomilus',
+            rarity: 'legendary',
+            unlockOrder: 94,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3650' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '130' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'With keen eyesight and an eerie, almost bird-like screech, Aquicomilus is a ghostly terrestrial predator of open plains and dense forests alike!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('aquicomilus'), heroCandidates: heroCandidates('aquicomilus') },
+            external: jwaExternal('aquicomilus')
+        },
+        {
+            id: 'aquisaurus',
+            name: 'Aquisaurus',
+            rarity: 'legendary',
+            unlockOrder: 95,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4000' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '122' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Aquisaurus diversifies its diet by using its horns to burrow for roots and tubers in addition to eating grass. These sharp instruments helps to protect against frontal attacks while keeping a lithe enough body to avoid predators\' attacks and flee if need be.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('aquisaurus'), heroCandidates: heroCandidates('aquisaurus') },
+            external: jwaExternal('aquisaurus')
+        },
+        {
+            id: 'arctalces',
+            name: 'Arctalces',
+            rarity: 'legendary',
+            unlockOrder: 96,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '3750' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '113' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The antlers of the Arctalces grow slowly, never reaching the impressive size of those of its hybrid parent Cervalces. Specialists believe this is because, unlike a herbivore, the Arctalces does not need these antlers for jousting or defense. It prefers to use its claws and sharp teeth in such moments!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('arctalces'), heroCandidates: heroCandidates('arctalces') },
+            external: jwaExternal('arctalces')
+        },
+        {
+            id: 'ardontosaurus',
+            name: 'Ardontosaurus',
+            rarity: 'legendary',
+            unlockOrder: 97,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '108' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'Some dinosaur trainers compare the Ardontosaurus to a gigantic marine iguana. This sauropod hybrid\'s long neck and narrow skull is expertly adapted to foraging on marsh grass and underwater weeds. The creature\'s sail also makes it an excellent sun-bather, allowing it to stay warmer while feeding longer than other creatures its size!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('ardontosaurus'), heroCandidates: heroCandidates('ardontosaurus') },
+            external: jwaExternal('ardontosaurus')
+        },
+        {
+            id: 'armbrusters_wolf',
+            name: 'Armbruster\'s Wolf',
+            rarity: 'legendary',
+            unlockOrder: 98,
+            stats: [
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'This ancient canine was an apex predator of the Pleistocene epoch. Specialists familiar with the creature have taken to shortening its \'Armbruster\' binomial to \'Aster.\' Meaning \'star\' in Greek, it\'s a fitting title for this night sky colored wolf!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('armbrusters_wolf'), heroCandidates: heroCandidates('armbrusters_wolf') },
+            external: jwaExternal('armbrusters_wolf')
+        },
+        {
+            id: 'bajatonodon',
+            name: 'Bajatonodon',
+            rarity: 'legendary',
+            unlockOrder: 99,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '106' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This superhybrid is known to pick up foliage in its long neck vertebrae by brushing against trees. Like the creatures it is fused from, the Bajatonodon is social, and will allow a variety of sauropoda and hadrosauridae creatures to eat from the foliage caught in its neck vertebrae.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('bajatonodon'), heroCandidates: heroCandidates('bajatonodon') },
+            external: jwaExternal('bajatonodon')
+        },
+        {
+            id: 'becklolyth',
+            name: 'Becklolyth',
+            rarity: 'legendary',
+            unlockOrder: 100,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '129' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'Becklolyth’s feathers aren’t just for show—they are a direct reflection of its social rank and development! Hatchlings and juveniles start with dull, sparse feathers, but as they mature, their plumage darkens and develops distinct coloration based on their standing within the group.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('becklolyth'), heroCandidates: heroCandidates('becklolyth') },
+            external: jwaExternal('becklolyth')
+        },
+        {
+            id: 'becklophosaurus',
+            name: 'Becklophosaurus',
+            rarity: 'legendary',
+            unlockOrder: 101,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1600' },
+                { label: 'Speed', value: '118' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Becklophosaurus has been observed stealing food from other predators using clever distractions. Some individuals have even been seen mimicking the calls of smaller dinosaurs, luring them into traps before striking.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('becklophosaurus'), heroCandidates: heroCandidates('becklophosaurus') },
+            external: jwaExternal('becklophosaurus')
+        },
+        {
+            id: 'carbotoceratops',
+            name: 'Carbotoceratops',
+            rarity: 'legendary',
+            unlockOrder: 102,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4350' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '104' },
+                { label: 'Armor', value: '50%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The fusion of the Carbonemys and the Nasutoceratops created what geneticists coined “The Most Unhuggable Turtle”. This hybrid uses her shell spikes defensively, and keeps them sharp by swimming between boulders.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('carbotoceratops'), heroCandidates: heroCandidates('carbotoceratops') },
+            external: jwaExternal('carbotoceratops')
+        },
+        {
+            id: 'carnotarkus',
+            name: 'Carnotarkus',
+            rarity: 'legendary',
+            unlockOrder: 103,
+            stats: [
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '110' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Though an herbivore, the carnivore DNA of this superhybrid makes it highly territorial.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('carnotarkus'), heroCandidates: heroCandidates('carnotarkus') },
+            external: jwaExternal('carnotarkus')
+        },
+        {
+            id: 'centroceratops',
+            name: 'Centroceratops',
+            rarity: 'legendary',
+            unlockOrder: 104,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4400' },
+                { label: 'Damage', value: '1350' },
+                { label: 'Speed', value: '110' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The bright spots on the Centroceratops serve as a warning to predators. While usually found on venomous creatures, this is yet another natural tool in this ceratopsid to dissuade predators. Small horns surround its crest to further dissuade predators from even trying to chase after it.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('centroceratops'), heroCandidates: heroCandidates('centroceratops') },
+            external: jwaExternal('centroceratops')
+        },
+        {
+            id: 'coelhaast',
+            name: 'Coelhaast',
+            rarity: 'legendary',
+            unlockOrder: 105,
+            stats: [
+                { label: 'HP', value: '3150' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '130' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Unlike its hybrid parent Coelurosauravus, the Coelhaast can not only glide on its wings, but also flap them to achieve true flight! It inherited this trait from the powerful Haast Eagle!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('coelhaast'), heroCandidates: heroCandidates('coelhaast') },
+            external: jwaExternal('coelhaast')
+        },
+        {
+            id: 'concakuisaurus',
+            name: 'Concakuisaurus',
+            rarity: 'legendary',
+            unlockOrder: 106,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Though the neck and chest of Concakuisaurus are quite strong, its jaws are relatively weak. This predator feeds by tearing off large chunks of meat and swallowing it whole.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('concakuisaurus'), heroCandidates: heroCandidates('concakuisaurus') },
+            external: jwaExternal('concakuisaurus')
+        },
+        {
+            id: 'dakotanops',
+            name: 'Dakotanops',
+            rarity: 'legendary',
+            unlockOrder: 107,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '131' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Look closely at Dakotanops’ feathers. They are thick and tightly linked together, creating an ultra-light weight protective covering. This hybrid molts once a year to replace feathers damaged by foes.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dakotanops'), heroCandidates: heroCandidates('dakotanops') },
+            external: jwaExternal('dakotanops')
+        },
+        {
+            id: 'darwezopteryx',
+            name: 'Darwezopteryx',
+            rarity: 'legendary',
+            unlockOrder: 108,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The powerful teeth of this pterosaur hybrid make it excellent at catching fish. They also offer a strong defense against attackers!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('darwezopteryx'), heroCandidates: heroCandidates('darwezopteryx') },
+            external: jwaExternal('darwezopteryx')
+        },
+        {
+            id: 'dilophoboa',
+            name: 'Dilophoboa',
+            rarity: 'legendary',
+            unlockOrder: 109,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1100' },
+                { label: 'Speed', value: '124' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Unlike the massive snake it was fused from, this carnivorous hybrid prefers to hunt on land instead of water. The Dilophoboa is a venomous constrictor. It can spit lethal poison at targets up to 50 feet away.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dilophoboa'), heroCandidates: heroCandidates('dilophoboa') },
+            external: jwaExternal('dilophoboa')
+        },
+        {
+            id: 'diloranosaurus',
+            name: 'Diloranosaurus',
+            rarity: 'legendary',
+            unlockOrder: 110,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '116' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The unique coloring of Diloranosaurus\'s frill and the added dimensions of its sail give this creature an intimidating edge against its enemies.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('diloranosaurus'), heroCandidates: heroCandidates('diloranosaurus') },
+            external: jwaExternal('diloranosaurus')
+        },
+        {
+            id: 'diplovenator',
+            name: 'Diplovenator',
+            rarity: 'legendary',
+            unlockOrder: 111,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4050' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '110' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The Diplovenator is a highly aggressive amphibian. This hybrid has been shown to use its strength to steal the burrows of other amphibious creatures.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('diplovenator'), heroCandidates: heroCandidates('diplovenator') },
+            external: jwaExternal('diplovenator')
+        },
+        {
+            id: 'dodocevia',
+            name: 'Dodocevia',
+            rarity: 'legendary',
+            unlockOrder: 112,
+            stats: [
+                { label: 'HP', value: '4050' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Don\'t let the lack of feathers fool you! This fearsome Dodo-hybrid is no plucked turkey. Its razor beak is even more adept at breaking through tough exteriors than its hybrid parent Inostrancevia\'s saber teeth.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dodocevia'), heroCandidates: heroCandidates('dodocevia') },
+            external: jwaExternal('dodocevia')
+        },
+        {
+            id: 'dracoceratops',
+            name: 'Dracoceratops',
+            rarity: 'legendary',
+            unlockOrder: 113,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '115' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Some experts compare the Dracoceratops to a bighorn sheep. The comparison suits the hybrid, since the combination of the Triceratops\' crest and the Dracorex\'s reinforced cranium give this creature an incredibly powerful ramming attack.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dracoceratops'), heroCandidates: heroCandidates('dracoceratops') },
+            external: jwaExternal('dracoceratops')
+        },
+        {
+            id: 'dreadactylus',
+            name: 'Dreadactylus',
+            rarity: 'legendary',
+            unlockOrder: 114,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '112' },
+                { label: 'Armor', value: '5%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The tiny Dreadactylus may not have the impressive size of its hybrid parent Dreadnoughtus, but they do seem to share some affinities! Flocks of Dreadactylus have been observed congregating in the air around massive Dreadnoughtus like plover birds on crocodiles!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dreadactylus'), heroCandidates: heroCandidates('dreadactylus') },
+            external: jwaExternal('dreadactylus')
+        },
+        {
+            id: 'dsungaia',
+            name: 'Dsungaia',
+            rarity: 'legendary',
+            unlockOrder: 115,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1050' },
+                { label: 'Speed', value: '117' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This mysterious hybrid is incredibly shy and likes to nest in small, secluded groups. Their haunting calls can be heard echoing for miles.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('dsungaia'), heroCandidates: heroCandidates('dsungaia') },
+            external: jwaExternal('dsungaia')
+        },
+        {
+            id: 'edaphocevia',
+            name: 'Edaphocevia',
+            rarity: 'legendary',
+            unlockOrder: 116,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4400' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Edaphocevia loosely means \'Glacier Base\'. The creatures fused to create this hybrid existed around 300 million years ago, during the Permian period. This period pre-dates all known Ice Ages, and so many fossils from it could be buried beneath glaciers.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('edaphocevia'), heroCandidates: heroCandidates('edaphocevia') },
+            external: jwaExternal('edaphocevia')
+        },
+        {
+            id: 'enteloceros',
+            name: 'Enteloceros',
+            rarity: 'legendary',
+            unlockOrder: 117,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Enteloceros travel in small groups, but also congregate in mega-herds for migration like Caribou. Specialists believe the antlers on the side of Enteloceros\' head help to collect the dinstinct musk of their herd-mates, helping all Enteloceros find their way to their companions within large groups!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('enteloceros'), heroCandidates: heroCandidates('enteloceros') },
+            external: jwaExternal('enteloceros')
+        },
+        {
+            id: 'entelomoth',
+            name: 'Entelomoth',
+            rarity: 'legendary',
+            unlockOrder: 118,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '121' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This omnivorous hybrid\'s acute hearing is the result of ear muscles inherited from both members of its fusion. The Entelomoth can rotate its ears 270 degrees and is able to pick up ultrasonic sounds.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('entelomoth'), heroCandidates: heroCandidates('entelomoth') },
+            external: jwaExternal('entelomoth')
+        },
+        {
+            id: 'eremoceros',
+            name: 'Eremoceros',
+            rarity: 'legendary',
+            unlockOrder: 119,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4100' },
+                { label: 'Damage', value: '1350' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Eremoceros loosely translates to “Wilderness Giant”. This hybrid is nocturnal, and the moss that grows between its fur disguises its natural scent, making it difficult for predators to track.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('eremoceros'), heroCandidates: heroCandidates('eremoceros') },
+            external: jwaExternal('eremoceros')
+        },
+        {
+            id: 'fukuimimus',
+            name: 'Fukuimimus',
+            rarity: 'legendary',
+            unlockOrder: 120,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '121' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'Fukuimimus means \'Fukui mimic,\' a fitting name for this hadrosaur hybrid in a feathered costume! Mostly grey-blue as hatchlings, the brilliant yellow colorations of the Fukuimimus develop as they mature.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('fukuimimus'), heroCandidates: heroCandidates('fukuimimus') },
+            external: jwaExternal('fukuimimus')
+        },
+        {
+            id: 'gigaspikasaur',
+            name: 'Gigaspikasaur',
+            rarity: 'legendary',
+            unlockOrder: 121,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4650' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '108' },
+                { label: 'Armor', value: '40%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The armor of the Gigaspikasaur is highly unique. While most of its body is no more protected than the average dinosaur, its layered spinal scutes and spikes make it resistant to attacks from above.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('gigaspikasaur'), heroCandidates: heroCandidates('gigaspikasaur') },
+            external: jwaExternal('gigaspikasaur')
+        },
+        {
+            id: 'glyptoceras',
+            name: 'Glyptoceras',
+            rarity: 'legendary',
+            unlockOrder: 122,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '3950' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '113' },
+                { label: 'Armor', value: '25%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Osteoderms like those of the Glyptodon cover the tail of this hybrid. Glyptoceras uses this armored tail to shake the earth in jousting displays and mark trees at the edge of herd territory!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('glyptoceras'), heroCandidates: heroCandidates('glyptoceras') },
+            external: jwaExternal('glyptoceras')
+        },
+        {
+            id: 'grylenken',
+            name: 'Grylenken',
+            rarity: 'legendary',
+            unlockOrder: 123,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '130' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '30%' },
+            ],
+            sections: {
+                description: 'DNA from two massive predators was fused in order to create this bird with a full set of teeth. Unlike most birds, Grylenken uses its teeth to slice up food before consumption. Its neck is also designed to withstand swallowing up to 70 lbs whole, and its feeding ritual involves tearing large aquatic prey into chunks before devouring. Grylenken’s taste for aquatic life comes from the crocodilian DN',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('grylenken'), heroCandidates: heroCandidates('grylenken') },
+            external: jwaExternal('grylenken')
+        },
+        {
+            id: 'indominus_rex',
+            name: 'Indominus Rex',
+            rarity: 'legendary',
+            unlockOrder: 124,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '111' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '30%' },
+            ],
+            sections: {
+                description: 'This intensely aggressive and intelligent hybrid stands 13 feet tall and measures 50 feet in length. It can communicate with raptors and cloak!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('indominus_rex'), heroCandidates: heroCandidates('indominus_rex') },
+            external: jwaExternal('indominus_rex')
+        },
+        {
+            id: 'indoraptor_gen_2',
+            name: 'Indoraptor Gen 2',
+            rarity: 'legendary',
+            unlockOrder: 125,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3900' },
+                { label: 'Damage', value: '1450' },
+                { label: 'Speed', value: '128' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'The source of the DNA used to create this GEN 2 is hinted at in her pigmentation. This creature’s light scales are reflective, and are used to blind her prey before devouring them.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('indoraptor_gen_2'), heroCandidates: heroCandidates('indoraptor_gen_2') },
+            external: jwaExternal('indoraptor_gen_2')
+        },
+        {
+            id: 'keratoporcus',
+            name: 'Keratoporcus',
+            rarity: 'legendary',
+            unlockOrder: 126,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '110' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Keratoporcus is a nightmarish Cenozoic hybrid that will eat almost anything. Its teeth are double the length of the creatures\' it was fused from, making it unable to completely shut its jaw. This condition forces this omnivore to swallow its meals in unchewed chunks.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('keratoporcus'), heroCandidates: heroCandidates('keratoporcus') },
+            external: jwaExternal('keratoporcus')
+        },
+        {
+            id: 'koolabourgiana',
+            name: 'Koolabourgiana',
+            rarity: 'legendary',
+            unlockOrder: 127,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4950' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '117' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This predatory pterosaur hybrid is known to some dinosaur trainers as the \'sky-dog.\' Others have compared it to a predatory flying fox! Its short, beakless snout makes it more dangerous in ground-based attacks than dives from the air.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('koolabourgiana'), heroCandidates: heroCandidates('koolabourgiana') },
+            external: jwaExternal('koolabourgiana')
+        },
+        {
+            id: 'lystrosuchus',
+            name: 'Lystrosuchus',
+            rarity: 'legendary',
+            unlockOrder: 128,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '3900' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '123' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'Mature Lystrosuchus resemble juvenile Ceratopsids, leading some groups of these creatures to even be adopted into Triceratops herds!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('lystrosuchus'), heroCandidates: heroCandidates('lystrosuchus') },
+            external: jwaExternal('lystrosuchus')
+        },
+        {
+            id: 'mammotherium',
+            name: 'Mammotherium',
+            rarity: 'legendary',
+            unlockOrder: 129,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '115' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This Cenozoic hybrid’s horn is situated lower than the Elasmotherium’s, allowing it to look forward while charging opponents. Mammotheriums rub their horns together to keep their horns sharp, and to show affection for each other.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('mammotherium'), heroCandidates: heroCandidates('mammotherium') },
+            external: jwaExternal('mammotherium')
+        },
+        {
+            id: 'megalosuchus',
+            name: 'Megalosuchus',
+            rarity: 'legendary',
+            unlockOrder: 130,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '116' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'If Gorgosuchus is a panther, Megalosuchus is a Siberian tiger wrapped in razor wire. This highly intelligent carnivore is lightning-quick and has a bite-force greater than a saltwater crocodile\'s. It has also been observed climbing trees and sheer rock faces aided by its powerful foreclaws.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('megalosuchus'), heroCandidates: heroCandidates('megalosuchus') },
+            external: jwaExternal('megalosuchus')
+        },
+        {
+            id: 'megamimus',
+            name: 'Megamimus',
+            rarity: 'legendary',
+            unlockOrder: 131,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4300' },
+                { label: 'Damage', value: '1700' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Megamimus inherits the speed and agility of its ancestor Procerathomimus, making it a powerful predator in its own right. Using this agility, it can draw in prey attempting to strike and flee only to inflict grievous wounds in turn.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('megamimus'), heroCandidates: heroCandidates('megamimus') },
+            external: jwaExternal('megamimus')
+        },
+        {
+            id: 'megistocurus',
+            name: 'Megistocurus',
+            rarity: 'legendary',
+            unlockOrder: 132,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '3750' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '115' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '30%' },
+            ],
+            sections: {
+                description: 'The hybrid Megistocurus is more playful and nurturing than its hybrid parent Megistotherium. This creature has even been observed by specialists rolling around in playful \'somersault\' behaviour with other pack members!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('megistocurus'), heroCandidates: heroCandidates('megistocurus') },
+            external: jwaExternal('megistocurus')
+        },
+        {
+            id: 'monkeydactyl',
+            name: 'Monkeydactyl',
+            rarity: 'legendary',
+            unlockOrder: 133,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4100' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'The Monkeydactyl is the only known pterosaur with opposable thumbs, making it a fantastic climber! These nimble flyers spend their days swooping between trees and gripping branches, using their claws to pluck insects or small fruits from high up.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('monkeydactyl'), heroCandidates: heroCandidates('monkeydactyl') },
+            external: jwaExternal('monkeydactyl')
+        },
+        {
+            id: 'monolometrodon',
+            name: 'Monolometrodon',
+            rarity: 'legendary',
+            unlockOrder: 134,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Monolometrodon has been observed performing significantly more complex display rituals than its sailed ancestor, Dimetrodon. This may be because the Monolophosaurus, Monolometrodon\'s other ancestor, evolved later than Dimetrodon and could have developed more nuanced social instincts. Further research is necessary.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('monolometrodon'), heroCandidates: heroCandidates('monolometrodon') },
+            external: jwaExternal('monolometrodon')
+        },
+        {
+            id: 'monomimus',
+            name: 'Monomimus',
+            rarity: 'legendary',
+            unlockOrder: 135,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3750' },
+                { label: 'Damage', value: '1350' },
+                { label: 'Speed', value: '131' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This swift hybrid is more aggressive than the Gallimimus it resembles. It can use its impressive cranial crest for communication and intimidation in battle.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('monomimus'), heroCandidates: heroCandidates('monomimus') },
+            external: jwaExternal('monomimus')
+        },
+        {
+            id: 'monostegotops',
+            name: 'Monostegotops',
+            rarity: 'legendary',
+            unlockOrder: 136,
+            stats: [
+                { label: 'HP', value: '4250' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '116' },
+                { label: 'Armor', value: '25%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This fusion of herbivore and predator genotypes is more aggressive than its purely herbivore relatives. Monostegotops uses its strong hind legs and horned shield to charge and pin enemies.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('monostegotops'), heroCandidates: heroCandidates('monostegotops') },
+            external: jwaExternal('monostegotops')
+        },
+        {
+            id: 'nanophosaurus',
+            name: 'Nanophosaurus',
+            rarity: 'legendary',
+            unlockOrder: 137,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4350' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '119' },
+                { label: 'Armor', value: '5%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The Nanophosaurus\' spinal fin may seem like an unwanted evolution at first glance, but it is covered in spines of considerable size, allowing it to fend off attackers passively. Its jaw retains its crushing force, only with more dense teeth enhancing its already powerful bite.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('nanophosaurus'), heroCandidates: heroCandidates('nanophosaurus') },
+            external: jwaExternal('nanophosaurus')
+        },
+        {
+            id: 'nodopatotitan',
+            name: 'Nodopatotitan',
+            rarity: 'legendary',
+            unlockOrder: 138,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '6150' },
+                { label: 'Damage', value: '1100' },
+                { label: 'Speed', value: '108' },
+                { label: 'Armor', value: '40%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The gigantic body of the Nodopatotitan has some unique traits. The longer, stronger tail granted by its Apatosaur ancestry gives it impeccable balance and surprising speed for a dinosaur so large.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('nodopatotitan'), heroCandidates: heroCandidates('nodopatotitan') },
+            external: jwaExternal('nodopatotitan')
+        },
+        {
+            id: 'ovilophomoloch',
+            name: 'Ovilophomoloch',
+            rarity: 'legendary',
+            unlockOrder: 139,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '3150' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '129' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'The fancifully feathered Ovilophomoloch does not headbutt for dominance like its hybrid parent Stygimoloch GEN 2. Instead, this vibrantly colored creature competes in synchronized dancing displays! That means the larger and brighter an Ovilophomoloch\'s feathers, the more authority it has within its brood!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('ovilophomoloch'), heroCandidates: heroCandidates('ovilophomoloch') },
+            external: jwaExternal('ovilophomoloch')
+        },
+        {
+            id: 'panthera_blytheae',
+            name: 'Panthera Blytheae',
+            rarity: 'legendary',
+            unlockOrder: 140,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3900' },
+                { label: 'Damage', value: '1550' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'This ancestor of the modern snow leopard lived in the mountains of Tibet roughly 6 million years ago! Cold-adaptations of this predator and its megafaunal prey perfectly suitied the later Pleistocene Ice Age, making Tibet a cradle of Pleistocene megafauna!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('panthera_blytheae'), heroCandidates: heroCandidates('panthera_blytheae') },
+            external: jwaExternal('panthera_blytheae')
+        },
+        {
+            id: 'paramoloch',
+            name: 'Paramoloch',
+            rarity: 'legendary',
+            unlockOrder: 141,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4600' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This fusion of the Parasaurolophus and Stygimoloch has a unique cranial crest that allows it to both headbutt and communicate with other creatures.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('paramoloch'), heroCandidates: heroCandidates('paramoloch') },
+            external: jwaExternal('paramoloch')
+        },
+        {
+            id: 'parasaurolophus_lux',
+            name: 'Parasaurolophus Lux',
+            rarity: 'legendary',
+            unlockOrder: 142,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4950' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '106' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The epithet “lux”, meaning light, was given to creatures who carry the luminosity trait. This trait can be difficult to detect from DNA samples, and so the most common way to distinguish a Parasaurolophus lux is to observe it at night.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('parasaurolophus_lux'), heroCandidates: heroCandidates('parasaurolophus_lux') },
+            external: jwaExternal('parasaurolophus_lux')
+        },
+        {
+            id: 'phorusaura',
+            name: 'Phorusaura',
+            rarity: 'legendary',
+            unlockOrder: 143,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3600' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '130' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Unlike its nurturing relative Maiasaura, this vicious bird would attempt to destroy the offspring of other Phorusaura to reduce competition within the flock.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('phorusaura'), heroCandidates: heroCandidates('phorusaura') },
+            external: jwaExternal('phorusaura')
+        },
+        {
+            id: 'poukaidei',
+            name: 'Poukaidei',
+            rarity: 'legendary',
+            unlockOrder: 144,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '4050' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '131' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This hybrid has claws on its wings, making it an even more effective bird of prey than the Haast Eagle. Poukaidei is also larger than the Haast Eagle, and can carry prey weighing up to 130 lbs in its talons.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('poukaidei'), heroCandidates: heroCandidates('poukaidei') },
+            external: jwaExternal('poukaidei')
+        },
+        {
+            id: 'pteraquetzal',
+            name: 'Pteraquetzal',
+            rarity: 'legendary',
+            unlockOrder: 145,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The long distance gliding speed of the massive Pteraquetzal is unrivaled. This allows the pterosaur to take long flights across the ocean in search of food and nesting grounds.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('pteraquetzal'), heroCandidates: heroCandidates('pteraquetzal') },
+            external: jwaExternal('pteraquetzal')
+        },
+        {
+            id: 'pyrosuchus',
+            name: 'Pyrosuchus',
+            rarity: 'legendary',
+            unlockOrder: 146,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4000' },
+                { label: 'Damage', value: '1350' },
+                { label: 'Speed', value: '126' },
+                { label: 'Armor', value: '20%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This bulky pyroraptor hybrid is adapted for hunting in both land and aquatic environments, and can even keep pace with the more slender Pyroraptor on the run!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('pyrosuchus'), heroCandidates: heroCandidates('pyrosuchus') },
+            external: jwaExternal('pyrosuchus')
+        },
+        {
+            id: 'pyrritator',
+            name: 'Pyrritator',
+            rarity: 'legendary',
+            unlockOrder: 147,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '2550' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '129' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'The sleek and vicous Pyrritator combines the intelligence of the Pyroraptor with the aggressiveness of the Spinosaur order.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('pyrritator'), heroCandidates: heroCandidates('pyrritator') },
+            external: jwaExternal('pyrritator')
+        },
+        {
+            id: 'rajakylosaurus',
+            name: 'Rajakylosaurus',
+            rarity: 'legendary',
+            unlockOrder: 148,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4550' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '107' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'Heavily armored predators are rare in the natural world because the weight of their protection slows them down. Instead of chasing down prey, Rajakylosaurus uses its bulk to muscle other predators off of fresh kills.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('rajakylosaurus'), heroCandidates: heroCandidates('rajakylosaurus') },
+            external: jwaExternal('rajakylosaurus')
+        },
+        {
+            id: 'rajatholus',
+            name: 'Rajatholus',
+            rarity: 'legendary',
+            unlockOrder: 149,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '111' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '25%' },
+            ],
+            sections: {
+                description: 'The combination of a Rajasaurus and a Sphaerotholus led to the emergence of this new species! It combines the ferocity of the former with the distinctive skull of the latter. A terrible creature indeed!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('rajatholus'), heroCandidates: heroCandidates('rajatholus') },
+            external: jwaExternal('rajatholus')
+        },
+        {
+            id: 'rinchicyon',
+            name: 'Rinchicyon',
+            rarity: 'legendary',
+            unlockOrder: 150,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '3900' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '129' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '25%' },
+            ],
+            sections: {
+                description: 'Ever heard of a wolf in sheep\'s clothing? The tricky predatory Rinchicyon uses its resemblance to its hybrid parent Rinchenia to infiltrate their flocks and prey upon weaker specimens! Fortunately Rinchenia can still outrun this dastardly hybrid!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('rinchicyon'), heroCandidates: heroCandidates('rinchicyon') },
+            external: jwaExternal('rinchicyon')
+        },
+        {
+            id: 'sarcosaurus',
+            name: 'Sarcosaurus',
+            rarity: 'legendary',
+            unlockOrder: 151,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3700' },
+                { label: 'Damage', value: '1500' },
+                { label: 'Speed', value: '128' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'The Sarcosaurus, whose name means \'Meat lizard\', embodies the natural evolution towards the large carnivores of the Cretaceous period. Larger than its ancestors, it already possesses all the attributes of the perfect predator, with its jaw filled with sharp teeth and its muscular hind legs that enable it to swiftly pounce on its prey.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('sarcosaurus'), heroCandidates: heroCandidates('sarcosaurus') },
+            external: jwaExternal('sarcosaurus')
+        },
+        {
+            id: 'scorpius_rex',
+            name: 'Scorpios Rex',
+            rarity: 'legendary',
+            unlockOrder: 152,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '3750' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '117' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'This vicious hybrid takes the name \'Scorpios\' from the venomous quills she sports on her tail. The Scorpios rex can eject these quills at will, spraying them in all directions when she goes in for the attack!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('scorpius_rex'), heroCandidates: heroCandidates('scorpius_rex') },
+            external: jwaExternal('scorpius_rex')
+        },
+        {
+            id: 'scutophicyon',
+            name: 'Scutophicyon',
+            rarity: 'legendary',
+            unlockOrder: 153,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '4050' },
+                { label: 'Damage', value: '1350' },
+                { label: 'Speed', value: '118' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '25%' },
+            ],
+            sections: {
+                description: 'The powerful forelegs of this hybrid make it a swift runner with a very unique set of tracks! These forelegs also make Scutophicyon a great digger, a skill that comes in handy when burrowing after evasive prey or fashioning dens for overnight lodging.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('scutophicyon'), heroCandidates: heroCandidates('scutophicyon') },
+            external: jwaExternal('scutophicyon')
+        },
+        {
+            id: 'segnoraptor',
+            name: 'Segnoraptor',
+            rarity: 'legendary',
+            unlockOrder: 154,
+            stats: [
+                { label: 'HP', value: '3300' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '134' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'These large terrestrial hybrids have seasonal flocking behaviors much like modern ostriches! Depending on the time of year, you can find them alone, in small groups, or in groups of up to 100!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('segnoraptor'), heroCandidates: heroCandidates('segnoraptor') },
+            external: jwaExternal('segnoraptor')
+        },
+        {
+            id: 'shantunrax',
+            name: 'Shantunrax',
+            rarity: 'legendary',
+            unlockOrder: 155,
+            stats: [
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '115' },
+                { label: 'Armor', value: '25%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'A mixture of the living citadel, Animantarx, and the largest hadrosaur ever found, the Shantunrax is just as large as its ancestor while adding dorsal plates with spines to ensure predators think twice about feeding on it. The real surprise is how agile it is, as the Shantunrax can reposition itself and use its considerable weight and spikes to fend off attackers.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('shantunrax'), heroCandidates: heroCandidates('shantunrax') },
+            external: jwaExternal('shantunrax')
+        },
+        {
+            id: 'sinokotaraptor',
+            name: 'Sinokotaraptor',
+            rarity: 'legendary',
+            unlockOrder: 156,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3300' },
+                { label: 'Damage', value: '1200' },
+                { label: 'Speed', value: '128' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '10%' },
+            ],
+            sections: {
+                description: 'The Sinokotaraptor is an excellent climber. Though far too heavy for flight, the feathers of the Sinokotaraptor\'s forelimbs help it keep its balance when pinning down prey in the trees!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('sinokotaraptor'), heroCandidates: heroCandidates('sinokotaraptor') },
+            external: jwaExternal('sinokotaraptor')
+        },
+        {
+            id: 'skoolasaurus',
+            name: 'Skoolasaurus',
+            rarity: 'legendary',
+            unlockOrder: 157,
+            stats: [
+                { label: 'Class', value: 'Cunning Resilient' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1100' },
+                { label: 'Speed', value: '124' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'Skoolasaurus bears the body shape of the Koolasuchus but the heavy armor of its other progenitor, Scolosaurus. This creature likes to make its home by burrowing deep into soft dirt and mud, lining the entrance with rocks that help it camouflage.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('skoolasaurus'), heroCandidates: heroCandidates('skoolasaurus') },
+            external: jwaExternal('skoolasaurus')
+        },
+        {
+            id: 'skorpiodactylus',
+            name: 'Skorpiodactylus',
+            rarity: 'legendary',
+            unlockOrder: 158,
+            stats: [
+                { label: 'HP', value: '3900' },
+                { label: 'Damage', value: '1300' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'Combining the ferocity of the Skorpiovenator with the agility of the Dimodactylus, the Skorpiodactylus is much more dangerous than its two parents! It is capable of swooping down on its prey at an immense speed and tearing it apart before it can react!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('skorpiodactylus'), heroCandidates: heroCandidates('skorpiodactylus') },
+            external: jwaExternal('skorpiodactylus')
+        },
+        {
+            id: 'smilocephalosaurus',
+            name: 'Smilocephalosaurus',
+            rarity: 'legendary',
+            unlockOrder: 159,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3750' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This fusion of the Smilodon and Pachycephalosaurus has been known to butt heads with members of its family group, just like its famous hybrid ancestor.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('smilocephalosaurus'), heroCandidates: heroCandidates('smilocephalosaurus') },
+            external: jwaExternal('smilocephalosaurus')
+        },
+        {
+            id: 'spinoceratops',
+            name: 'Spinoceratops',
+            rarity: 'legendary',
+            unlockOrder: 160,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '5100' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '118' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The peaceful Spinoceratops is actually an omnivore, feeding on plants as well as fish, just like the piscivorous Spinosaurus!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('spinoceratops'), heroCandidates: heroCandidates('spinoceratops') },
+            external: jwaExternal('spinoceratops')
+        },
+        {
+            id: 'spinonyx',
+            name: 'Spinonyx',
+            rarity: 'legendary',
+            unlockOrder: 161,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '124' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This fusion of the Baryonyx GEN 2 and the Spinosaurus GEN 2 developed unique mottled red and purple coloring that darkens as it matures. With thicker skin and a more powerful set of jaws than either of its hybrid parents, the Spinonyx is a very dangerous Spinosaur!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('spinonyx'), heroCandidates: heroCandidates('spinonyx') },
+            external: jwaExternal('spinonyx')
+        },
+        {
+            id: 'spinotasuchus',
+            name: 'Spinotasuchus',
+            rarity: 'legendary',
+            unlockOrder: 162,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4250' },
+                { label: 'Damage', value: '1150' },
+                { label: 'Speed', value: '129' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'This fusion of the Spinotahraptor and Kaprosuchus is a highly intelligent fisherman! Its genetic enhancement with water-dwelling creatures makes this dinosaur very comfortable hunting in marshes and pools.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('spinotasuchus'), heroCandidates: heroCandidates('spinotasuchus') },
+            external: jwaExternal('spinotasuchus')
+        },
+        {
+            id: 'stegodeus',
+            name: 'Stegodeus',
+            rarity: 'legendary',
+            unlockOrder: 163,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '5100' },
+                { label: 'Damage', value: '1100' },
+                { label: 'Speed', value: '107' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The most powerful of all Stegosaurs, this Superhybrid\'s name means roofed god.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('stegodeus'), heroCandidates: heroCandidates('stegodeus') },
+            external: jwaExternal('stegodeus')
+        },
+        {
+            id: 'tarbognathus',
+            name: 'Tarbognathus',
+            rarity: 'legendary',
+            unlockOrder: 164,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '3000' },
+                { label: 'Damage', value: '1450' },
+                { label: 'Speed', value: '123' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '30%' },
+            ],
+            sections: {
+                description: 'Each flock of Tarbognathus, no matter its size, will sport only one specimen with an orange-scaled cranium. The development indicates this particular creature is the flock\'s Alpha.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('tarbognathus'), heroCandidates: heroCandidates('tarbognathus') },
+            external: jwaExternal('tarbognathus')
+        },
+        {
+            id: 'thylaconyx',
+            name: 'Thylaconyx',
+            rarity: 'legendary',
+            unlockOrder: 165,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4800' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '122' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '25%' },
+            ],
+            sections: {
+                description: 'The dorsal stripes and sandy tone of this mammalian-reptile hybrid make it excellently camouflaged for its preferred grassland habitats.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('thylaconyx'), heroCandidates: heroCandidates('thylaconyx') },
+            external: jwaExternal('thylaconyx')
+        },
+        {
+            id: 'titanotor',
+            name: 'Titanotor',
+            rarity: 'legendary',
+            unlockOrder: 166,
+            stats: [
+                { label: 'Class', value: 'Fierce Resilient' },
+                { label: 'HP', value: '5100' },
+                { label: 'Damage', value: '1600' },
+                { label: 'Speed', value: '102' },
+                { label: 'Armor', value: '30%' },
+                { label: 'Critical', value: '15%' },
+            ],
+            sections: {
+                description: 'This fusion of Titanosaurus and Giganotosaurus DNA is one of few carnivorous sauropod hybrids! Like modern giraffes, this dinosaur has been observed challenging others of its species in neck clashes!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('titanotor'), heroCandidates: heroCandidates('titanotor') },
+            external: jwaExternal('titanotor')
+        },
+        {
+            id: 'tragodistis',
+            name: 'Tragodistis',
+            rarity: 'legendary',
+            unlockOrder: 167,
+            stats: [
+                { label: 'Class', value: 'Resilient' },
+                { label: 'HP', value: '4500' },
+                { label: 'Damage', value: '1000' },
+                { label: 'Speed', value: '105' },
+                { label: 'Armor', value: '40%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'Like some modern birds, every infant Tragodistis has a unique call that distinguishes it from all others of its species. This is helpful, considering the large groups this dinosaur naturally nests in!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('tragodistis'), heroCandidates: heroCandidates('tragodistis') },
+            external: jwaExternal('tragodistis')
+        },
+        {
+            id: 'tryostronix',
+            name: 'Tryostronix',
+            rarity: 'legendary',
+            unlockOrder: 168,
+            stats: [
+                { label: 'Class', value: 'Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '125' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '20%' },
+            ],
+            sections: {
+                description: 'An expert at disabling the defenses of its prey with its speed and strength, the Tryostronix is a highly advantageous hunter.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('tryostronix'), heroCandidates: heroCandidates('tryostronix') },
+            external: jwaExternal('tryostronix')
+        },
+        {
+            id: 'tsintamoth',
+            name: 'Tsintamoth',
+            rarity: 'legendary',
+            unlockOrder: 169,
+            stats: [
+                { label: 'HP', value: '4950' },
+                { label: 'Damage', value: '1250' },
+                { label: 'Speed', value: '113' },
+                { label: 'Armor', value: '10%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The Tsintamoth inherited its large cranial crest from its hybrid parent Tsintaosaurus. This crest gives the Tsintamoth\'s trumpeting calls a unique range of pitches that confuse other pachiderms. Members of the same Tsintamoth herd, however, can recognize these calls from miles away!',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('tsintamoth'), heroCandidates: heroCandidates('tsintamoth') },
+            external: jwaExternal('tsintamoth')
+        },
+        {
+            id: 'tyrannolophosaur',
+            name: 'Tyrannolophosaur',
+            rarity: 'legendary',
+            unlockOrder: 170,
+            stats: [
+                { label: 'Class', value: 'Cunning Fierce' },
+                { label: 'HP', value: '4200' },
+                { label: 'Damage', value: '1700' },
+                { label: 'Speed', value: '110' },
+                { label: 'Armor', value: '0%' },
+                { label: 'Critical', value: '30%' },
+            ],
+            sections: {
+                description: 'The Tyrannolophosaur\'s lighter frame is better built for running than the T. rex. Its smaller head and shorter neck also allow for more agility while hunting when compared to other large theropods. Given its stalking prowess, many have compared this predatory hybrid to the Persian leopard.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('tyrannolophosaur'), heroCandidates: heroCandidates('tyrannolophosaur') },
+            external: jwaExternal('tyrannolophosaur')
+        },
+        {
+            id: 'utasinoraptor',
+            name: 'Utasinoraptor',
+            rarity: 'legendary',
+            unlockOrder: 171,
+            stats: [
+                { label: 'Class', value: 'Cunning' },
+                { label: 'HP', value: '3000' },
+                { label: 'Damage', value: '1400' },
+                { label: 'Speed', value: '127' },
+                { label: 'Armor', value: '15%' },
+                { label: 'Critical', value: '5%' },
+            ],
+            sections: {
+                description: 'The herbivorous DNA of the Sinoceratops does nothing to quell the savagery of this hybrid. Stockier in build than the Pyroraptor, the Utasinoraptor is as good a hunter as it is a scavenger.',
+                discovery: 'Hybrid creature created in Jurassic World Alive (Ludia/Jam City). Components: see paleoDinoDbUrl.'
+            },
+            images: { card: jwaCard('utasinoraptor'), heroCandidates: heroCandidates('utasinoraptor') },
+            external: jwaExternal('utasinoraptor')
+        },

@@ -15,6 +15,11 @@
         dinosaurPicturesUrl: `https://dinosaurpictures.org/${name.replace(/\s+/g, '-')}-pictures`,
         paleoDinoDbUrl: `https://www.paleo.gg/games/jurassic-world-evolution/dino-db/${id}`
     });
+    const jwaCard = (slug) => `data/images/cards/${slug}.png`;
+    const jwaExternal = (slug) => ({
+        dinosaurPicturesUrl: '',
+        paleoDinoDbUrl: `https://www.paleo.gg/games/jurassic-world-alive/dinodex/${slug}`
+    });
 
     window.DINO_DB = [
         {
@@ -2035,7 +2040,7 @@
         {
             id: 'ceratosaurus',
             name: 'Ceratosaurus',
-            rarity: 'unique',
+            rarity: 'legendary',
             unlockOrder: 83,
             stats: [
                 { label: 'Diet', value: 'Carnivore, Live Prey' },
@@ -2104,7 +2109,7 @@
         {
             id: 'nomingia',
             name: 'Nomingia',
-            rarity: 'unique',
+            rarity: 'legendary',
             unlockOrder: 86,
             stats: [
                 { label: 'Diet', value: 'Omnivore' },

@@ -76,6 +76,7 @@ BLOCKED_IDS = {"other-featured", "prefetch"}
 class Dino:
     id: str
     name: str
+    hybrid: bool = False
 
     @property
     def dinosaur_pictures_url(self) -> str:
@@ -168,11 +169,97 @@ DINOS = [
     Dino("rinchenia", "Rinchenia"),
     Dino("sonorasaurus", "Sonorasaurus"),
     Dino("scelidosaurus", "Scelidosaurus"),
-    # Unique / Legendary (real genera)
+    # Legendary (real genera)
     Dino("ceratosaurus", "Ceratosaurus"),
     Dino("graciliraptor", "Graciliraptor"),
     Dino("nyctosaurus", "Nyctosaurus"),
     Dino("nomingia", "Nomingia"),
+    # Legendary (JWA hybrids)
+    Dino("acrocanthops", "Acrocanthops", hybrid=True),
+    Dino("alankylosaurus", "Alankylosaurus", hybrid=True),
+    Dino("alloraptor", "Alloraptor", hybrid=True),
+    Dino("allosinosaurus", "Allosinosaurus", hybrid=True),
+    Dino("ankylodactylus", "Ankylodactylus", hybrid=True),
+    Dino("ankylomoloch", "Ankylomoloch", hybrid=True),
+    Dino("ankyntrosaurus", "Ankyntrosaurus", hybrid=True),
+    Dino("aquicomilus", "Aquicomilus", hybrid=True),
+    Dino("aquisaurus", "Aquisaurus", hybrid=True),
+    Dino("arctalces", "Arctalces", hybrid=True),
+    Dino("ardontosaurus", "Ardontosaurus", hybrid=True),
+    Dino("armbrusters_wolf", "Armbruster's Wolf", hybrid=True),
+    Dino("bajatonodon", "Bajatonodon", hybrid=True),
+    Dino("becklolyth", "Becklolyth", hybrid=True),
+    Dino("becklophosaurus", "Becklophosaurus", hybrid=True),
+    Dino("carbotoceratops", "Carbotoceratops", hybrid=True),
+    Dino("carnotarkus", "Carnotarkus", hybrid=True),
+    Dino("centroceratops", "Centroceratops", hybrid=True),
+    Dino("coelhaast", "Coelhaast", hybrid=True),
+    Dino("concakuisaurus", "Concakuisaurus", hybrid=True),
+    Dino("dakotanops", "Dakotanops", hybrid=True),
+    Dino("darwezopteryx", "Darwezopteryx", hybrid=True),
+    Dino("dilophoboa", "Dilophoboa", hybrid=True),
+    Dino("diloranosaurus", "Diloranosaurus", hybrid=True),
+    Dino("diplovenator", "Diplovenator", hybrid=True),
+    Dino("dodocevia", "Dodocevia", hybrid=True),
+    Dino("dracoceratops", "Dracoceratops", hybrid=True),
+    Dino("dreadactylus", "Dreadactylus", hybrid=True),
+    Dino("dsungaia", "Dsungaia", hybrid=True),
+    Dino("edaphocevia", "Edaphocevia", hybrid=True),
+    Dino("enteloceros", "Enteloceros", hybrid=True),
+    Dino("entelomoth", "Entelomoth", hybrid=True),
+    Dino("eremoceros", "Eremoceros", hybrid=True),
+    Dino("fukuimimus", "Fukuimimus", hybrid=True),
+    Dino("gigaspikasaur", "Gigaspikasaur", hybrid=True),
+    Dino("glyptoceras", "Glyptoceras", hybrid=True),
+    Dino("grylenken", "Grylenken", hybrid=True),
+    Dino("indominus_rex", "Indominus Rex", hybrid=True),
+    Dino("indoraptor_gen_2", "Indoraptor Gen 2", hybrid=True),
+    Dino("keratoporcus", "Keratoporcus", hybrid=True),
+    Dino("koolabourgiana", "Koolabourgiana", hybrid=True),
+    Dino("lystrosuchus", "Lystrosuchus", hybrid=True),
+    Dino("mammotherium", "Mammotherium", hybrid=True),
+    Dino("megalosuchus", "Megalosuchus", hybrid=True),
+    Dino("megamimus", "Megamimus", hybrid=True),
+    Dino("megistocurus", "Megistocurus", hybrid=True),
+    Dino("monkeydactyl", "Monkeydactyl", hybrid=True),
+    Dino("monolometrodon", "Monolometrodon", hybrid=True),
+    Dino("monomimus", "Monomimus", hybrid=True),
+    Dino("monostegotops", "Monostegotops", hybrid=True),
+    Dino("nanophosaurus", "Nanophosaurus", hybrid=True),
+    Dino("nodopatotitan", "Nodopatotitan", hybrid=True),
+    Dino("ovilophomoloch", "Ovilophomoloch", hybrid=True),
+    Dino("panthera_blytheae", "Panthera Blytheae", hybrid=True),
+    Dino("paramoloch", "Paramoloch", hybrid=True),
+    Dino("parasaurolophus_lux", "Parasaurolophus Lux", hybrid=True),
+    Dino("phorusaura", "Phorusaura", hybrid=True),
+    Dino("poukaidei", "Poukaidei", hybrid=True),
+    Dino("pteraquetzal", "Pteraquetzal", hybrid=True),
+    Dino("pyrosuchus", "Pyrosuchus", hybrid=True),
+    Dino("pyrritator", "Pyrritator", hybrid=True),
+    Dino("rajakylosaurus", "Rajakylosaurus", hybrid=True),
+    Dino("rajatholus", "Rajatholus", hybrid=True),
+    Dino("rinchicyon", "Rinchicyon", hybrid=True),
+    Dino("sarcosaurus", "Sarcosaurus", hybrid=True),
+    Dino("scorpius_rex", "Scorpios Rex", hybrid=True),
+    Dino("scutophicyon", "Scutophicyon", hybrid=True),
+    Dino("segnoraptor", "Segnoraptor", hybrid=True),
+    Dino("shantunrax", "Shantunrax", hybrid=True),
+    Dino("sinokotaraptor", "Sinokotaraptor", hybrid=True),
+    Dino("skoolasaurus", "Skoolasaurus", hybrid=True),
+    Dino("skorpiodactylus", "Skorpiodactylus", hybrid=True),
+    Dino("smilocephalosaurus", "Smilocephalosaurus", hybrid=True),
+    Dino("spinoceratops", "Spinoceratops", hybrid=True),
+    Dino("spinonyx", "Spinonyx", hybrid=True),
+    Dino("spinotasuchus", "Spinotasuchus", hybrid=True),
+    Dino("stegodeus", "Stegodeus", hybrid=True),
+    Dino("tarbognathus", "Tarbognathus", hybrid=True),
+    Dino("thylaconyx", "Thylaconyx", hybrid=True),
+    Dino("titanotor", "Titanotor", hybrid=True),
+    Dino("tragodistis", "Tragodistis", hybrid=True),
+    Dino("tryostronix", "Tryostronix", hybrid=True),
+    Dino("tsintamoth", "Tsintamoth", hybrid=True),
+    Dino("tyrannolophosaur", "Tyrannolophosaur", hybrid=True),
+    Dino("utasinoraptor", "Utasinoraptor", hybrid=True),
 ]
 
 
@@ -702,6 +789,8 @@ def download_dinosaur_pictures_cache(force: bool, skip_wikimedia: bool = False) 
     DINO_PICTURES_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
     for dino in DINOS:
+        if dino.hybrid:
+            continue
         print(f"DinosaurPictures ophalen: {dino.name}")
         try:
             page_html = request_text(dino.dinosaur_pictures_url)
