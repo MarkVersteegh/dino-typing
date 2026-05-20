@@ -39,4 +39,28 @@ window.TYPING_LEVELS = [
     { name: '10a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w',' '], newLetters: ['o','w'],   variant: 'a' },
     { name: '10b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w',' '], newLetters: ['o','w'],   variant: 'b' },
     { name: '10c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w',' '], newLetters: ['o','w'],   variant: 'c' },
+    // Group 11 — bottom row: v b (index fingers)
+    { name: '11a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b',' '], newLetters: ['v','b'], variant: 'a' },
+    { name: '11b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b',' '], newLetters: ['v','b'], variant: 'b' },
+    { name: '11c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b',' '], newLetters: ['v','b'], variant: 'c' },
+    // Group 12 — bottom row: c x
+    { name: '12a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x',' '], newLetters: ['c','x'], variant: 'a' },
+    { name: '12b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x',' '], newLetters: ['c','x'], variant: 'b' },
+    { name: '12c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x',' '], newLetters: ['c','x'], variant: 'c' },
+    // Group 13 — remaining letters: p q z
+    { name: '13a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' '], newLetters: ['p','q','z'], variant: 'a' },
+    { name: '13b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' '], newLetters: ['p','q','z'], variant: 'b' },
+    { name: '13c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' '], newLetters: ['p','q','z'], variant: 'c' },
+    // Group 14 — Shift (hoofdletters)
+    { name: '14a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift'], newLetters: ['Shift'], variant: 'a' },
+    { name: '14b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift'], newLetters: ['Shift'], variant: 'b' },
+    { name: '14c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift'], newLetters: ['Shift'], variant: 'c' },
+    // Group 15 — komma en punt: , .
+    { name: '15a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.'], newLetters: [',','.'], variant: 'a' },
+    { name: '15b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.'], newLetters: [',','.'], variant: 'b' },
+    { name: '15c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.'], newLetters: [',','.'], variant: 'c' },
+    // Group 16 — leestekens: : ! ?
+    { name: '16a', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.',':','!','?'], newLetters: [':','!','?'], variant: 'a' },
+    { name: '16b', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.',':','!','?'], newLetters: [':','!','?'], variant: 'b' },
+    { name: '16c', letters: ['f','j','d','k','l','s','a',';','e','i','g','h','r','u','n','m','t','y','o','w','v','b','c','x','p','q','z',' ','Shift',',','.',':','!','?'], newLetters: [':','!','?'], variant: 'c' },
 ];
