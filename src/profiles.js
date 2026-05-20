@@ -42,6 +42,30 @@
             panel.appendChild(btn);
         });
 
+        // Theme separator and selector
+        const separator = document.createElement('div');
+        separator.style.cssText = 'height: 1px; background: var(--border-light); margin: 4px 0;';
+        panel.appendChild(separator);
+
+        Object.values(app.theme.THEMES).forEach(theme => {
+            const btn = document.createElement('button');
+            btn.className = 'profile-option';
+            if (app.theme.getTheme() === theme.id) {
+                btn.classList.add('profile-option-active');
+            }
+
+            const icon = document.createElement('span');
+            icon.textContent = theme.label;
+            icon.style.flex = '1';
+
+            btn.appendChild(icon);
+            btn.addEventListener('click', () => {
+                app.theme.setTheme(theme.id);
+                location.reload();
+            });
+            panel.appendChild(btn);
+        });
+
         avatar.addEventListener('click', (e) => {
             e.stopPropagation();
             panel.hidden = !panel.hidden;

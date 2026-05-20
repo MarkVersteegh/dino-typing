@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <!-- Left foot – 2 ground toes + prominent raised sickle claw -->
+  <g transform="translate(72,118)">
+    <ellipse cx="0" cy="0" rx="15" ry="12"/>
+    <!-- Sickle claw (2nd toe, raised high and curved) -->
+    <path d="M-14,-6 C-24,-10 -32,-4 -34,-14 C-36,-22 -30,-28 -24,-26 C-18,-24 -14,-14 -14,-6 Z"/>
+    <!-- 3rd toe (middle ground contact) -->
+    <path d="M-2,-10 C-4,-24 -5,-50 -2,-66 C-1,-73 5,-73 7,-66 C9,-58 8,-32 6,-12 Z"/>
+    <!-- 4th toe (outer ground contact) -->
+    <path d="M5,-8 C9,-20 14,-44 13,-60 C12,-68 7,-68 5,-62 C3,-56 2,-34 2,-14 Z"/>
+  </g>
+  <!-- Right foot (mirrored) -->
+  <g transform="translate(188,82) scale(-1,1)">
+    <ellipse cx="0" cy="0" rx="15" ry="12"/>
+    <path d="M-14,-6 C-24,-10 -32,-4 -34,-14 C-36,-22 -30,-28 -24,-26 C-18,-24 -14,-14 -14,-6 Z"/>
+    <path d="M-2,-10 C-4,-24 -5,-50 -2,-66 C-1,-73 5,-73 7,-66 C9,-58 8,-32 6,-12 Z"/>
+    <path d="M5,-8 C9,-20 14,-44 13,-60 C12,-68 7,-68 5,-62 C3,-56 2,-34 2,-14 Z"/>
+  </g>
+</svg>

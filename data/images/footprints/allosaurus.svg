@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <!-- Left foot – 3 toes, medium spread, slightly narrower than T-Rex -->
+  <g transform="translate(72,118)">
+    <ellipse cx="0" cy="0" rx="19" ry="15"/>
+    <!-- Left toe angled ~30° -->
+    <path d="M-6,-12 C-10,-26 -15,-50 -12,-67 C-11,-74 -5,-74 -3,-67 C-1,-60 0,-36 0,-18 Z"/>
+    <!-- Middle toe -->
+    <path d="M-3,-14 C-4,-34 -3,-60 -1,-76 C0,-82 7,-82 8,-76 C9,-60 8,-34 7,-14 Z"/>
+    <!-- Right toe angled ~30° -->
+    <path d="M5,-12 C9,-26 14,-50 12,-67 C11,-74 5,-74 3,-67 C1,-60 0,-36 0,-18 Z"/>
+  </g>
+  <!-- Right foot (mirrored) -->
+  <g transform="translate(188,82) scale(-1,1)">
+    <ellipse cx="0" cy="0" rx="19" ry="15"/>
+    <path d="M-6,-12 C-10,-26 -15,-50 -12,-67 C-11,-74 -5,-74 -3,-67 C-1,-60 0,-36 0,-18 Z"/>
+    <path d="M-3,-14 C-4,-34 -3,-60 -1,-76 C0,-82 7,-82 8,-76 C9,-60 8,-34 7,-14 Z"/>
+    <path d="M5,-12 C9,-26 14,-50 12,-67 C11,-74 5,-74 3,-67 C1,-60 0,-36 0,-18 Z"/>
+  </g>
+</svg>

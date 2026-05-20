@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <!-- Left foot – slender, 3 gracile thin toes, narrow heel -->
+  <g transform="translate(72,120)">
+    <ellipse cx="0" cy="0" rx="12" ry="10"/>
+    <!-- Left toe (slim) -->
+    <path d="M-5,-8 C-8,-20 -13,-46 -10,-64 C-9,-72 -4,-72 -2,-65 C0,-58 0,-32 0,-16 Z"/>
+    <!-- Middle toe (longest, thinnest) -->
+    <path d="M-2,-10 C-3,-28 -2,-58 0,-76 C1,-83 6,-83 7,-76 C8,-58 7,-28 6,-10 Z"/>
+    <!-- Right toe (slim) -->
+    <path d="M3,-8 C6,-20 11,-46 9,-64 C8,-72 3,-72 1,-65 C-1,-58 0,-32 0,-16 Z"/>
+  </g>
+  <!-- Right foot (mirrored) -->
+  <g transform="translate(188,80) scale(-1,1)">
+    <ellipse cx="0" cy="0" rx="12" ry="10"/>
+    <path d="M-5,-8 C-8,-20 -13,-46 -10,-64 C-9,-72 -4,-72 -2,-65 C0,-58 0,-32 0,-16 Z"/>
+    <path d="M-2,-10 C-3,-28 -2,-58 0,-76 C1,-83 6,-83 7,-76 C8,-58 7,-28 6,-10 Z"/>
+    <path d="M3,-8 C6,-20 11,-46 9,-64 C8,-72 3,-72 1,-65 C-1,-58 0,-32 0,-16 Z"/>
+  </g>
+</svg>

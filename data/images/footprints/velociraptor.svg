@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+  <!-- Left foot – narrow spread, sickle claw mark separate -->
+  <g transform="translate(72,118)">
+    <ellipse cx="0" cy="0" rx="14" ry="12"/>
+    <!-- Inner toe (2 ground-touching) -->
+    <path d="M-5,-10 C-8,-24 -12,-48 -10,-66 C-9,-73 -4,-73 -2,-67 C0,-60 0,-36 0,-18 Z"/>
+    <!-- Outer toe -->
+    <path d="M2,-12 C3,-30 4,-58 5,-74 C6,-80 12,-80 13,-74 C14,-62 11,-36 8,-14 Z"/>
+    <!-- Sickle claw (raised, short mark to the side) -->
+    <path d="M-12,-8 C-20,-12 -26,-22 -22,-30 C-20,-35 -15,-33 -13,-26 C-11,-20 -10,-12 -12,-8 Z"/>
+  </g>
+  <!-- Right foot (mirrored) -->
+  <g transform="translate(188,82) scale(-1,1)">
+    <ellipse cx="0" cy="0" rx="14" ry="12"/>
+    <path d="M-5,-10 C-8,-24 -12,-48 -10,-66 C-9,-73 -4,-73 -2,-67 C0,-60 0,-36 0,-18 Z"/>
+    <path d="M2,-12 C3,-30 4,-58 5,-74 C6,-80 12,-80 13,-74 C14,-62 11,-36 8,-14 Z"/>
+    <path d="M-12,-8 C-20,-12 -26,-22 -22,-30 C-20,-35 -15,-33 -13,-26 C-11,-20 -10,-12 -12,-8 Z"/>
+  </g>
+</svg>
