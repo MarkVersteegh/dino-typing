@@ -234,6 +234,8 @@
                             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-missing card-img',textContent:'?'}))">
                         <img class="hero-img" src="data/images/heroes/${dino.id}.png" alt="${dino.name} hero"
                             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-missing hero-img',textContent:'?'}))">
+                        <img class="hero-img" src="data/images/fandom/${dino.id}.png" alt="${dino.name} fandom render"
+                            onerror="this.style.display='none'">
                     </div>
                     <div class="header-info">
                         <p class="description">${dino.sections.description}</p>
