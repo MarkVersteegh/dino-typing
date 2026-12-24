@@ -1,7 +1,7 @@
 # Typen Leren
 
 ## Project overview
-Statische HTML/CSS/JS typegame voor kinderen. Geen build-stap, geen bundler, geen npm — alles draait direct in de browser via `file://` of een lokale HTTP-server. Python-script voor content-download.
+Statische HTML/CSS/JS typegame voor kinderen, live op https://dinotypen.nl (Azure Static Web Apps, deploy bij push naar `main`). Geen build-stap, geen bundler, geen npm — alles draait direct in de browser via `file://` of een lokale HTTP-server. Python-scripts voor content-download.
 
 Drie gebruikersprofielen: Emmy, Joris, Mark (hardcoded). Voortgang per profiel opgeslagen in `localStorage`.
 
@@ -10,11 +10,14 @@ Drie gebruikersprofielen: Emmy, Joris, Mark (hardcoded). Voortgang per profiel o
 ```
 index.html           — Hoofdpagina (game + collectie)
 dinoadmin.html       — Admin-overzicht van alle dino's (tabel)
-dino-detail.html     — Detailpagina per dino (afbeeldingen, stats)
-styles.css           — Alle styling voor index.html
+dino-detail.html     — Detailpagina per dino (?id=<dino-id>; afbeeldingen, stats)
+styles.css           — Alle styling voor index.html (incl. thema's)
+robots.txt, sitemap.xml — SEO voor dinotypen.nl
 
 src/
   config.js          — Profielen, constanten (levels komen uit data/levels.js)
+  theme.js           — Thema's light/dinosaur/dark (localStorage `typing-theme`)
+  footprints.js      — Decoratieve dino-voetafdrukken op de achtergrond
   state.js           — localStorage load/save, profielbeheer
   profiles.js        — Profielwidget UI (rondje rechtsboven)
   keyboard.js        — Keyboard-layout rendering (KB_ROWS + renderKeyboard)
@@ -26,40 +29,54 @@ src/
   app.js             — Initialisatie en bedrading van alle modules
 
 data/
-  dinos.js           — window.DINO_DB: alle 29 dino's met stats, beschrijving, links
+  dinos.js           — window.DINO_DB: 171 dino's (common/rare/epic/legendary) met stats, beschrijving, links
   dinosaur-pictures.js — window.DINOSAUR_PICTURES_DB: gecachede HTML + globe-URL per dino
-  levels.js          — window.TYPING_LEVELS: alle niveaudefinities (1a–5c)
+  levels.js          — window.TYPING_LEVELS: alle niveaudefinities (1a–16c)
+  words.js           — window.WORD_DB: Nederlandse woorden voor oefeningen (alleen a–z, lowercase)
   dinosaur-pictures-cache/ — Gecachede afbeeldingen per dino
   images/cards/      — Kaartplaatjes (PNG, gedownload via tools/)
   images/heroes/     — Hero-plaatjes (PNG)
+  images/fandom/     — JWA-hybride renders (gebruikt op dino-detail.html)
+  images/footprints/ — Voetafdruk-decoraties
+
+tests/               — node:test suites (levels, words, exercise-generator, state, stats, dinos)
+  helpers.js         — Laadt modules in een mock-window zonder browser
 
 tools/
   download_dino_content.py — Downloadt kaart/hero-plaatjes, DinosaurPictures.org cache,
                              Wikimedia Commons aanvulling (< 10 afbeeldingen → Wikimedia)
+  download_fandom_renders.py — Eenmalig: JWA-hybride renders van Fandom → images/fandom/
+  fetch_jwa_legendaries.py   — Eenmalig: haalt JWA legendary stats op (paleo.gg), print dinos.js-entries
 ```
 
 ## Module-architectuur
 
 Alle modules leven in `window.MousePracticeApp` (alias `app`). Laadvolgorde in `index.html`:
 ```
-data/dinos → data/dinosaur-pictures → data/levels →
-config → state → profiles → stats →
+data/dinos → data/dinosaur-pictures → data/levels → data/words →
+config → theme → footprints → state → profiles → stats →
 dino-modal → dino-collection → keyboard → exercise-generator → typing-game → app
 ```
 
 **Circulaire afhankelijkheid** tussen `dino-modal` en `dino-collection` is opgelost via `collection.setModal(modal)` dat na beide initialisaties wordt aangeroepen.
 
+**Dino-unlock**: elke voltooide oefening met ≥ 70% accuraatheid (`config.unlockAccuracyThreshold`) ontgrendelt de volgende dino op `unlockOrder`. Het volgende niveau wordt bij voltooiing altijd ontgrendeld, ongeacht accuraatheid.
+
 **Extra-tab unlock**: klik op "Extra" in dino-modal → 4-regel oefening moet ≥ 70% accuraatheid halen → `game.startExtraExercise(callback, onOpenExtra)`.
 
 ## Niveausysteem
 
-15 niveaus: 1a/1b/1c t/m 5a/5b/5c. Per groep zijn `letters` (alle bekende letters), `newLetters` (nieuw in deze groep) en `variant` ('a'/'b'/'c') gedefinieerd in `data/levels.js` (`window.TYPING_LEVELS`).
+48 niveaus in 16 groepen: 1a/1b/1c t/m 16a/16b/16c. Groep 1–13 introduceren letters (eerst thuisrij, dan boven/onder), 14 Shift (hoofdletters), 15 `, .`, 16 `: ! ?`. Per groep zijn `letters` (alle bekende letters), `newLetters` (nieuw in deze groep) en `variant` ('a'/'b'/'c') gedefinieerd in `data/levels.js` (`window.TYPING_LEVELS`).
 
 - **a**: elke oefenblok bevat een nieuwe letter
-- **b**: ~60% van de blokken bevat een nieuwe letter  
+- **b**: ~70% van de blokken bevat een nieuwe letter
 - **c**: volledig random uit alle bekende letters
 
-Exercise-generator (`exercise-generator.js`) maakt een pool van 5–7 herbruikbare woord-blokken en vult regels door herhaling (35% kans op herhaling vorig blok).
+Exercise-generator (`exercise-generator.js`):
+- Gebruikt echte woorden uit `WORD_DB` zodra er ≥ 3 woorden passen bij de bekende letters; anders random letterblokken.
+- **a/b**: pool van 5–7 herbruikbare blokken; regels vullen met herhaling (kans op herhaling vorig blok: a 35%, b 55%).
+- **c**: elk woord los gekozen, geen pool.
+- Shift en leestekens worden als decoratie toegevoegd (hoofdletter / leesteken achter het woord), met hogere kans wanneer ze nieuw zijn in de groep.
 
 ## Keyboard-layout (`keyboard.js`)
 
@@ -84,6 +101,17 @@ Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy }`.
 | `typing-progress-mark` | voortgang Mark (gemigreerd van `typing-progress`) |
 | `typing-progress-emmy` | voortgang Emmy |
 | `typing-progress-joris` | voortgang Joris |
+| `typing-theme` | gekozen thema (`light`/`dinosaur`/`dark`) |
+
+Attempts met > 1000 tekens/min worden bij het laden weggefilterd.
+
+## Tests
+
+```bash
+node --test tests/*.test.js
+```
+
+Node's ingebouwde test runner, geen packages. `node --test tests/` werkt niet op Node 24 (behandelt de map als één bestand).
 
 ## Content downloaden
 
