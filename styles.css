@@ -1174,6 +1174,10 @@ button {
     gap: 2px;
 }
 
+.profile-panel[hidden] {
+    display: none;
+}
+
 .profile-option {
     display: flex;
     align-items: center;
