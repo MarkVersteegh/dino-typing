@@ -29,6 +29,7 @@ python -m http.server 8000
 | `index.html` | The game, highscores and collection |
 | `dino-detail.html?id=<dino-id>` | Detail page for a dino (images, stats) |
 | `dinoadmin.html` | Admin table of every dino |
+| `birdadmin.html` | Admin for Vlugge Vogels: every bird, and progress per profile |
 
 ## Tests
 

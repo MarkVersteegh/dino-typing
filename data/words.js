@@ -69,3 +69,33 @@ window.WORD_DB = [
     'zak', 'zee', 'zes', 'ziek', 'zijn', 'zin', 'zoek', 'zoon', 'zout',
     'zus', 'zwak', 'zwart', 'zwem', 'zacht', 'zilver',
 ];
+
+window.ANIMAL_WORDS = [
+    'slak', 'kalf', 'aal', 'haas', 'haai', 'egel', 'hagedis',
+    'uil', 'raaf', 'ree', 'gier', 'kraai', 'reiger', 'kikker', 'adelaar',
+    'mier', 'mus', 'hen', 'haan', 'gans', 'eend', 'ram', 'lam', 'mees', 'slang', 'kameel',
+    'kat', 'rat', 'hert', 'stier', 'tijger', 'geit', 'muis', 'luis', 'mug', 'yak', 'hyena', 'mustang',
+    'koe', 'hond', 'mol', 'os', 'mot', 'otter', 'wolf', 'worm', 'kwal', 'leeuw', 'olifant', 'gorilla',
+    'kauw', 'merel', 'meeuw', 'gnoe', 'neushoorn', 'eekhoorn', 'hamster',
+    'vis', 'vos', 'bij', 'beer', 'big', 'bever', 'vlo', 'vink', 'buffel', 'vlinder', 'bok', 'vleermuis',
+    'cavia', 'eland', 'lynx', 'orca',
+    'aap', 'pad', 'pony', 'zebra', 'panda', 'pauw', 'spin', 'ezel', 'zwaan', 'rups', 'wesp', 'pinguin',
+    'specht', 'papegaai', 'kip', 'zalm', 'paling', 'konijn', 'schaap', 'giraf', 'nijlpaard', 'varken',
+];
+
+window.ANIMAL_PLURALS = {
+    aap: 'apen', beer: 'beren', bij: 'bijen', big: 'biggen', bok: 'bokken', eend: 'eenden',
+    egel: 'egels', ezel: 'ezels', geit: 'geiten', gans: 'ganzen', haai: 'haaien', haan: 'hanen',
+    haas: 'hazen', hamster: 'hamsters', hert: 'herten', hond: 'honden', kat: 'katten',
+    kalf: 'kalveren', kameel: 'kamelen', kikker: 'kikkers', kip: 'kippen', koe: 'koeien',
+    konijn: 'konijnen', kraai: 'kraaien', kwal: 'kwallen', lam: 'lammeren', leeuw: 'leeuwen',
+    mier: 'mieren', mol: 'mollen', mug: 'muggen', muis: 'muizen', mus: 'mussen',
+    olifant: 'olifanten', otter: 'otters', pauw: 'pauwen', raaf: 'raven', rat: 'ratten',
+    slak: 'slakken', slang: 'slangen', spin: 'spinnen', stier: 'stieren', tijger: 'tijgers',
+    uil: 'uilen', vis: 'vissen', vos: 'vossen', vlinder: 'vlinders', wesp: 'wespen',
+    wolf: 'wolven', worm: 'wormen', zwaan: 'zwanen', varken: 'varkens', schaap: 'schapen',
+    giraf: 'giraffen', eekhoorn: 'eekhoorns', merel: 'merels', reiger: 'reigers',
+    bever: 'bevers', buffel: 'buffels', eland: 'elanden', papegaai: 'papegaaien', zalm: 'zalmen',
+};
+
+window.WORD_DB = [...new Set([...window.WORD_DB, ...window.ANIMAL_WORDS])];

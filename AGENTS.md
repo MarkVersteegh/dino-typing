@@ -10,6 +10,7 @@ Drie gebruikersprofielen: Emmy, Joris, Mark (hardcoded). Voortgang per profiel o
 ```
 index.html           — Hoofdpagina met tabs: Typen (game + dino-collectie) en Vlugge Vogels (#vogels)
 dinoadmin.html       — Admin-overzicht van alle dino's (tabel)
+birdadmin.html       — Admin Vlugge Vogels: vogeltabel (foto's, licenties, links) + voortgang per profiel (niveaus/vogels instellen, potjes verwijderen, reset)
 dino-detail.html     — Detailpagina per dino (?id=<dino-id>; afbeeldingen, stats)
 styles.css           — Alle styling voor index.html (incl. thema's)
 robots.txt, sitemap.xml — SEO voor dinotypen.nl
@@ -38,7 +39,7 @@ data/
   levels.js          — window.TYPING_LEVELS: alle niveaudefinities (1a–16c)
   birds.js           — window.BIRD_DB: 26 vogels met emoji, minScore, feiten, eBird/BOW-code (handmatig onderhouden)
   bird-photos.js     — window.BIRD_PHOTOS: foto's + naamsvermelding per vogel (gegenereerd)
-  words.js           — window.WORD_DB: Nederlandse woorden voor oefeningen (alleen a–z, lowercase)
+  words.js           — window.WORD_DB: Nederlandse woorden voor oefeningen (alleen a–z, lowercase), incl. window.ANIMAL_WORDS (dierennamen) en window.ANIMAL_PLURALS (meervouden)
   dinosaur-pictures-cache/ — Gecachede afbeeldingen per dino
   images/cards/      — Kaartplaatjes (PNG, gedownload via tools/)
   images/heroes/     — Hero-plaatjes (PNG)
@@ -91,15 +92,15 @@ Exercise-generator (`exercise-generator.js`):
 
 Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en kleine letters door elkaar; `f` ≠ `F`. Hoofdletters worden oranje en iets groter getoond (`.bi-upper`, CSS-variabele `--upper-color` per thema).
 
-- 13 niveaus, afgeleid van de letter-groepen in `TYPING_LEVELS` (variant `a`, alleen a–z). Doelwitlengte groeit: niveau 1–3 losse letters, daarna tot 4 tekens.
+- 15 niveaus: 13 afgeleid van de letter-groepen in `TYPING_LEVELS` (variant `a`, alleen a–z). Doelwitlengte groeit: niveau 1–3 losse letters, daarna tot 4 tekens. Combinaties zijn echte woorden uit `WORD_DB` zodra er ≥ 3 woorden van die lengte bij de letters passen, bij voorkeur (70%) een dierennaam uit `ANIMAL_WORDS`; anders random letters. Woorden krijgen alleen vooraan een hoofdletter (60%); losse letters zijn willekeurig hoofd/klein. Vanaf niveau 7 kan er een leesteken achter een woord staan (`, .`, vanaf niveau 10 ook `! ?`). Niveau 14–15 voegen cijfers toe: 60% van de doelwitten is een getal (14: 1–9, 15: 1–99) met een dier, enkelvoud bij 1, anders meervoud uit `ANIMAL_PLURALS` (bv. `3 Apen.`); de spatie telt mee als teken. Doelwitten in een groepje worden op gemeten breedte binnen het veld en zonder overlap geplaatst.
 - Eerste getypte letter kiest het laagste passende doelwit en lockt het; volgende letters moeten dat doelwit afmaken.
-- 3 levens. Valt een letter op de grond: leven eraf, geluid, en het speelveld wordt leeggemaakt (1 s pauze in spawnen; tempo/golf blijven gelijk). Elke 10 s een nieuw in-game *Level* (golf) met grote banner: valtijd ×0,92 (9 s → min 2,5 s, ~Level 16), tijd tussen nieuwe letters ×0,96 (1,6 s → min 0,6 s, ~Level 25). Niet verwarren met *Niveau* (letterset).
+- 3 levens. Valt een letter op de grond: leven eraf, geluid, en het speelveld wordt leeggemaakt (1 s pauze in spawnen; tempo/golf blijven gelijk). Elke 10 s een nieuw in-game *Level* (golf) met grote banner: valtijd ×0,95 (14 s → min 5 s, ~Level 21), tijd tussen nieuwe letters ×0,96 (1,6 s → min 0,6 s, ~Level 25). Doelwitten komen in groepjes (2, elke 3 golven +1, max 4) tegelijk, verdeeld over 5 banen; de wachttijd tot het volgende groepje is de som van de tijden per doelwit, dus het aantal tekens per minuut is gelijk aan één-voor-één spawnen. Niet verwarren met *Niveau* (letterset).
 - Feedback tijdens het spel: +punten bij raak, reeks-toasts (10/25/50/100/200 op rij), live record/medaille-melding, levens-melding, geluidjes (`app.sound.play('<naam>')`; namen staan in `SOUNDS`, een test controleert dat elke gebruikte naam bestaat).
 - Score = geraakte letters × (nauwkeurigheid/100)² (`stats.calcScore`).
 - Medailles per niveau (`config.birdMedals`); brons opent het volgende niveau.
 - Vogels worden in volgorde gespot: een potje met score ≥ `minScore` van de volgende vogel spot hem, maar per niveau maximaal `config.birdsPerLevel` (2). Aantal vogels ≤ niveaus × 2, zodat alles haalbaar is (test bewaakt dit).
 - Detailkaart: foto's met naamsvermelding (verplicht voor CC BY/BY-SA), links naar Wikipedia (zoeken op Latijnse naam) en Birds of the World (`bow` = eBird-soortcode). BOW-teksten/foto's niet overnemen: auteursrechtelijk beschermd.
-- Alles (unlocks, medailles, vogels) wordt afgeleid uit `attempts`; er wordt geen aparte unlock-state opgeslagen.
+- Vrijgespeelde niveaus (`unlockedLevels`) en gespotte vogels (`spottedBirds: [{ id, level }]`) worden opgeslagen, zodat birdadmin.html ze kan wijzigen; `recordAttempt` werkt ze bij na elk potje. Ontbreken ze (oude data), dan leidt `ensureUnlocks` ze eenmalig af uit `attempts`. Vogels die de admin aanzet hebben `level: null` en tellen niet mee voor de limiet per niveau. Medailles en records komen uit `attempts`.
 
 ## Keyboard-layout (`keyboard.js`)
 
@@ -126,7 +127,7 @@ Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy }`.
 | `typing-progress-joris` | voortgang Joris |
 | `typing-theme` | gekozen thema (`light`/`dinosaur`/`dark`) |
 | `typing-sound` | `off` als geluid uit staat (geldt voor alle profielen) |
-| `typing-birds-<profiel>` | Vlugge Vogels: `{ currentLevel, attempts: [{ ts, level, score, hits, accuracy, seconds }] }` |
+| `typing-birds-<profiel>` | Vlugge Vogels: `{ currentLevel, unlockedLevels, spottedBirds: [{ id, level }], attempts: [{ ts, level, score, hits, accuracy, seconds }] }` |
 
 Attempts met > 1000 tekens/min worden bij het laden weggefilterd.
 

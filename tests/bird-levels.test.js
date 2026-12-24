@@ -7,10 +7,20 @@ const app = env.window.MousePracticeApp;
 const logic = app.birdLevels;
 const birds = env.window.BIRD_DB;
 const medals = app.config.birdMedals;
-const levels = logic.buildLevels(app.config.levels);
+const levels = logic.buildLevels(app.config.levels, env.window.WORD_DB, env.window.ANIMAL_WORDS);
 
 function attempt(level, score) {
     return { ts: '2026-12-24T10:00:00.000Z', level, score, hits: score, accuracy: 100, seconds: 30 };
+}
+
+function derive(attempts, extra = {}) {
+    const progress = { currentLevel: 0, attempts, ...extra };
+    logic.ensureUnlocks(progress, birds, levels.length, medals[0].score, app.config.birdsPerLevel);
+    return progress;
+}
+
+function spottedIds(attempts) {
+    return derive(attempts).spottedBirds.map(s => s.id);
 }
 
 describe('buildLevels', () => {
@@ -49,8 +59,9 @@ describe('generateTarget', () => {
             const allowed = new Set([...level.letters, ...level.letters.map(c => c.toUpperCase())]);
             for (let i = 0; i < 200; i++) {
                 const t = logic.generateTarget(level);
-                assert.ok(t.length >= 1 && t.length <= level.maxTargetLength, `"${t}" on ${level.name}`);
-                assert.ok([...t].every(c => allowed.has(c)), `"${t}" on ${level.name}`);
+                const letters = level.punctuation.includes(t[t.length - 1]) ? t.slice(0, -1) : t;
+                assert.ok(letters.length >= 1 && letters.length <= level.maxTargetLength, `"${t}" on ${level.name}`);
+                assert.ok([...letters].every(c => allowed.has(c)), `"${t}" on ${level.name}`);
             }
         }
     });
@@ -61,10 +72,85 @@ describe('generateTarget', () => {
         assert.match(all, /[A-Z]/);
     });
 
-    it('never repeats the same character twice in a row', () => {
+    it('uses real words for combinations once enough words fit the level', () => {
+        const last = levels[levels.length - 1];
+        const words = new Set(env.window.WORD_DB);
+        const combos = Array.from({ length: 300 }, () => logic.generateTarget(last)).filter(t => t.length > 1);
+        assert.ok(combos.length > 0);
+        const bare = t => t.replace(/[,.!?]$/, '').toLowerCase();
+        assert.ok(combos.every(t => words.has(bare(t))), combos.find(t => !words.has(bare(t))));
+    });
+
+    it('capitalizes words only at the start, and sometimes not at all', () => {
+        const combos = Array.from({ length: 300 }, () => logic.generateTarget(levels[levels.length - 1])).filter(t => t.length > 1);
+        assert.ok(combos.every(t => t.slice(1) === t.slice(1).toLowerCase()), combos.find(t => t.slice(1) !== t.slice(1).toLowerCase()));
+        assert.ok(combos.some(t => /^[A-Z]/.test(t)));
+        assert.ok(combos.some(t => /^[a-z]/.test(t)));
+    });
+
+    it('adds punctuation only at the end of words, from level 7 on', () => {
+        assert.deepStrictEqual(levels[5].punctuation, []);
+        assert.deepStrictEqual(levels[6].punctuation, [',', '.']);
+        assert.deepStrictEqual(levels[levels.length - 1].punctuation, [',', '.', '!', '?']);
+        const targets = Array.from({ length: 400 }, () => logic.generateTarget(levels[levels.length - 1]));
+        assert.ok(targets.some(t => /[,.!?]$/.test(t)));
+        assert.ok(targets.every(t => !/[,.!?]./.test(t)), targets.find(t => /[,.!?]./.test(t)));
+    });
+
+    it('prefers animal names where they fit', () => {
+        const last = levels[levels.length - 1];
+        const animals = new Set(env.window.ANIMAL_WORDS);
+        const combos = Array.from({ length: 3000 }, () => logic.generateTarget(last)).filter(t => t.length > 1);
+        const animalShare = combos.filter(t => animals.has(t.replace(/[,.!?]$/, '').toLowerCase())).length / combos.length;
+        assert.ok(animalShare > 0.6, `animal share ${animalShare}`);
+    });
+
+    it('falls back to random letters without words', () => {
+        const plain = logic.buildLevels(app.config.levels)[levels.length - 1];
+        assert.deepStrictEqual(plain.wordsByLength, {});
+        const t = Array.from({ length: 50 }, () => logic.generateTarget(plain)).find(x => x.length > 1);
+        assert.ok(t);
+    });
+
+    it('never repeats the same character twice in a row in random letters', () => {
+        const plain = logic.buildLevels(app.config.levels)[levels.length - 1];
         for (let i = 0; i < 500; i++) {
-            const t = logic.generateTarget(levels[levels.length - 1]);
+            const t = logic.generateTarget(plain);
             for (let j = 1; j < t.length; j++) assert.notStrictEqual(t[j], t[j - 1], t);
+        }
+    });
+});
+
+describe('number levels', () => {
+    const all = logic.buildLevels(app.config.levels, env.window.WORD_DB, env.window.ANIMAL_WORDS, env.window.ANIMAL_PLURALS);
+    const numberLevels = all.slice(levels.length);
+    const phrase = /^(\d+) ([A-Z][a-z]+)([,.!?]?)$/;
+
+    it('adds two number levels after the letter levels', () => {
+        assert.deepStrictEqual(numberLevels.map(l => [l.name, l.maxNumber]), [['14', 9], ['15', 99]]);
+    });
+
+    it('makes phrases like "3 Apen." with singular for 1 and plural otherwise', () => {
+        const plurals = env.window.ANIMAL_PLURALS;
+        const singulars = new Set(Object.keys(plurals));
+        const pluralSet = new Set(Object.values(plurals));
+        for (const level of numberLevels) {
+            const phrases = Array.from({ length: 400 }, () => logic.generateTarget(level)).map(t => t.match(phrase)).filter(Boolean);
+            assert.ok(phrases.length > 100);
+            const others = Array.from({ length: 400 }, () => logic.generateTarget(level)).filter(t => !phrase.test(t));
+            assert.ok(others.every(t => !/\d/.test(t)), others.find(t => /\d/.test(t)));
+            for (const [, n, animal] of phrases) {
+                const num = Number(n);
+                assert.ok(num >= 1 && num <= level.maxNumber, n);
+                assert.ok((num === 1 ? singulars : pluralSet).has(animal.toLowerCase()), `${n} ${animal}`);
+            }
+        }
+    });
+
+    it('has valid plurals for known animals, typeable with a-z only', () => {
+        for (const [singular, plural] of Object.entries(env.window.ANIMAL_PLURALS)) {
+            assert.ok(env.window.ANIMAL_WORDS.includes(singular), singular);
+            assert.match(plural, /^[a-z]+$/);
         }
     });
 });
@@ -90,10 +176,11 @@ describe('scores and unlocks', () => {
 
     it('unlocks the next level only after bronze on the previous one', () => {
         const bronze = medals[0].score;
-        assert.strictEqual(logic.unlockedLevelCount([], 13, bronze), 1);
-        assert.strictEqual(logic.unlockedLevelCount([attempt(0, bronze - 1)], 13, bronze), 1);
-        assert.strictEqual(logic.unlockedLevelCount([attempt(0, bronze)], 13, bronze), 2);
-        assert.strictEqual(logic.unlockedLevelCount([attempt(0, bronze), attempt(2, 999)], 13, bronze), 2);
+        assert.strictEqual(derive([]).unlockedLevels, 1);
+        assert.strictEqual(derive([attempt(0, bronze - 1)]).unlockedLevels, 1);
+        assert.strictEqual(derive([attempt(0, bronze)]).unlockedLevels, 2);
+        assert.strictEqual(derive([attempt(0, bronze), attempt(2, 999)]).unlockedLevels, 2);
+        assert.strictEqual(derive(levels.map((_, i) => attempt(i, 999))).unlockedLevels, levels.length);
     });
 });
 
@@ -120,32 +207,44 @@ describe('birds', () => {
     });
 
     it('no birds spotted before the first game', () => {
-        assert.deepStrictEqual(logic.spotBirds(birds, [], perLevel).spotted, []);
+        assert.deepStrictEqual(spottedIds([]), []);
     });
 
     it('first game spots the first bird, even with score 0', () => {
-        assert.deepStrictEqual(logic.spotBirds(birds, [attempt(0, 0)], perLevel).spotted.map(b => b.id), [birds[0].id]);
+        assert.deepStrictEqual(spottedIds([attempt(0, 0)]), [birds[0].id]);
     });
 
     it('spots at most birdsPerLevel birds per level', () => {
-        const { spotted, countByLevel } = logic.spotBirds(birds, [attempt(0, 999), attempt(0, 999)], perLevel);
-        assert.strictEqual(spotted.length, perLevel);
-        assert.strictEqual(countByLevel[0], perLevel);
+        const progress = derive([attempt(0, 999), attempt(0, 999)]);
+        assert.strictEqual(progress.spottedBirds.length, perLevel);
+        assert.strictEqual(logic.spottedAtLevel(progress, 0), perLevel);
     });
 
     it('continues on another level, in bird order', () => {
-        const { spotted } = logic.spotBirds(birds, [attempt(0, 999), attempt(1, 999)], perLevel);
-        assert.deepStrictEqual(spotted.map(b => b.id), birds.slice(0, perLevel * 2).map(b => b.id));
+        assert.deepStrictEqual(spottedIds([attempt(0, 999), attempt(1, 999)]), birds.slice(0, perLevel * 2).map(b => b.id));
     });
 
     it('still needs the score of the next bird', () => {
-        const { spotted } = logic.spotBirds(birds, [attempt(0, 999), attempt(1, birds[perLevel].minScore - 1)], perLevel);
-        assert.strictEqual(spotted.length, perLevel);
+        assert.strictEqual(spottedIds([attempt(0, 999), attempt(1, birds[perLevel].minScore - 1)]).length, perLevel);
     });
 
     it('all birds are reachable by playing every level well', () => {
         const attempts = levels.map((_, i) => attempt(i, 999));
-        assert.strictEqual(logic.spotBirds(birds, attempts, perLevel).spotted.length, birds.length);
+        assert.strictEqual(spottedIds(attempts).length, birds.length);
+    });
+
+    it('keeps stored unlocks instead of deriving them again', () => {
+        const progress = derive([attempt(0, 999)], { unlockedLevels: 5, spottedBirds: [] });
+        assert.strictEqual(progress.unlockedLevels, 5);
+        assert.deepStrictEqual(progress.spottedBirds, []);
+    });
+
+    it('recordAttempt skips birds an admin already spotted, and those do not count for the cap', () => {
+        const progress = derive([], { unlockedLevels: 1, spottedBirds: [{ id: birds[0].id, level: null }] });
+        const newBirds = logic.recordAttempt(progress, attempt(0, 999), birds, levels.length, medals[0].score, perLevel);
+        assert.deepStrictEqual(newBirds.map(b => b.id), [birds[1].id, birds[2].id]);
+        assert.deepStrictEqual(logic.spottedBirdList(birds, progress).map(b => b.id), birds.slice(0, 3).map(b => b.id));
+        assert.strictEqual(progress.attempts.length, 1);
     });
 
     it('birdForScore returns the fastest bird at or below the score', () => {
@@ -162,6 +261,12 @@ describe('bird progress storage', () => {
         const loaded = app.state.loadBirdProgress();
         assert.strictEqual(loaded.currentLevel, 2);
         assert.strictEqual(loaded.attempts.length, 1);
+        assert.strictEqual(loaded.unlockedLevels, undefined);
+
+        app.state.saveBirdProgress({ currentLevel: 0, attempts: [], unlockedLevels: 3, spottedBirds: [{ id: 'dodo', level: 0 }, { id: 'kiwi', level: null }, { level: 1 }] });
+        const withUnlocks = app.state.loadBirdProgress();
+        assert.strictEqual(withUnlocks.unlockedLevels, 3);
+        assert.deepStrictEqual(withUnlocks.spottedBirds.map(s => s.id), ['dodo', 'kiwi']);
 
         app.state.setActiveProfile('joris');
         assert.deepStrictEqual(app.state.loadBirdProgress(), { currentLevel: 0, attempts: [] });

@@ -1,14 +1,22 @@
 (function () {
     const app = window.MousePracticeApp = window.MousePracticeApp || {};
 
-    const START_FALL_SECONDS = 9;
-    const MIN_FALL_SECONDS = 2.5;
+    const START_FALL_SECONDS = 14;
+    const MIN_FALL_SECONDS = 5;
     const START_SPAWN_SECONDS = 1.6;
     const MIN_SPAWN_SECONDS = 0.6;
     const SPEEDUP_EVERY_SECONDS = 10;
-    const FALL_SPEEDUP_FACTOR = 0.92;
+    const FALL_SPEEDUP_FACTOR = 0.95;
     const SPAWN_SPEEDUP_FACTOR = 0.96;
     const GROUND_MARGIN = 56;
+    const START_GROUP_SIZE = 2;
+    const MAX_GROUP_SIZE = 4;
+    const WAVES_PER_GROUP_STEP = 3;
+    const LANES = [10, 30, 50, 70, 90];
+    const LANE_JITTER = 4;
+    const GROUP_STAGGER_PX = 30;
+    const TARGET_GAP_PX = 12;
+    const UNIQUE_TEXT_TRIES = 5;
     const MAX_FRAME_SECONDS = 0.05;
     const RECORDS_SHOWN = 5;
     const PAUSE_AFTER_LIFE_LOST_SECONDS = 1;
@@ -16,17 +24,21 @@
     const BANNER_FLOCK_MIN = 4;
     const BANNER_FLOCK_MAX = 7;
 
+    const KEY_FOR_MARK = { '!': '1', '?': '/' };
+
     function createBirdGame(elements, progress, saveProgress, birds, photosById, detail) {
         const logic = app.birdLevels;
-        const levels = logic.buildLevels(app.config.levels);
+        const levels = logic.buildLevels(app.config.levels, window.WORD_DB || [], window.ANIMAL_WORDS || [], window.ANIMAL_PLURALS || {});
         const medals = app.config.birdMedals;
         const unlockScore = medals[0].score;
+        const perLevel = app.config.birdsPerLevel;
         let game = null;
 
+        logic.ensureUnlocks(progress, birds, levels.length, unlockScore, perLevel);
         if (progress.currentLevel >= unlockedCount()) progress.currentLevel = unlockedCount() - 1;
 
         function unlockedCount() {
-            return logic.unlockedLevelCount(progress.attempts, levels.length, unlockScore);
+            return progress.unlockedLevels;
         }
 
         function currentLevel() {
@@ -54,7 +66,12 @@
         }
 
         function spotted() {
-            return logic.spotBirds(birds, progress.attempts, app.config.birdsPerLevel);
+            const list = logic.spottedBirdList(birds, progress);
+            return {
+                spotted: list,
+                next: birds.find(b => !list.includes(b)),
+                atCurrentLevel: logic.spottedAtLevel(progress, progress.currentLevel)
+            };
         }
 
         function playerBird() {
@@ -63,23 +80,66 @@
 
         function renderTarget(target) {
             target.el.innerHTML = [...target.text].map((c, i) => {
-                const caseClass = c === c.toUpperCase() ? 'bi-upper' : 'bi-lower';
+                const caseClass = c !== c.toLowerCase() ? 'bi-upper' : 'bi-lower';
                 const typedClass = i < target.typed ? ' bi-typed' : '';
                 return `<span class="${caseClass}${typedClass}">${c}</span>`;
             }).join('');
         }
 
-        function spawn() {
-            const text = logic.generateTarget(currentLevel());
+        function groupSize() {
+            return Math.min(MAX_GROUP_SIZE, START_GROUP_SIZE + Math.floor((game.wave - 1) / WAVES_PER_GROUP_STEP));
+        }
+
+        function uniqueText() {
+            let text = logic.generateTarget(currentLevel());
+            for (let i = 0; i < UNIQUE_TEXT_TRIES && game.targets.some(t => t.text === text); i++) {
+                text = logic.generateTarget(currentLevel());
+            }
+            return text;
+        }
+
+        function freeCenter(width, taken) {
+            const arenaWidth = elements.arena.clientWidth;
+            const half = width / 2 + TARGET_GAP_PX;
+            const lanes = LANES.slice().sort(() => Math.random() - 0.5);
+            for (const lane of lanes) {
+                const wanted = (lane + (Math.random() * 2 - 1) * LANE_JITTER) / 100 * arenaWidth;
+                const center = Math.min(arenaWidth - half, Math.max(half, wanted));
+                if (taken.every(t => Math.abs(t.center - center) >= t.half + half)) return { center, half };
+            }
+            return null;
+        }
+
+        function spawnTarget(index, taken) {
+            const text = uniqueText();
             const el = document.createElement('div');
             el.className = 'bi-target';
-            const target = { text, typed: 0, x: 8 + Math.random() * 84, y: -40, el };
-            el.style.left = `${target.x}%`;
+            const target = { text, typed: 0, x: 50, y: -40 - index * GROUP_STAGGER_PX, el };
             renderTarget(target);
             elements.arena.appendChild(el);
+            const spot = freeCenter(el.offsetWidth, taken);
+            if (!spot) {
+                el.remove();
+                return null;
+            }
+            taken.push(spot);
+            target.x = spot.center / elements.arena.clientWidth * 100;
+            el.style.left = `${target.x}%`;
             game.targets.push(target);
+            return text;
+        }
+
+        function spawn() {
+            const taken = [];
+            const texts = [];
+            for (let i = 0; i < groupSize(); i++) {
+                const text = spawnTarget(i, taken);
+                if (!text) break;
+                texts.push(text);
+            }
             const { spawn: interval } = difficulty(game.elapsed);
-            game.nextSpawn = game.elapsed + interval * (0.6 + 0.4 * text.length);
+            const groupSeconds = texts.reduce((sum, text) => sum + interval * (0.6 + 0.4 * text.length), 0);
+            game.nextSpawn = game.elapsed + groupSeconds;
         }
 
         function toast(text, big) {
@@ -224,10 +284,12 @@
 
         function startOverlayHtml() {
             const level = currentLevel();
-            const kind = level.maxTargetLength === 1 ? 'losse letters' : `letters en combinaties tot ${level.maxTargetLength} letters`;
+            const kind = level.maxNumber
+                ? `woorden en getallen tot ${level.maxNumber} met dieren, zoals "3 Apen."`
+                : level.maxTargetLength === 1 ? 'losse letters' : `letters en combinaties tot ${level.maxTargetLength} letters`;
             return `
                 <div class="bi-overlay-title">Niveau ${level.name}</div>
-                <p>Schiet de vallende ${kind} af door ze precies te typen, ook hoofdletters!</p>
+                <p>Schiet de vallende ${kind} af door ze precies te typen, ook hoofdletters${currentLevel().punctuation.length ? ` en leestekens (${currentLevel().punctuation.join(" ")})` : ""}!</p>
                 <p><span class="bi-upper bi-legend">Oranje</span> = hoofdletter: houd <kbd>Shift</kbd> ingedrukt!</p>
                 <p class="bi-overlay-hint">Druk op <kbd>spatie</kbd> om te beginnen</p>`;
         }
@@ -281,17 +343,17 @@
 
             const previousLevelBest = logic.bestScore(attempts, levelIndex);
             const previousUnlocked = unlockedCount();
-            const previousSpotted = spotted().spotted.length;
 
+            let newBirds = [];
             if (game.keystrokes > 0) {
-                attempts.push({
+                newBirds = logic.recordAttempt(progress, {
                     ts: new Date().toISOString(),
                     level: levelIndex,
                     score,
                     hits: game.hits,
                     accuracy: acc,
                     seconds: Math.round(game.elapsed)
-                });
+                }, birds, levels.length, unlockScore, perLevel);
                 saveProgress();
             }
 
@@ -309,7 +371,6 @@
                 lines.push(`🔓 Niveau ${levels[previousUnlocked].name} ontgrendeld!`);
             }
             const nowSpotted = spotted();
-            const newBirds = nowSpotted.spotted.slice(previousSpotted);
             newBirds.forEach(bird => {
                 lines.push(`Nieuwe vogel gespot: ${bird.emoji} ${bird.name}!`);
             });
@@ -317,7 +378,7 @@
             if (newBirds.length) setTimeout(() => app.sound.play('bird'), 700);
             const speedBird = logic.birdForScore(nowSpotted.spotted, score);
             if (speedBird) lines.push(`Je was zo vlug als een ${speedBird.name.toLowerCase()} ${speedBird.emoji}`);
-            if ((nowSpotted.countByLevel[levelIndex] || 0) >= app.config.birdsPerLevel && nowSpotted.spotted.length < birds.length) {
+            if (nowSpotted.atCurrentLevel >= perLevel && nowSpotted.next) {
                 lines.push('Op dit niveau heb je alle vogels gespot. Nieuwe vogels vind je op een ander niveau!');
             }
 
@@ -389,7 +450,8 @@
             }
             if (event.key.length !== 1) return;
             event.preventDefault();
-            if (/^[a-zA-Z]$/.test(event.key)) handleLetter(event.key);
+            const expectsSpace = game.locked && game.locked.text[game.locked.typed] === ' ';
+            if (event.key !== ' ' || expectsSpace) handleLetter(event.key);
         }
 
         function selectLevel(index) {
@@ -406,7 +468,9 @@
         function renderLevelInfo() {
             const level = currentLevel();
             elements.levelName.textContent = `Niveau ${level.name}`;
-            elements.keyboard.innerHTML = app.keyboard.renderKeyboard([...level.letters, 'Shift']);
+            const markKeys = level.punctuation.map(m => KEY_FOR_MARK[m] || m);
+            const numberKeys = level.maxNumber ? [...level.digits, 'Spatie'] : [];
+            elements.keyboard.innerHTML = app.keyboard.renderKeyboard([...level.letters, ...markKeys, ...numberKeys, 'Shift']);
         }
 
         function renderGoal() {
@@ -417,9 +481,8 @@
             parts.push(nextMedal
                 ? `Volgend doel: ${nextMedal.icon} ${nextMedal.label} bij ${nextMedal.score}`
                 : `${medals[medal].icon} Alle medailles! Verbeter je record`);
-            const { spotted: seen, countByLevel } = spotted();
-            const bird = birds[seen.length];
-            if (bird && (countByLevel[progress.currentLevel] || 0) >= app.config.birdsPerLevel) {
+            const { spotted: seen, next: bird, atCurrentLevel } = spotted();
+            if (bird && atCurrentLevel >= perLevel) {
                 parts.push(`🐦 Alle vogels van dit niveau gespot`);
             } else if (bird && !seen.length) {
                 parts.push('Speel een potje en spot je eerste vogel');

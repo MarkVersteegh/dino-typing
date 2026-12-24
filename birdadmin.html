@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Vogel Admin</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #1a1a2e;
+        color: #e0e0e0;
+        padding: 24px;
+        font-size: 13px;
+      }
+
+      h1 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+
+      h1 a {
+        font-size: 13px;
+        font-weight: 400;
+        margin-left: 12px;
+        color: #888;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 24px;
+        border-bottom: 2px solid #2a2a4a;
+      }
+
+      .tab-btn {
+        padding: 8px 20px;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        color: #888;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn:hover {
+        color: #c0c0e0;
+      }
+
+      .tab-btn.active {
+        color: #667eea;
+        border-bottom-color: #667eea;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      .summary {
+        color: #888;
+        margin-bottom: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #16213e;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      thead th {
+        background: #0f3460;
+        color: #a0b4d6;
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid #1e2d4a;
+      }
+
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #1e2d4a;
+      }
+
+      td {
+        padding: 6px 10px;
+        vertical-align: middle;
+      }
+
+      .col-num {
+        color: #555;
+        width: 32px;
+        text-align: right;
+      }
+
+      .img-cell img {
+        height: 48px;
+        width: 64px;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+      }
+
+      .img-missing {
+        height: 48px;
+        width: 64px;
+        background: #2a2a2a;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+
+      .emoji {
+        font-size: 24px;
+      }
+
+      .bird-name {
+        font-weight: 600;
+      }
+
+      .bird-id,
+      .latin {
+        color: #666;
+        font-size: 11px;
+      }
+
+      .bird-id {
+        font-family: monospace;
+      }
+
+      .latin {
+        font-style: italic;
+      }
+
+      .status-ok {
+        color: #4ade80;
+      }
+
+      .status-warn {
+        color: #fbbf24;
+      }
+
+      .status-err {
+        color: #f87171;
+      }
+
+      .links a {
+        display: inline-block;
+        margin-right: 8px;
+        color: #667eea;
+        text-decoration: none;
+      }
+
+      .links a:hover {
+        color: #a5b4fc;
+      }
+
+      .col-text {
+        max-width: 300px;
+        color: #888;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .profile-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .profile-btn {
+        padding: 6px 20px;
+        border-radius: 20px;
+        border: 2px solid #2a2a4a;
+        background: #16213e;
+        color: #888;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .profile-btn:hover {
+        border-color: #667eea;
+        color: #c0c0e0;
+      }
+
+      .profile-btn.active {
+        border-color: var(--profile-color);
+        color: var(--profile-color);
+        background: #1e1e3a;
+      }
+
+      .progress-section {
+        margin-bottom: 32px;
+      }
+
+      .progress-section h3 {
+        color: #a0b4d6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+      }
+
+      .chip-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 2px solid #444;
+        background: #2a2a3a;
+        color: #666;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+        min-width: 64px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .chip:hover {
+        filter: brightness(1.25);
+      }
+
+      .chip.selected {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
+      }
+
+      .chip.unlocked {
+        background: #14532d;
+        border-color: #4ade80;
+        color: #4ade80;
+      }
+
+      .chip small {
+        display: block;
+        font-weight: 400;
+        font-size: 10px;
+        opacity: 0.8;
+      }
+
+      .delete-btn,
+      .reset-btn {
+        background: #3d1515;
+        border: 1px solid #7f1d1d;
+        color: #f87171;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .delete-btn {
+        padding: 2px 8px;
+        font-size: 11px;
+      }
+
+      .reset-btn {
+        padding: 8px 18px;
+        font-size: 12px;
+      }
+
+      .delete-btn:hover,
+      .reset-btn:hover {
+        background: #7f1d1d;
+      }
+
+      .empty {
+        color: #666;
+        font-style: italic;
+      }
+
+      .saved-toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #14532d;
+        color: #4ade80;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+
+      .saved-toast.show {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🐦 Vogel Admin <a href="dinoadmin.html">→ Dino Admin</a></h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="vogels">Vogels</button>
+      <button class="tab-btn" data-tab="voortgang">Voortgang</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-vogels">
+      <p class="summary" id="summary"></p>
+      <div id="bird-table"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-voortgang">
+      <div class="profile-tabs" id="profile-tabs"></div>
+      <div id="progress-content"></div>
+    </div>
+
+    <div class="saved-toast" id="saved-toast">Opgeslagen ✓</div>
+
+    <script src="data/levels.js"></script>
+    <script src="data/words.js"></script>
+    <script src="data/birds.js"></script>
+    <script src="data/bird-photos.js"></script>
+    <script src="src/config.js"></script>
+    <script src="src/stats.js"></script>
+    <script src="src/bird-levels.js"></script>
+    <script>
+      const app = window.MousePracticeApp;
+      const birds = window.BIRD_DB;
+      const photosById = window.BIRD_PHOTOS || {};
+      const logic = app.birdLevels;
+      const config = app.config;
+      const levels = logic.buildLevels(config.levels, window.WORD_DB, window.ANIMAL_WORDS, window.ANIMAL_PLURALS);
+      const medals = config.birdMedals;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`);
+          });
+        });
+      });
+
+      function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      }
+
+      // ── Vogels ────────────────────────────────────────────────────
+      function renderBird(bird, index) {
+        const photos = photosById[bird.id] || [];
+        const countClass = photos.length >= 3 ? "status-ok" : photos.length > 0 ? "status-warn" : "status-err";
+        const thumb = photos.length
+          ? `<a href="${escapeHtml(photos[0].source)}" target="_blank"><img src="${escapeHtml(photos[0].src)}" alt="${escapeHtml(bird.name)}"></a>`
+          : `<div class="img-missing">${bird.emoji}</div>`;
+        const credits = photos.map((p) => `${escapeHtml(p.author)} (${escapeHtml(p.license)})`).join("<br>");
+        const wikiUrl = `https://nl.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(bird.latin)}`;
+        const bowUrl = `https://birdsoftheworld.org/bow/species/${encodeURIComponent(bird.bow)}/cur/introduction`;
+
+        return `<tr>
+            <td class="col-num">${index + 1}</td>
+            <td class="img-cell">${thumb}</td>
+            <td class="emoji">${bird.emoji}</td>
+            <td>
+                <div class="bird-name">${escapeHtml(bird.name)}</div>
+                <div class="latin">${escapeHtml(bird.latin)}</div>
+                <div class="bird-id">${bird.id}</div>
+            </td>
+            <td>${bird.minScore}</td>
+            <td class="${countClass}">${photos.length}</td>
+            <td class="col-text">${credits || "—"}</td>
+            <td class="links">
+                <a href="${wikiUrl}" target="_blank" title="Wikipedia">Wiki</a>
+                <a href="${bowUrl}" target="_blank" title="Birds of the World">BOW</a>
+            </td>
+            <td class="col-text">${escapeHtml(bird.fact)}</td>
+        </tr>`;
+      }
+
+      function renderBirdsTab() {
+        const withPhotos = birds.filter((b) => (photosById[b.id] || []).length).length;
+        document.getElementById("summary").textContent =
+          `${birds.length} vogels — ${withPhotos} met foto's · ${levels.length} niveaus × ${config.birdsPerLevel} vogels per niveau = ${levels.length * config.birdsPerLevel} plekken`;
+        document.getElementById("bird-table").innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Foto</th><th></th><th>Naam</th><th>Min. score</th>
+                        <th>Foto's</th><th>Fotografen (licentie)</th><th>Links</th><th>Feitje</th>
+                    </tr>
+                </thead>
+                <tbody>${birds.map(renderBird).join("")}</tbody>
+            </table>`;
+      }
+
+      // ── Voortgang ─────────────────────────────────────────────────
+      let activeProfile = config.profiles[0].id;
+
+      function storageKey(profileId) {
+        return `${config.birdStorageKeyPrefix}-${profileId}`;
+      }
+
+      function loadProgress(profileId) {
+        let data = {};
+        try {
+          data = JSON.parse(localStorage.getItem(storageKey(profileId)) || "{}");
+        } catch {}
+        const progress = {
+          ...data,
+          currentLevel: data.currentLevel || 0,
+          attempts: Array.isArray(data.attempts) ? data.attempts : [],
+        };
+        logic.ensureUnlocks(progress, birds, levels.length, medals[0].score, config.birdsPerLevel);
+        return progress;
+      }
+
+      function saveProgress(profileId, progress) {
+        localStorage.setItem(storageKey(profileId), JSON.stringify(progress));
+        const toast = document.getElementById("saved-toast");
+        toast.classList.add("show");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      function updateProgress(change) {
+        const progress = loadProgress(activeProfile);
+        change(progress);
+        saveProgress(activeProfile, progress);
+        renderProgressTab();
+      }
+
+      function setMaxLevel(index) {
+        updateProgress((progress) => {
+          progress.unlockedLevels = index + 1;
+          progress.currentLevel = Math.min(progress.currentLevel, index);
+        });
+      }
+
+      function toggleBird(id) {
+        updateProgress((progress) => {
+          const index = progress.spottedBirds.findIndex((s) => s.id === id);
+          if (index >= 0) progress.spottedBirds.splice(index, 1);
+          else progress.spottedBirds.push({ id, level: null });
+        });
+      }
+
+      function renderProgressTab() {
+        document.getElementById("profile-tabs").innerHTML = config.profiles
+          .map((p) => `<button class="profile-btn ${p.id === activeProfile ? "active" : ""}"
+                style="--profile-color:${p.color}" data-profile="${p.id}">${p.name}</button>`)
+          .join("");
+        document.querySelectorAll(".profile-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeProfile = btn.dataset.profile;
+            renderProgressTab();
+          });
+        });
+
+        const progress = loadProgress(activeProfile);
+        const attempts = progress.attempts;
+        const unlocked = progress.unlockedLevels;
+        const levelByBird = Object.fromEntries(progress.spottedBirds.map((s) => [s.id, s.level]));
+        const profileName = config.profiles.find((p) => p.id === activeProfile).name;
+
+        const levelChips = levels.map((level, i) => {
+          const best = logic.bestScore(attempts, i);
+          const medal = logic.medalIndex(best, medals);
+          return `<button class="chip ${i < unlocked ? "unlocked" : ""} ${i === unlocked - 1 ? "selected" : ""}" data-level="${i}">
+              ${level.name} ${medal >= 0 ? medals[medal].icon : ""}
+              <small>record ${best}</small>
+          </button>`;
+        }).join("");
+
+        const birdChips = birds.map((b) => {
+          const isSpotted = b.id in levelByBird;
+          const level = levels[levelByBird[b.id]];
+          const detail = !isSpotted ? `score ${b.minScore}` : level ? `niveau ${level.name}` : "handmatig";
+          return `<button class="chip ${isSpotted ? "unlocked" : ""}" data-bird="${b.id}">
+              ${b.emoji} ${escapeHtml(b.name)}
+              <small>${detail}</small>
+          </button>`;
+        }).join("");
+
+        const attemptRows = attempts
+          .map((a, i) => ({ a, i }))
+          .reverse()
+          .map(({ a, i }) => `<tr>
+              <td>${app.stats.formatDate(a.ts)}</td>
+              <td>${levels[a.level] ? levels[a.level].name : a.level}</td>
+              <td>${a.score}</td><td>${a.hits}</td><td>${a.accuracy}%</td><td>${a.seconds} s</td>
+              <td><button class="delete-btn" data-attempt="${i}">Verwijder</button></td>
+          </tr>`).join("");
+
+        document.getElementById("progress-content").innerHTML = `
+            <div class="progress-section">
+                <h3>Niveaus — tot en met niveau <strong>${levels[unlocked - 1].name}</strong> (klik om in te stellen; brons = ${medals[0].score} opent in het spel het volgende)</h3>
+                <div class="chip-grid">${levelChips}</div>
+            </div>
+            <div class="progress-section">
+                <h3>Vogels — ${progress.spottedBirds.length} / ${birds.length} gespot (klik om aan/uit te zetten; in het spel max ${config.birdsPerLevel} per niveau)</h3>
+                <div class="chip-grid">${birdChips}</div>
+            </div>
+            <div class="progress-section">
+                <h3>Potjes (${attempts.length})</h3>
+                ${attempts.length ? `<table>
+                    <thead><tr><th>Datum</th><th>Niveau</th><th>Score</th><th>Letters</th><th>Nauwk.</th><th>Tijd</th><th></th></tr></thead>
+                    <tbody>${attemptRows}</tbody>
+                </table>` : '<p class="empty">Nog geen potjes gespeeld.</p>'}
+            </div>
+            <button class="reset-btn" id="reset-btn">⚠ Reset Vlugge Vogels-voortgang ${profileName}</button>`;
+
+        document.querySelectorAll("[data-level]").forEach((btn) => {
+          btn.addEventListener("click", () => setMaxLevel(Number(btn.dataset.level)));
+        });
+        document.querySelectorAll("[data-bird]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleBird(btn.dataset.bird));
+        });
+        document.querySelectorAll(".delete-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            updateProgress((progress) => progress.attempts.splice(Number(btn.dataset.attempt), 1));
+          });
+        });
+        document.getElementById("reset-btn").addEventListener("click", () => {
+          if (!confirm(`Vlugge Vogels-voortgang van ${profileName} resetten?`)) return;
+          localStorage.removeItem(storageKey(activeProfile));
+          renderProgressTab();
+        });
+      }
+
+      renderBirdsTab();
+      renderProgressTab();
+    </script>
+  </body>
+</html>

@@ -139,6 +139,14 @@
                     Number.isFinite(a.seconds)
                 );
             }
+            if (Number.isInteger(data.unlockedLevels) && data.unlockedLevels >= 1) {
+                progress.unlockedLevels = data.unlockedLevels;
+            }
+            if (Array.isArray(data.spottedBirds)) {
+                progress.spottedBirds = data.spottedBirds.filter(s =>
+                    s && typeof s.id === 'string' && (s.level === null || Number.isInteger(s.level))
+                );
+            }
         } catch {
             localStorage.removeItem(birdStorageKey());
         }
