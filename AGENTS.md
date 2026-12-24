@@ -89,11 +89,11 @@ Exercise-generator (`exercise-generator.js`):
 
 ## Vlugge Vogels (tab)
 
-Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en kleine letters door elkaar; `f` ≠ `F`.
+Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en kleine letters door elkaar; `f` ≠ `F`. Hoofdletters worden oranje en iets groter getoond (`.bi-upper`, CSS-variabele `--upper-color` per thema).
 
 - 13 niveaus, afgeleid van de letter-groepen in `TYPING_LEVELS` (variant `a`, alleen a–z). Doelwitlengte groeit: niveau 1–3 losse letters, daarna tot 4 tekens.
 - Eerste getypte letter kiest het laagste passende doelwit en lockt het; volgende letters moeten dat doelwit afmaken.
-- 3 levens. Elke 10 s een nieuw in-game *Level* (golf): sneller tempo + grote banner met vogelzwerm. Niet verwarren met *Niveau* (letterset).
+- 3 levens. Valt een letter op de grond: leven eraf, geluid, en het speelveld wordt leeggemaakt (1 s pauze in spawnen; tempo/golf blijven gelijk). Elke 10 s een nieuw in-game *Level* (golf) met grote banner: valtijd ×0,92 (9 s → min 2,5 s, ~Level 16), tijd tussen nieuwe letters ×0,96 (1,6 s → min 0,6 s, ~Level 25). Niet verwarren met *Niveau* (letterset).
 - Feedback tijdens het spel: +punten bij raak, reeks-toasts (10/25/50/100/200 op rij), live record/medaille-melding, levens-melding, geluidjes (`app.sound.play('<naam>')`; namen staan in `SOUNDS`, een test controleert dat elke gebruikte naam bestaat).
 - Score = geraakte letters × (nauwkeurigheid/100)² (`stats.calcScore`).
 - Medailles per niveau (`config.birdMedals`); brons opent het volgende niveau.

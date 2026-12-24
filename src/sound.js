@@ -11,7 +11,11 @@
         shoot:    [{ f: 900, to: 1500, t: 0, d: 0.05, type: 'square', g: 0.03 }],
         hit:      [{ f: 660, to: 1100, t: 0, d: 0.1, type: 'triangle', g: 0.12 }],
         miss:     [{ f: 200, to: 150, t: 0, d: 0.1, type: 'sawtooth', g: 0.04 }],
-        lifeLost: [{ f: 420, to: 110, t: 0, d: 0.4, type: 'sawtooth', g: 0.08 }],
+        lifeLost: [
+            { f: 520, to: 440, t: 0, d: 0.18, type: 'square', g: 0.12 },
+            { f: 440, to: 330, t: 0.2, d: 0.18, type: 'square', g: 0.12 },
+            { f: 330, to: 110, t: 0.4, d: 0.45, type: 'square', g: 0.12 }
+        ],
         start:    arpeggio([440, 660], 0.09, 0.12, 'triangle', 0.1),
         levelUp:  arpeggio([523, 659, 784], 0.08, 0.14, 'triangle', 0.12),
         streak:   arpeggio([988, 1319], 0.06, 0.1, 'sine', 0.1),

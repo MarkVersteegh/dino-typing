@@ -1,4 +1,5 @@
 :root {
+    --upper-color: #d9480f;
     /* Light Theme (default) */
     --bg-gradient-start: #667eea;
     --bg-gradient-end: #764ba2;
@@ -31,6 +32,7 @@
 }
 
 :root[data-theme="dinosaur"] {
+    --upper-color: #b3400a;
     /* Dinosaur Theme */
     --bg-gradient-start: #2d5016;
     --bg-gradient-end: #5a7c3e;
@@ -73,6 +75,7 @@ html[data-theme="dinosaur"] body > * {
 }
 
 :root[data-theme="dark"] {
+    --upper-color: #ffa94d;
     /* Dark Theme */
     --bg-gradient-start: #0f172a;
     --bg-gradient-end: #1e293b;
@@ -1240,7 +1243,7 @@ button {
     border-radius: 10px;
     background: var(--bg-white);
     color: var(--text-dark);
-    font-family: 'Courier New', monospace;
+    font-family: Verdana, Tahoma, sans-serif;
     font-size: 30px;
     font-weight: 700;
     line-height: 1;
@@ -1248,13 +1251,27 @@ button {
     will-change: transform;
 }
 
+.bi-upper {
+    color: var(--upper-color);
+    font-size: 1.15em;
+}
+
+.bi-lower {
+    color: var(--text-dark);
+}
+
 .bi-target.bi-locked {
     border-color: var(--primary-color);
     box-shadow: 0 0 0 4px rgba(80, 170, 255, 0.28);
 }
 
-.bi-typed {
+.bi-target .bi-typed {
     color: var(--success-color);
+}
+
+.bi-legend {
+    font-weight: 700;
+    font-size: inherit;
 }
 
 .bi-target.bi-pop {

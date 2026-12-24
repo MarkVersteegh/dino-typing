@@ -4,12 +4,14 @@
     const START_FALL_SECONDS = 9;
     const MIN_FALL_SECONDS = 2.5;
     const START_SPAWN_SECONDS = 1.6;
-    const MIN_SPAWN_SECONDS = 0.45;
+    const MIN_SPAWN_SECONDS = 0.6;
     const SPEEDUP_EVERY_SECONDS = 10;
-    const SPEEDUP_FACTOR = 0.9;
+    const FALL_SPEEDUP_FACTOR = 0.92;
+    const SPAWN_SPEEDUP_FACTOR = 0.96;
     const GROUND_MARGIN = 56;
     const MAX_FRAME_SECONDS = 0.05;
     const RECORDS_SHOWN = 5;
+    const PAUSE_AFTER_LIFE_LOST_SECONDS = 1;
     const STREAK_MILESTONES = [10, 25, 50, 100, 200];
     const BANNER_FLOCK_MIN = 4;
     const BANNER_FLOCK_MAX = 7;
@@ -36,10 +38,10 @@
         }
 
         function difficulty(elapsed) {
-            const factor = Math.pow(SPEEDUP_FACTOR, waveAt(elapsed) - 1);
+            const steps = waveAt(elapsed) - 1;
             return {
-                fall: Math.max(MIN_FALL_SECONDS, START_FALL_SECONDS * factor),
-                spawn: Math.max(MIN_SPAWN_SECONDS, START_SPAWN_SECONDS * factor)
+                fall: Math.max(MIN_FALL_SECONDS, START_FALL_SECONDS * Math.pow(FALL_SPEEDUP_FACTOR, steps)),
+                spawn: Math.max(MIN_SPAWN_SECONDS, START_SPAWN_SECONDS * Math.pow(SPAWN_SPEEDUP_FACTOR, steps))
             };
         }
 
@@ -60,9 +62,11 @@
         }
 
         function renderTarget(target) {
-            const done = target.text.slice(0, target.typed);
-            const rest = target.text.slice(target.typed);
-            target.el.innerHTML = `<span class="bi-typed">${done}</span>${rest}`;
+            target.el.innerHTML = [...target.text].map((c, i) => {
+                const caseClass = c === c.toUpperCase() ? 'bi-upper' : 'bi-lower';
+                const typedClass = i < target.typed ? ' bi-typed' : '';
+                return `<span class="${caseClass}${typedClass}">${c}</span>`;
+            }).join('');
         }
 
         function spawn() {
@@ -137,9 +141,17 @@
             if (game.locked === target) game.locked = null;
         }
 
+        function clearField() {
+            game.targets.forEach(t => removeLater(t.el, 'bi-pop'));
+            game.targets = [];
+            game.locked = null;
+            game.nextSpawn = game.elapsed + PAUSE_AFTER_LIFE_LOST_SECONDS;
+        }
+
         function targetLanded(target) {
             dropTarget(target);
             removeLater(target.el, 'bi-splat');
+            clearField();
             game.lives--;
             game.streak = 0;
             app.sound.play('lifeLost');
@@ -185,6 +197,7 @@
             const ground = groundY();
             const speed = (ground + 40) / difficulty(game.elapsed).fall;
             game.targets.slice().forEach(target => {
+                if (!game.targets.includes(target)) return;
                 target.y += speed * dt;
                 target.el.style.transform = `translate(-50%, ${target.y}px)`;
                 if (target.y >= ground) targetLanded(target);
@@ -215,6 +228,7 @@
             return `
                 <div class="bi-overlay-title">Niveau ${level.name}</div>
                 <p>Schiet de vallende ${kind} af door ze precies te typen, ook hoofdletters!</p>
+                <p><span class="bi-upper bi-legend">Oranje</span> = hoofdletter: houd <kbd>Shift</kbd> ingedrukt!</p>
                 <p class="bi-overlay-hint">Druk op <kbd>spatie</kbd> om te beginnen</p>`;
         }
 
