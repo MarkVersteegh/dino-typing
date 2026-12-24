@@ -199,5 +199,5 @@
         return { updateDisplay, calcScore };
     }
 
-    app.stats = { createStats, calcScore, getTrend };
+    app.stats = { createStats, calcScore, getTrend, formatDate };
 })();

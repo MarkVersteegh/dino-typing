@@ -214,6 +214,7 @@
                 selectLevel(state.currentLevel + 1);
             }
 
+            app.sound.play(messageType === 'unlock' ? 'record' : 'complete');
             showMessage(message, messageType);
         }
 

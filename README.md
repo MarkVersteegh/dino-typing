@@ -10,8 +10,10 @@ Live at **https://dinotypen.nl**.
 - **Three variants per group:** `a` puts a new key in every block, `b` in about 70% of blocks, and `c` draws at random from every key learned so far.
 - **On-screen keyboard** that highlights the next key.
 - **Dino collection:** 171 dinosaurs (common, rare, epic, legendary). Finishing an exercise with at least 70% accuracy unlocks the next one. Each dino has an info card, and its "Extra" tab unlocks after a 4-line bonus exercise.
+- **Vlugge Vogels tab (`#vogels`):** letters fall from the sky and you shoot them down by typing them exactly, with upper and lower case mixed. It starts with single letters (`f j F J`) and moves on to combinations of up to 4 letters. The pace keeps rising, you have 3 lives, and each level awards bronze, silver and gold medals. Good scores unlock 26 birds, from the dodo to the peregrine falcon, at most two per level. Each bird has a detail card with photos, facts and links to Wikipedia and Birds of the World.
 - **Highscores and progress:** speed chart, personal bests and a skill scale. Score = characters per minute × (accuracy / 100)².
 - **Profiles and themes:** three built-in profiles, each with its own progress in `localStorage`, and light, dinosaur and dark themes.
+- **Sound effects:** short synthesised sounds (Web Audio, no audio files). The 🔊 button at the top left turns all sound off.
 
 ## Running locally
 
@@ -36,7 +38,7 @@ The tests use Node's built-in test runner (Node 18+), with no packages to instal
 node --test tests/*.test.js
 ```
 
-They cover level definitions, the word list, exercise generation, state loading and migration, score calculation and the dino data.
+They cover level definitions, the word list, exercise generation, state loading and migration, score calculation, the dino data and the Vlugge Vogels logic.
 
 ## Project structure
 
@@ -46,6 +48,8 @@ src/          Game modules (vanilla JS, IIFE per module, shared via window.Mouse
 data/
   levels.js            Level definitions (window.TYPING_LEVELS)
   words.js             Dutch word list for exercises (window.WORD_DB)
+  birds.js             Birds for the Vlugge Vogels tab (window.BIRD_DB)
+  bird-photos.js       Bird photo credits (generated)
   dinos.js             Dino database (generated)
   dinosaur-pictures.js Cached DinosaurPictures.org data (generated)
   images/              Card, hero, fandom and footprint images
@@ -64,9 +68,12 @@ python tools/download_dino_content.py            # card/hero images, DinosaurPic
 python tools/download_dino_content.py --force    # re-download existing files
 python tools/download_fandom_renders.py          # one-off: JWA hybrid renders
 python tools/fetch_jwa_legendaries.py            # one-off: prints dinos.js entries for JWA legendaries
+python tools/download_bird_photos.py             # bird photos from Wikimedia Commons (free licences only)
 ```
 
-`data/dinos.js`, `data/dinosaur-pictures.js` and `data/dinosaur-pictures-cache/` are generated: do not edit them by hand.
+Bird photos come from Wikimedia Commons under free licences. Each photo's author and licence appear on its bird's detail card.
+
+`data/dinos.js`, `data/dinosaur-pictures.js`, `data/dinosaur-pictures-cache/` and `data/bird-photos.js` are generated: do not edit them by hand.
 
 ## Deployment
 

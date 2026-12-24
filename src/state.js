@@ -115,5 +115,42 @@
         }));
     }
 
-    app.state = { defaultState, loadProgress, saveProgress, getActiveProfile, setActiveProfile };
+    function birdStorageKey() {
+        return `${app.config.birdStorageKeyPrefix}-${getActiveProfile()}`;
+    }
+
+    function loadBirdProgress() {
+        const progress = { currentLevel: 0, attempts: [] };
+        const saved = localStorage.getItem(birdStorageKey());
+        if (!saved) return progress;
+
+        try {
+            const data = JSON.parse(saved);
+            if (Number.isInteger(data.currentLevel) && data.currentLevel >= 0) {
+                progress.currentLevel = data.currentLevel;
+            }
+            if (Array.isArray(data.attempts)) {
+                progress.attempts = data.attempts.filter(a =>
+                    a && typeof a.ts === 'string' &&
+                    Number.isInteger(a.level) &&
+                    Number.isFinite(a.score) &&
+                    Number.isFinite(a.hits) &&
+                    Number.isFinite(a.accuracy) &&
+                    Number.isFinite(a.seconds)
+                );
+            }
+        } catch {
+            localStorage.removeItem(birdStorageKey());
+        }
+        return progress;
+    }
+
+    function saveBirdProgress(progress) {
+        localStorage.setItem(birdStorageKey(), JSON.stringify(progress));
+    }
+
+    app.state = {
+        defaultState, loadProgress, saveProgress, getActiveProfile, setActiveProfile,
+        loadBirdProgress, saveBirdProgress
+    };
 })();

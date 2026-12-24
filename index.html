@@ -14,9 +14,16 @@
 </head>
 <body>
     <div class="container">
+        <button class="sound-toggle" id="sound-toggle" type="button"></button>
         <div id="profile-widget"></div>
         <h1>⌨️ Typen Leren</h1>
 
+        <nav class="tabs" aria-label="Spelmodus">
+            <button class="tab-button" type="button" data-tab="typing">⌨️ Typen</button>
+            <button class="tab-button" type="button" data-tab="birds">🐦 Vlugge Vogels</button>
+        </nav>
+
+        <div class="tab-panel" id="tab-typing">
         <div class="header">
             <div class="level-info">
                 <div class="level-name" id="current-level">Niveau 1</div>
@@ -81,6 +88,60 @@
             </div>
             <div class="dino-collection-sections" id="dino-grid"></div>
         </div>
+        </div>
+
+        <div class="tab-panel" id="tab-birds" hidden>
+            <div class="header">
+                <div class="level-info">
+                    <div class="level-name" id="bi-level-name">Niveau 1</div>
+                    <div class="level-letters" id="bi-keyboard"></div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="bi-score">0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="bi-accuracy">—</div>
+                        <div class="stat-label">Nauwkeurigheid</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="bi-time">0</div>
+                        <div class="stat-label">Seconden</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bi-goal" id="bi-goal"></div>
+
+            <div class="bi-arena" id="bi-arena">
+                <div class="bi-wave" id="bi-wave">Level 1</div>
+                <div class="bi-lives" id="bi-lives">❤️❤️❤️</div>
+                <div class="bi-caps-warning" id="bi-caps-warning" hidden>⚠️ Caps Lock staat aan</div>
+                <div class="bi-toasts" id="bi-toasts"></div>
+                <div class="bi-ground"></div>
+                <div class="bi-player" id="bi-player"></div>
+                <div class="bi-overlay" id="bi-overlay"></div>
+            </div>
+
+            <div class="levels-section">
+                <h2>Niveaus</h2>
+                <div class="levels-grid" id="bi-levels"></div>
+            </div>
+
+            <div class="stats-section">
+                <h2>Records <span class="hs-formula">score = geraakte letters × nauwkeurigheid²</span></h2>
+                <div id="bi-records"></div>
+            </div>
+
+            <div class="collection-section">
+                <h2>Vogels gespot</h2>
+                <div class="collection-summary">
+                    <span id="bi-bird-count">0 vogels gespot</span>
+                </div>
+                <div class="bird-grid" id="bi-birds"></div>
+            </div>
+        </div>
     </div>
 
     <div class="dino-info-overlay" id="dino-info-overlay" aria-hidden="true">
@@ -90,12 +151,22 @@
         </div>
     </div>
 
+    <div class="dino-info-overlay" id="bird-detail-overlay" aria-hidden="true">
+        <div class="bird-detail" role="dialog" aria-modal="true" aria-labelledby="bird-detail-title">
+            <button class="dino-info-close" id="bird-detail-close" type="button" aria-label="Sluit vogelkaart">&times;</button>
+            <div id="bird-detail-panel"></div>
+        </div>
+    </div>
+
     <script src="data/dinos.js"></script>
     <script src="data/dinosaur-pictures.js"></script>
     <script src="data/levels.js"></script>
     <script src="data/words.js"></script>
+    <script src="data/birds.js"></script>
+    <script src="data/bird-photos.js"></script>
     <script src="src/config.js"></script>
     <script src="src/theme.js"></script>
+    <script src="src/sound.js"></script>
     <script src="src/footprints.js"></script>
     <script src="src/state.js"></script>
     <script src="src/profiles.js"></script>
@@ -105,6 +176,9 @@
     <script src="src/keyboard.js"></script>
     <script src="src/exercise-generator.js"></script>
     <script src="src/typing-game.js"></script>
+    <script src="src/bird-levels.js"></script>
+    <script src="src/bird-detail.js"></script>
+    <script src="src/bird-game.js"></script>
     <script src="src/app.js"></script>
     <script>
         window.MousePracticeApp.theme.initTheme();

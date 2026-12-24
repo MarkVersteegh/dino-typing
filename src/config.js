@@ -15,6 +15,14 @@
         extraExerciseLineCount: 4,
         minLineLength: 22,
         lineLengthVariation: 3,
-        unlockAccuracyThreshold: 70
+        unlockAccuracyThreshold: 70,
+        birdStorageKeyPrefix: 'typing-birds',
+        birdLives: 3,
+        birdsPerLevel: 2,
+        birdMedals: [
+            { label: 'Brons',  icon: '🥉', score: 25 },
+            { label: 'Zilver', icon: '🥈', score: 50 },
+            { label: 'Goud',   icon: '🥇', score: 100 },
+        ]
     };
 })();

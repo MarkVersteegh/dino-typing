@@ -8,7 +8,7 @@ Drie gebruikersprofielen: Emmy, Joris, Mark (hardcoded). Voortgang per profiel o
 ## Bestandsstructuur
 
 ```
-index.html           — Hoofdpagina (game + collectie)
+index.html           — Hoofdpagina met tabs: Typen (game + dino-collectie) en Vlugge Vogels (#vogels)
 dinoadmin.html       — Admin-overzicht van alle dino's (tabel)
 dino-detail.html     — Detailpagina per dino (?id=<dino-id>; afbeeldingen, stats)
 styles.css           — Alle styling voor index.html (incl. thema's)
@@ -17,12 +17,16 @@ robots.txt, sitemap.xml — SEO voor dinotypen.nl
 src/
   config.js          — Profielen, constanten (levels komen uit data/levels.js)
   theme.js           — Thema's light/dinosaur/dark (localStorage `typing-theme`)
+  sound.js           — Geluidjes via Web Audio (synthese, geen bestanden) + geluid-aan/uit-knop
   footprints.js      — Decoratieve dino-voetafdrukken op de achtergrond
   state.js           — localStorage load/save, profielbeheer
   profiles.js        — Profielwidget UI (rondje rechtsboven)
   keyboard.js        — Keyboard-layout rendering (KB_ROWS + renderKeyboard)
   exercise-generator.js — Oefentekst genereren (pool-systeem, varianten a/b/c)
   typing-game.js     — Kern-gamelogica (input, cursor, voortgang, completer)
+  bird-levels.js     — Vlugge Vogels: pure logica (niveaus, doelwitten, scores, unlocks, vogels)
+  bird-game.js       — Vlugge Vogels: speelveld met vallende letters (requestAnimationFrame, keydown)
+  bird-detail.js     — Vlugge Vogels: detailkaart per vogel (foto's, feiten, links)
   dino-collection.js — Dino-collectie weergave (rarity-secties)
   dino-modal.js      — Dino-info overlay (tabs: Basis / Extra)
   stats.js           — Highscore-tabel per niveau
@@ -32,14 +36,17 @@ data/
   dinos.js           — window.DINO_DB: 171 dino's (common/rare/epic/legendary) met stats, beschrijving, links
   dinosaur-pictures.js — window.DINOSAUR_PICTURES_DB: gecachede HTML + globe-URL per dino
   levels.js          — window.TYPING_LEVELS: alle niveaudefinities (1a–16c)
+  birds.js           — window.BIRD_DB: 26 vogels met emoji, minScore, feiten, eBird/BOW-code (handmatig onderhouden)
+  bird-photos.js     — window.BIRD_PHOTOS: foto's + naamsvermelding per vogel (gegenereerd)
   words.js           — window.WORD_DB: Nederlandse woorden voor oefeningen (alleen a–z, lowercase)
   dinosaur-pictures-cache/ — Gecachede afbeeldingen per dino
   images/cards/      — Kaartplaatjes (PNG, gedownload via tools/)
   images/heroes/     — Hero-plaatjes (PNG)
   images/fandom/     — JWA-hybride renders (gebruikt op dino-detail.html)
   images/footprints/ — Voetafdruk-decoraties
+  images/birds/      — Vogelfoto's van Wikimedia Commons (gegenereerd)
 
-tests/               — node:test suites (levels, words, exercise-generator, state, stats, dinos)
+tests/               — node:test suites (levels, words, exercise-generator, state, stats, dinos, bird-levels, sound)
   helpers.js         — Laadt modules in een mock-window zonder browser
 
 tools/
@@ -47,15 +54,17 @@ tools/
                              Wikimedia Commons aanvulling (< 10 afbeeldingen → Wikimedia)
   download_fandom_renders.py — Eenmalig: JWA-hybride renders van Fandom → images/fandom/
   fetch_jwa_legendaries.py   — Eenmalig: haalt JWA legendary stats op (paleo.gg), print dinos.js-entries
+  download_bird_photos.py    — Vogelfoto's uit Engelse Wikipedia-artikelen (Commons, alleen vrije licenties) → images/birds/ + bird-photos.js
 ```
 
 ## Module-architectuur
 
 Alle modules leven in `window.MousePracticeApp` (alias `app`). Laadvolgorde in `index.html`:
 ```
-data/dinos → data/dinosaur-pictures → data/levels → data/words →
-config → theme → footprints → state → profiles → stats →
-dino-modal → dino-collection → keyboard → exercise-generator → typing-game → app
+data/dinos → data/dinosaur-pictures → data/levels → data/words → data/birds →
+config → theme → sound → footprints → state → profiles → stats →
+dino-modal → dino-collection → keyboard → exercise-generator → typing-game →
+bird-levels → bird-detail → bird-game → app
 ```
 
 **Circulaire afhankelijkheid** tussen `dino-modal` en `dino-collection` is opgelost via `collection.setModal(modal)` dat na beide initialisaties wordt aangeroepen.
@@ -77,6 +86,20 @@ Exercise-generator (`exercise-generator.js`):
 - **a/b**: pool van 5–7 herbruikbare blokken; regels vullen met herhaling (kans op herhaling vorig blok: a 35%, b 55%).
 - **c**: elk woord los gekozen, geen pool.
 - Shift en leestekens worden als decoratie toegevoegd (hoofdletter / leesteken achter het woord), met hogere kans wanneer ze nieuw zijn in de groep.
+
+## Vlugge Vogels (tab)
+
+Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en kleine letters door elkaar; `f` ≠ `F`.
+
+- 13 niveaus, afgeleid van de letter-groepen in `TYPING_LEVELS` (variant `a`, alleen a–z). Doelwitlengte groeit: niveau 1–3 losse letters, daarna tot 4 tekens.
+- Eerste getypte letter kiest het laagste passende doelwit en lockt het; volgende letters moeten dat doelwit afmaken.
+- 3 levens. Elke 10 s een nieuw in-game *Level* (golf): sneller tempo + grote banner met vogelzwerm. Niet verwarren met *Niveau* (letterset).
+- Feedback tijdens het spel: +punten bij raak, reeks-toasts (10/25/50/100/200 op rij), live record/medaille-melding, levens-melding, geluidjes (`app.sound.play('<naam>')`; namen staan in `SOUNDS`, een test controleert dat elke gebruikte naam bestaat).
+- Score = geraakte letters × (nauwkeurigheid/100)² (`stats.calcScore`).
+- Medailles per niveau (`config.birdMedals`); brons opent het volgende niveau.
+- Vogels worden in volgorde gespot: een potje met score ≥ `minScore` van de volgende vogel spot hem, maar per niveau maximaal `config.birdsPerLevel` (2). Aantal vogels ≤ niveaus × 2, zodat alles haalbaar is (test bewaakt dit).
+- Detailkaart: foto's met naamsvermelding (verplicht voor CC BY/BY-SA), links naar Wikipedia (zoeken op Latijnse naam) en Birds of the World (`bow` = eBird-soortcode). BOW-teksten/foto's niet overnemen: auteursrechtelijk beschermd.
+- Alles (unlocks, medailles, vogels) wordt afgeleid uit `attempts`; er wordt geen aparte unlock-state opgeslagen.
 
 ## Keyboard-layout (`keyboard.js`)
 
@@ -102,6 +125,8 @@ Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy }`.
 | `typing-progress-emmy` | voortgang Emmy |
 | `typing-progress-joris` | voortgang Joris |
 | `typing-theme` | gekozen thema (`light`/`dinosaur`/`dark`) |
+| `typing-sound` | `off` als geluid uit staat (geldt voor alle profielen) |
+| `typing-birds-<profiel>` | Vlugge Vogels: `{ currentLevel, attempts: [{ ts, level, score, hits, accuracy, seconds }] }` |
 
 Attempts met > 1000 tekens/min worden bij het laden weggefilterd.
 
@@ -111,7 +136,7 @@ Attempts met > 1000 tekens/min worden bij het laden weggefilterd.
 node --test tests/*.test.js
 ```
 
-Node's ingebouwde test runner, geen packages. `node --test tests/` werkt niet op Node 24 (behandelt de map als één bestand).
+Node's ingebouwde test runner, geen packages. `tests/helpers.js` laadt modules zonder DOM; houd pure logica daarom gescheiden van DOM-code (zie `bird-levels.js` vs `bird-game.js`). `node --test tests/` werkt niet op Node 24 (behandelt de map als één bestand).
 
 ## Content downloaden
 
@@ -150,7 +175,7 @@ Eenmalige taken (data-import, bulk-download, migratie) mogen quick & dirty — b
 - Geen externe CDN-links toevoegen
 - Geen `console.log` achterlaten
 - Geen comments die beschrijven *wat* de code doet (namen zijn zelfverklarend)
-- `data/dinos.js`, `data/dinosaur-pictures.js` en `data/dinosaur-pictures-cache/` zijn gegenereerde bestanden — niet handmatig bewerken
+- `data/dinos.js`, `data/dinosaur-pictures.js`, `data/dinosaur-pictures-cache/` en `data/bird-photos.js` zijn gegenereerde bestanden — niet handmatig bewerken
 
 
 

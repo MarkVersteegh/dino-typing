@@ -1,0 +1,520 @@
+(function () {
+    const app = window.MousePracticeApp = window.MousePracticeApp || {};
+
+    const START_FALL_SECONDS = 9;
+    const MIN_FALL_SECONDS = 2.5;
+    const START_SPAWN_SECONDS = 1.6;
+    const MIN_SPAWN_SECONDS = 0.45;
+    const SPEEDUP_EVERY_SECONDS = 10;
+    const SPEEDUP_FACTOR = 0.9;
+    const GROUND_MARGIN = 56;
+    const MAX_FRAME_SECONDS = 0.05;
+    const RECORDS_SHOWN = 5;
+    const STREAK_MILESTONES = [10, 25, 50, 100, 200];
+    const BANNER_FLOCK_MIN = 4;
+    const BANNER_FLOCK_MAX = 7;
+
+    function createBirdGame(elements, progress, saveProgress, birds, photosById, detail) {
+        const logic = app.birdLevels;
+        const levels = logic.buildLevels(app.config.levels);
+        const medals = app.config.birdMedals;
+        const unlockScore = medals[0].score;
+        let game = null;
+
+        if (progress.currentLevel >= unlockedCount()) progress.currentLevel = unlockedCount() - 1;
+
+        function unlockedCount() {
+            return logic.unlockedLevelCount(progress.attempts, levels.length, unlockScore);
+        }
+
+        function currentLevel() {
+            return levels[progress.currentLevel];
+        }
+
+        function waveAt(elapsed) {
+            return 1 + Math.floor(elapsed / SPEEDUP_EVERY_SECONDS);
+        }
+
+        function difficulty(elapsed) {
+            const factor = Math.pow(SPEEDUP_FACTOR, waveAt(elapsed) - 1);
+            return {
+                fall: Math.max(MIN_FALL_SECONDS, START_FALL_SECONDS * factor),
+                spawn: Math.max(MIN_SPAWN_SECONDS, START_SPAWN_SECONDS * factor)
+            };
+        }
+
+        function accuracy() {
+            return game.keystrokes ? Math.round((game.correct / game.keystrokes) * 100) : 100;
+        }
+
+        function groundY() {
+            return elements.arena.clientHeight - GROUND_MARGIN;
+        }
+
+        function spotted() {
+            return logic.spotBirds(birds, progress.attempts, app.config.birdsPerLevel);
+        }
+
+        function playerBird() {
+            return spotted().spotted.pop() || birds[0];
+        }
+
+        function renderTarget(target) {
+            const done = target.text.slice(0, target.typed);
+            const rest = target.text.slice(target.typed);
+            target.el.innerHTML = `<span class="bi-typed">${done}</span>${rest}`;
+        }
+
+        function spawn() {
+            const text = logic.generateTarget(currentLevel());
+            const el = document.createElement('div');
+            el.className = 'bi-target';
+            const target = { text, typed: 0, x: 8 + Math.random() * 84, y: -40, el };
+            el.style.left = `${target.x}%`;
+            renderTarget(target);
+            elements.arena.appendChild(el);
+            game.targets.push(target);
+            const { spawn: interval } = difficulty(game.elapsed);
+            game.nextSpawn = game.elapsed + interval * (0.6 + 0.4 * text.length);
+        }
+
+        function toast(text, big) {
+            const el = document.createElement('div');
+            el.className = big ? 'bi-toast bi-toast-big' : 'bi-toast';
+            el.textContent = text;
+            elements.toasts.appendChild(el);
+            setTimeout(() => el.remove(), 1400);
+        }
+
+        function floatText(text, target) {
+            const el = document.createElement('div');
+            el.className = 'bi-float';
+            el.textContent = text;
+            el.style.left = `${target.x}%`;
+            el.style.top = `${target.y}px`;
+            elements.arena.appendChild(el);
+            setTimeout(() => el.remove(), 800);
+        }
+
+        function showBanner(wave, subtitle) {
+            const flockEnd = Math.min(birds.length, wave + BANNER_FLOCK_MIN - 1);
+            const flock = birds
+                .slice(Math.max(0, flockEnd - BANNER_FLOCK_MAX), flockEnd)
+                .map(b => `<span>${b.emoji}</span>`)
+                .join('');
+            const el = document.createElement('div');
+            el.className = 'bi-banner';
+            el.innerHTML = `
+                <div class="bi-banner-flock">${flock}</div>
+                <div class="bi-banner-title">Level ${wave}</div>
+                <div class="bi-banner-sub">${subtitle}</div>`;
+            elements.arena.appendChild(el);
+            setTimeout(() => el.remove(), 1800);
+        }
+
+        function checkLiveProgress() {
+            const score = logic.finalScore(game.hits, accuracy());
+            if (!game.recordShown && game.levelBest > 0 && score > game.levelBest) {
+                game.recordShown = true;
+                toast('🏆 Nieuw record!', true);
+                app.sound.play('record');
+            }
+            const medal = logic.medalIndex(score, medals);
+            if (medal > game.medalShown) {
+                game.medalShown = medal;
+                toast(`${medals[medal].icon} ${medals[medal].label}!`, true);
+                app.sound.play('record');
+            }
+        }
+
+        function removeLater(el, className) {
+            el.classList.add(className);
+            setTimeout(() => el.remove(), 300);
+        }
+
+        function dropTarget(target) {
+            game.targets = game.targets.filter(t => t !== target);
+            if (game.locked === target) game.locked = null;
+        }
+
+        function targetLanded(target) {
+            dropTarget(target);
+            removeLater(target.el, 'bi-splat');
+            game.lives--;
+            game.streak = 0;
+            app.sound.play('lifeLost');
+            if (game.lives > 0) toast(`💔 Nog ${game.lives} ${game.lives === 1 ? 'leven' : 'levens'}`);
+            elements.arena.classList.remove('bi-hurt');
+            void elements.arena.offsetWidth;
+            elements.arena.classList.add('bi-hurt');
+        }
+
+        function shoot(target) {
+            elements.player.style.left = `${target.x}%`;
+            const shot = document.createElement('div');
+            shot.className = 'bi-shot';
+            shot.style.left = `${target.x}%`;
+            shot.style.setProperty('--shot-distance', `${Math.max(0, groundY() - target.y)}px`);
+            elements.arena.appendChild(shot);
+            setTimeout(() => shot.remove(), 200);
+        }
+
+        function updateHud() {
+            const acc = accuracy();
+            elements.score.textContent = logic.finalScore(game.hits, acc);
+            elements.accuracy.textContent = game.keystrokes ? `${acc}%` : '—';
+            elements.time.textContent = Math.floor(game.elapsed);
+            elements.wave.textContent = `Level ${game.wave}`;
+            elements.lives.textContent = '❤️'.repeat(Math.max(0, game.lives)) + '🤍'.repeat(app.config.birdLives - Math.max(0, game.lives));
+        }
+
+        function frame(now) {
+            const dt = Math.min((now - game.lastFrame) / 1000, MAX_FRAME_SECONDS);
+            game.lastFrame = now;
+            game.elapsed += dt;
+
+            const wave = waveAt(game.elapsed);
+            if (wave > game.wave) {
+                game.wave = wave;
+                showBanner(wave, 'Sneller!');
+                app.sound.play('levelUp');
+            }
+
+            if (game.elapsed >= game.nextSpawn) spawn();
+
+            const ground = groundY();
+            const speed = (ground + 40) / difficulty(game.elapsed).fall;
+            game.targets.slice().forEach(target => {
+                target.y += speed * dt;
+                target.el.style.transform = `translate(-50%, ${target.y}px)`;
+                if (target.y >= ground) targetLanded(target);
+            });
+
+            updateHud();
+
+            if (game.lives <= 0) {
+                endGame();
+                return;
+            }
+            game.rafId = requestAnimationFrame(frame);
+        }
+
+        function clearArena() {
+            elements.arena.querySelectorAll('.bi-target, .bi-shot, .bi-float, .bi-banner').forEach(el => el.remove());
+            elements.toasts.innerHTML = '';
+        }
+
+        function showOverlay(html) {
+            elements.overlay.innerHTML = html;
+            elements.overlay.hidden = false;
+        }
+
+        function startOverlayHtml() {
+            const level = currentLevel();
+            const kind = level.maxTargetLength === 1 ? 'losse letters' : `letters en combinaties tot ${level.maxTargetLength} letters`;
+            return `
+                <div class="bi-overlay-title">Niveau ${level.name}</div>
+                <p>Schiet de vallende ${kind} af door ze precies te typen, ook hoofdletters!</p>
+                <p class="bi-overlay-hint">Druk op <kbd>spatie</kbd> om te beginnen</p>`;
+        }
+
+        function startGame() {
+            if (document.activeElement) document.activeElement.blur();
+            clearArena();
+            elements.overlay.hidden = true;
+            elements.player.textContent = playerBird().emoji;
+            elements.player.style.left = '50%';
+            const levelBest = logic.bestScore(progress.attempts, progress.currentLevel);
+            game = {
+                targets: [],
+                locked: null,
+                hits: 0,
+                keystrokes: 0,
+                correct: 0,
+                lives: app.config.birdLives,
+                elapsed: 0,
+                nextSpawn: 0,
+                over: false,
+                wave: 1,
+                streak: 0,
+                bestStreak: 0,
+                levelBest,
+                recordShown: false,
+                medalShown: logic.medalIndex(levelBest, medals),
+                lastFrame: performance.now(),
+                rafId: null
+            };
+            showBanner(1, 'Daar gaan we!');
+            app.sound.play('start');
+            game.rafId = requestAnimationFrame(frame);
+        }
+
+        function stopGame() {
+            if (!game || game.over) return;
+            cancelAnimationFrame(game.rafId);
+            game = null;
+            clearArena();
+            showOverlay(startOverlayHtml());
+        }
+
+        function endGame() {
+            cancelAnimationFrame(game.rafId);
+            game.over = true;
+            const acc = accuracy();
+            const score = logic.finalScore(game.hits, acc);
+            const attempts = progress.attempts;
+            const levelIndex = progress.currentLevel;
+
+            const previousLevelBest = logic.bestScore(attempts, levelIndex);
+            const previousUnlocked = unlockedCount();
+            const previousSpotted = spotted().spotted.length;
+
+            if (game.keystrokes > 0) {
+                attempts.push({
+                    ts: new Date().toISOString(),
+                    level: levelIndex,
+                    score,
+                    hits: game.hits,
+                    accuracy: acc,
+                    seconds: Math.round(game.elapsed)
+                });
+                saveProgress();
+            }
+
+            const lines = [];
+            if (score > previousLevelBest) {
+                lines.push(previousLevelBest > 0 ? '🎉 Nieuw record!' : '🎉 Eerste record gezet!');
+            } else {
+                lines.push(`Record op dit niveau: ${previousLevelBest}`);
+            }
+            const medal = logic.medalIndex(score, medals);
+            if (medal > logic.medalIndex(previousLevelBest, medals)) {
+                lines.push(`${medals[medal].icon} ${medals[medal].label} gehaald!`);
+            }
+            if (unlockedCount() > previousUnlocked) {
+                lines.push(`🔓 Niveau ${levels[previousUnlocked].name} ontgrendeld!`);
+            }
+            const nowSpotted = spotted();
+            const newBirds = nowSpotted.spotted.slice(previousSpotted);
+            newBirds.forEach(bird => {
+                lines.push(`Nieuwe vogel gespot: ${bird.emoji} ${bird.name}!`);
+            });
+            app.sound.play('gameOver');
+            if (newBirds.length) setTimeout(() => app.sound.play('bird'), 700);
+            const speedBird = logic.birdForScore(nowSpotted.spotted, score);
+            if (speedBird) lines.push(`Je was zo vlug als een ${speedBird.name.toLowerCase()} ${speedBird.emoji}`);
+            if ((nowSpotted.countByLevel[levelIndex] || 0) >= app.config.birdsPerLevel && nowSpotted.spotted.length < birds.length) {
+                lines.push('Op dit niveau heb je alle vogels gespot. Nieuwe vogels vind je op een ander niveau!');
+            }
+
+            showOverlay(`
+                <div class="bi-overlay-title">Score: ${score}</div>
+                <p>${game.hits} letters geraakt · ${acc}% nauwkeurig · ${Math.round(game.elapsed)} s</p>
+                <p>Je haalde <strong>level ${game.wave}</strong> · langste reeks: ${game.bestStreak} op rij</p>
+                ${lines.map(line => `<p>${line}</p>`).join('')}
+                <p class="bi-overlay-hint">Druk op <kbd>spatie</kbd> voor een nieuw potje</p>`);
+
+            renderAll();
+        }
+
+        function findTarget(key) {
+            if (game.locked) return game.locked.text[game.locked.typed] === key ? game.locked : null;
+            return game.targets
+                .filter(t => t.text[0] === key)
+                .reduce((lowest, t) => (!lowest || t.y > lowest.y) ? t : lowest, null);
+        }
+
+        function handleLetter(key) {
+            game.keystrokes++;
+            const target = findTarget(key);
+            if (!target) {
+                game.streak = 0;
+                app.sound.play('miss');
+                elements.arena.classList.remove('bi-miss');
+                void elements.arena.offsetWidth;
+                elements.arena.classList.add('bi-miss');
+                return;
+            }
+            game.correct++;
+            game.streak++;
+            game.bestStreak = Math.max(game.bestStreak, game.streak);
+            if (STREAK_MILESTONES.includes(game.streak)) {
+                toast(`🔥 ${game.streak} op rij!`);
+                app.sound.play('streak');
+            }
+            target.typed++;
+            shoot(target);
+            if (target.typed === target.text.length) {
+                app.sound.play('hit');
+                game.hits += target.text.length;
+                floatText(`+${target.text.length}`, target);
+                checkLiveProgress();
+                dropTarget(target);
+                target.el.textContent = '💥';
+                removeLater(target.el, 'bi-pop');
+            } else {
+                app.sound.play('shoot');
+                game.locked = target;
+                target.el.classList.add('bi-locked');
+                renderTarget(target);
+            }
+        }
+
+        function handleKeydown(event) {
+            if (elements.panel.hidden || detail.isOpen() || event.ctrlKey || event.metaKey || event.altKey) return;
+            if (event.target.closest && event.target.closest('input, textarea')) return;
+            elements.capsWarning.hidden = !(event.getModifierState && event.getModifierState('CapsLock'));
+
+            const running = game && !game.over;
+            if (!running) {
+                if (event.key === ' ' || event.key === 'Enter') {
+                    event.preventDefault();
+                    startGame();
+                }
+                return;
+            }
+            if (event.key.length !== 1) return;
+            event.preventDefault();
+            if (/^[a-zA-Z]$/.test(event.key)) handleLetter(event.key);
+        }
+
+        function selectLevel(index) {
+            if (index >= unlockedCount()) return;
+            if (game && !game.over) cancelAnimationFrame(game.rafId);
+            game = null;
+            clearArena();
+            progress.currentLevel = index;
+            saveProgress();
+            renderAll();
+            showOverlay(startOverlayHtml());
+        }
+
+        function renderLevelInfo() {
+            const level = currentLevel();
+            elements.levelName.textContent = `Niveau ${level.name}`;
+            elements.keyboard.innerHTML = app.keyboard.renderKeyboard([...level.letters, 'Shift']);
+        }
+
+        function renderGoal() {
+            const levelBest = logic.bestScore(progress.attempts, progress.currentLevel);
+            const medal = logic.medalIndex(levelBest, medals);
+            const nextMedal = medals[medal + 1];
+            const parts = [`🏆 Record: <strong>${levelBest}</strong>`];
+            parts.push(nextMedal
+                ? `Volgend doel: ${nextMedal.icon} ${nextMedal.label} bij ${nextMedal.score}`
+                : `${medals[medal].icon} Alle medailles! Verbeter je record`);
+            const { spotted: seen, countByLevel } = spotted();
+            const bird = birds[seen.length];
+            if (bird && (countByLevel[progress.currentLevel] || 0) >= app.config.birdsPerLevel) {
+                parts.push(`🐦 Alle vogels van dit niveau gespot`);
+            } else if (bird && !seen.length) {
+                parts.push('Speel een potje en spot je eerste vogel');
+            } else if (bird) {
+                parts.push(`Volgende vogel bij score ${bird.minScore}`);
+            }
+            elements.goal.innerHTML = parts.join(' · ');
+        }
+
+        function renderLevels() {
+            const count = unlockedCount();
+            elements.levelsGrid.innerHTML = '';
+            levels.forEach((level, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'level-button';
+                const medal = logic.medalIndex(logic.bestScore(progress.attempts, index), medals);
+                if (index < count) {
+                    btn.classList.add('unlocked');
+                    if (index === progress.currentLevel) btn.classList.add('active');
+                    btn.textContent = `${level.name} ${medal >= 0 ? medals[medal].icon : ''}`.trim();
+                    btn.title = level.letters.join(' ');
+                    btn.addEventListener('click', () => selectLevel(index));
+                } else {
+                    btn.classList.add('locked');
+                    btn.textContent = `${level.name} 🔒`;
+                    btn.disabled = true;
+                }
+                elements.levelsGrid.appendChild(btn);
+            });
+        }
+
+        function renderRecords() {
+            const rows = progress.attempts
+                .filter(a => a.level === progress.currentLevel)
+                .slice()
+                .sort((a, b) => b.score - a.score)
+                .slice(0, RECORDS_SHOWN);
+
+            if (!rows.length) {
+                elements.records.innerHTML = '<p class="stats-empty">Nog geen potjes op dit niveau.</p>';
+                return;
+            }
+
+            const rowsHtml = rows.map((a, i) => `
+                <tr class="${i === 0 ? 'hs-first' : ''}">
+                    <td class="hs-rank">${i === 0 ? '🏆' : i + 1}</td>
+                    <td class="hs-date">${app.stats.formatDate(a.ts)}</td>
+                    <td class="hs-speed">${a.hits}</td>
+                    <td class="hs-acc">${a.accuracy}%</td>
+                    <td class="hs-speed">${a.seconds} s</td>
+                    <td class="hs-score">${a.score}</td>
+                </tr>`).join('');
+
+            elements.records.innerHTML = `
+                <table class="hs-table">
+                    <thead><tr><th>#</th><th>Datum</th><th>Letters</th><th>Nauwk.</th><th>Tijd</th><th>Score</th></tr></thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>`;
+        }
+
+        function birdThumb(bird) {
+            const photo = (photosById[bird.id] || [])[0];
+            return photo
+                ? `<img class="bird-photo" src="${photo.src}" alt="${bird.name}" loading="lazy">`
+                : `<div class="bird-emoji">${bird.emoji}</div>`;
+        }
+
+        function renderBirds() {
+            const seen = new Set(spotted().spotted.map(b => b.id));
+            elements.birdCount.textContent = `${seen.size} / ${birds.length} vogels gespot · maximaal ${app.config.birdsPerLevel} per niveau`;
+            elements.birdGrid.innerHTML = birds.map(bird => seen.has(bird.id)
+                ? `<button type="button" class="bird-card" data-bird="${bird.id}">
+                        ${birdThumb(bird)}
+                        <div class="bird-name">${bird.emoji} ${bird.name}</div>
+                        <div class="bird-fact">${bird.fact}</div>
+                        <div class="bird-threshold">vanaf score ${bird.minScore}</div>
+                   </button>`
+                : `<div class="bird-card bird-card-locked">
+                        <div class="bird-emoji">❓</div>
+                        <div class="bird-threshold">score ${bird.minScore}</div>
+                   </div>`).join('');
+            elements.birdGrid.querySelectorAll('button.bird-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    stopGame();
+                    detail.open(birds.find(b => b.id === card.dataset.bird));
+                });
+            });
+        }
+
+        function renderAll() {
+            renderLevelInfo();
+            renderGoal();
+            renderLevels();
+            renderRecords();
+            renderBirds();
+        }
+
+        function init() {
+            elements.player.textContent = playerBird().emoji;
+            renderAll();
+            showOverlay(startOverlayHtml());
+            elements.overlay.addEventListener('click', () => {
+                if (!game || game.over) startGame();
+            });
+            document.addEventListener('keydown', handleKeydown);
+        }
+
+        return { init, stop: stopGame };
+    }
+
+    app.birdGame = { createBirdGame };
+})();

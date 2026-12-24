@@ -28,12 +28,14 @@ function createEnv() {
     loadModule('data/levels.js', env);
     loadModule('data/words.js', env);
     loadModule('data/dinos.js', env);
+    loadModule('data/birds.js', env);
 
     // Config needs TYPING_LEVELS on window
     loadModule('src/config.js', env);
     loadModule('src/state.js', env);
     loadModule('src/stats.js', env);
     loadModule('src/exercise-generator.js', env);
+    loadModule('src/bird-levels.js', env);
 
     return env;
 }

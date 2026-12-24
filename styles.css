@@ -1095,6 +1095,555 @@ button {
     transition: width 0.3s;
 }
 
+.sound-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    background: var(--bg-white);
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sound-toggle:hover {
+    background: var(--bg-highlight);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 30px;
+}
+
+.tab-button {
+    padding: 10px 22px;
+    border: 2px solid var(--primary-color);
+    border-radius: 999px;
+    background: var(--bg-white);
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-button:hover {
+    background: var(--bg-highlight);
+}
+
+.tab-button.active {
+    background: var(--primary-color);
+    color: var(--bg-white);
+}
+
+.bi-goal {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.bi-goal strong {
+    color: var(--primary-color);
+}
+
+.bi-arena {
+    position: relative;
+    height: 440px;
+    overflow: hidden;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--bg-highlight), var(--bg-white));
+    user-select: none;
+}
+
+.bi-arena.bi-hurt {
+    animation: bi-hurt 0.35s;
+}
+
+.bi-arena.bi-miss {
+    animation: bi-miss 0.2s;
+}
+
+@keyframes bi-hurt {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); box-shadow: inset 0 0 0 4px var(--error-color); }
+    75% { transform: translateX(6px); }
+}
+
+@keyframes bi-miss {
+    50% { box-shadow: inset 0 0 0 3px var(--error-color); }
+}
+
+.bi-lives {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 20px;
+    z-index: 2;
+}
+
+.bi-wave {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    z-index: 2;
+}
+
+.bi-caps-warning {
+    position: absolute;
+    top: 42px;
+    left: 14px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--warning-bg);
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.bi-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 12px;
+    background: var(--success-color);
+    opacity: 0.6;
+}
+
+.bi-player {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    line-height: 1;
+    transition: left 0.08s linear;
+    z-index: 1;
+}
+
+.bi-target {
+    position: absolute;
+    top: 0;
+    padding: 6px 12px;
+    border: 2px solid var(--border-muted);
+    border-radius: 10px;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    font-family: 'Courier New', monospace;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: pre;
+    will-change: transform;
+}
+
+.bi-target.bi-locked {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(80, 170, 255, 0.28);
+}
+
+.bi-typed {
+    color: var(--success-color);
+}
+
+.bi-target.bi-pop {
+    border-color: transparent;
+    background: transparent;
+    animation: bi-fade 0.3s forwards;
+}
+
+.bi-target.bi-splat {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+    animation: bi-fade 0.3s forwards;
+}
+
+@keyframes bi-fade {
+    to { opacity: 0; }
+}
+
+.bi-shot {
+    position: absolute;
+    bottom: 50px;
+    width: 4px;
+    height: 18px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--warning-color);
+    animation: bi-shot 0.15s linear forwards;
+}
+
+@keyframes bi-shot {
+    to { transform: translateY(calc(-1 * var(--shot-distance))); opacity: 0.4; }
+}
+
+.bi-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-dark);
+    background: color-mix(in srgb, var(--bg-white) 85%, transparent);
+    cursor: pointer;
+    z-index: 3;
+}
+
+.bi-overlay[hidden] {
+    display: none;
+}
+
+.bi-overlay-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+}
+
+.bi-overlay-hint {
+    margin-top: 12px;
+    color: var(--text-light);
+}
+
+.bi-overlay kbd {
+    padding: 2px 8px;
+    border: 1px solid var(--border-muted);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: var(--bg-white);
+    font-family: inherit;
+}
+
+.bi-toasts {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.bi-toast {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--bg-white);
+    border: 2px solid var(--primary-color);
+    color: var(--text-dark);
+    font-weight: 700;
+    white-space: nowrap;
+    animation: bi-toast 1.4s forwards;
+}
+
+.bi-toast-big {
+    font-size: 22px;
+    background: var(--warning-bg);
+    border-color: var(--warning-color);
+}
+
+@keyframes bi-toast {
+    0% { opacity: 0; transform: translateY(8px) scale(0.9); }
+    12% { opacity: 1; transform: translateY(0) scale(1.05); }
+    20% { transform: scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.bi-float {
+    position: absolute;
+    margin-left: -12px;
+    color: var(--success-color);
+    font-size: 22px;
+    font-weight: 800;
+    pointer-events: none;
+    animation: bi-float 0.8s ease-out forwards;
+}
+
+@keyframes bi-float {
+    to { opacity: 0; transform: translateY(-40px); }
+}
+
+.bi-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+    animation: bi-banner 1.8s forwards;
+}
+
+.bi-banner-title {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--primary-color);
+    -webkit-text-stroke: 2px var(--bg-white);
+    paint-order: stroke fill;
+    line-height: 1.1;
+}
+
+.bi-banner-sub {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--warning-color);
+}
+
+.bi-banner-flock {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 40px;
+    animation: bi-flock 1.8s ease-in-out forwards;
+}
+
+.bi-banner-flock span {
+    display: inline-block;
+    transform: scaleX(-1);
+    animation: bi-flap 0.3s ease-in-out infinite alternate;
+}
+
+.bi-banner-flock span:nth-child(even) {
+    animation-delay: 0.15s;
+}
+
+@keyframes bi-banner {
+    0% { opacity: 0; transform: scale(0.6); }
+    15% { opacity: 1; transform: scale(1.08); }
+    25% { transform: scale(1); }
+    75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes bi-flock {
+    from { transform: translateX(-60%); }
+    to { transform: translateX(60%); }
+}
+
+@keyframes bi-flap {
+    from { margin-top: 0; }
+    to { margin-top: -10px; }
+}
+
+.bird-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.bird-card {
+    padding: 14px;
+    border: 2px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--bg-light);
+    text-align: center;
+    font: inherit;
+    color: inherit;
+}
+
+button.bird-card {
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+button.bird-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+}
+
+.bird-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.bird-detail {
+    position: relative;
+    width: min(900px, 96vw);
+    max-height: 92vh;
+    overflow: auto;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    padding: 24px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.bird-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-right: 44px;
+}
+
+.bird-detail-header h2 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.bird-detail-header-emoji {
+    font-size: 44px;
+}
+
+.bird-detail-latin {
+    font-style: italic;
+    color: var(--text-light);
+}
+
+.bird-detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.bird-detail-gallery {
+    margin: 0;
+}
+
+.bird-detail-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    background: var(--bg-lighter);
+}
+
+.bird-detail-credit {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 6px 0 10px;
+}
+
+.bird-detail-credit a {
+    color: inherit;
+}
+
+.bird-detail-thumbs {
+    display: flex;
+    gap: 8px;
+}
+
+.bird-detail-thumb {
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    width: 90px;
+}
+
+.bird-detail-thumb.active {
+    border-color: var(--primary-color);
+}
+
+.bird-detail-thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.bird-detail-emoji {
+    font-size: 120px;
+    text-align: center;
+}
+
+.bird-detail-lead {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 14px;
+}
+
+.bird-detail-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    margin: 0 0 16px;
+}
+
+.bird-detail-facts dt {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.bird-detail-facts dd {
+    margin: 0;
+}
+
+.bird-detail-dyk {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--warning-bg);
+    margin-bottom: 16px;
+}
+
+.bird-detail-links {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.bird-detail-links a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .bird-detail-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bird-card-locked {
+    opacity: 0.5;
+}
+
+.bird-emoji {
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.bird-name {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 4px 0;
+}
+
+.bird-fact {
+    font-size: 13px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.bird-threshold {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
 @media (max-width: 600px) {
     body {
         padding: 10px;
