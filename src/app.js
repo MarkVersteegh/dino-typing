@@ -84,23 +84,41 @@
         }, birdProgress, () => app.state.saveBirdProgress(birdProgress), window.BIRD_DB, window.BIRD_PHOTOS || {}, birdDetail);
         birdGame.init();
 
+        const puzzleProgress = app.state.loadPuzzleProgress();
+        const puzzleGame = app.puzzleGame.createPuzzleGame({
+            board: byId('pz-board'),
+            difficulty: byId('pz-difficulty'),
+            levelName: byId('pz-level-name'),
+            time: byId('pz-time'),
+            best: byId('pz-best'),
+            message: byId('pz-message'),
+            records: byId('pz-records'),
+            undo: byId('pz-undo'),
+            clear: byId('pz-clear'),
+            newPuzzle: byId('pz-new'),
+            hint: byId('pz-hint')
+        }, puzzleProgress, () => app.state.savePuzzleProgress(puzzleProgress));
+        puzzleGame.init();
+
+        const TAB_HASHES = { birds: '#vogels', puzzle: '#puzzel' };
+
         function showTab(name) {
             document.querySelectorAll('.tab-button').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.tab === name);
             });
             byId('tab-typing').hidden = name !== 'typing';
             byId('tab-birds').hidden = name !== 'birds';
-            history.replaceState(null, '', name === 'birds' ? '#vogels' : location.pathname + location.search);
-            if (name === 'typing') {
-                birdGame.stop();
-                elements.textInput.focus();
-            }
+            byId('tab-puzzle').hidden = name !== 'puzzle';
+            history.replaceState(null, '', TAB_HASHES[name] || location.pathname + location.search);
+            if (name !== 'birds') birdGame.stop();
+            if (name === 'typing') elements.textInput.focus();
         }
 
         document.querySelectorAll('.tab-button').forEach(btn => {
             btn.addEventListener('click', () => showTab(btn.dataset.tab));
         });
-        showTab(location.hash === '#vogels' ? 'birds' : 'typing');
+        const tabFromHash = Object.keys(TAB_HASHES).find(name => TAB_HASHES[name] === location.hash);
+        showTab(tabFromHash || 'typing');
 
         window.resetExercise = game.resetExercise;
         window.newExercise = game.newExercise;

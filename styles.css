@@ -1,5 +1,7 @@
 :root {
     --upper-color: #d9480f;
+    --pz-given-bg: #e4e8fb;
+    --pz-hint-color: #0e9fb3;
     /* Light Theme (default) */
     --bg-gradient-start: #667eea;
     --bg-gradient-end: #764ba2;
@@ -33,6 +35,8 @@
 
 :root[data-theme="dinosaur"] {
     --upper-color: #b3400a;
+    --pz-given-bg: #e6d8bc;
+    --pz-hint-color: #2f8f83;
     /* Dinosaur Theme */
     --bg-gradient-start: #2d5016;
     --bg-gradient-end: #5a7c3e;
@@ -76,6 +80,8 @@ html[data-theme="dinosaur"] body > * {
 
 :root[data-theme="dark"] {
     --upper-color: #ffa94d;
+    --pz-given-bg: #2c3e5c;
+    --pz-hint-color: #22d3ee;
     /* Dark Theme */
     --bg-gradient-start: #0f172a;
     --bg-gradient-end: #1e293b;
@@ -1778,3 +1784,278 @@ button.bird-card:hover {
     visibility: hidden;
 }
 .profile-option-active .profile-check { visibility: visible; }
+
+.pz-difficulty {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pz-difficulty-button {
+    padding: 6px 14px;
+    border: 2px solid var(--primary-color);
+    border-radius: 999px;
+    background: var(--bg-white);
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.pz-difficulty-button:hover {
+    background: var(--bg-highlight);
+}
+
+.pz-difficulty-button.active {
+    background: var(--primary-color);
+    color: var(--bg-white);
+}
+
+.pz-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    width: min(100%, 432px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border: 3px solid var(--primary-color);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-white);
+    user-select: none;
+}
+
+.pz-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--bg-white);
+    font-size: clamp(22px, 6vw, 38px);
+    line-height: 1;
+    transition: background 0.2s;
+}
+
+button.pz-cell:hover {
+    background: var(--bg-highlight);
+}
+
+.pz-cell:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: -4px;
+}
+
+.pz-cell.pz-given {
+    background: var(--pz-given-bg);
+    cursor: default;
+}
+
+.pz-cell.pz-line-bad {
+    background: var(--warning-bg);
+}
+
+.pz-cell.pz-cell-bad {
+    background: var(--error-bg);
+    box-shadow: inset 0 0 0 3px var(--error-color);
+}
+
+.pz-marker {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    background: var(--bg-white);
+    color: var(--primary-color);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.pz-marker.pz-marker-bad {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+    color: var(--error-color);
+}
+
+.pz-board.pz-solved {
+    border-color: var(--success-color);
+}
+
+.pz-board.pz-solved .pz-cell {
+    background: var(--success-bg);
+    cursor: default;
+    animation: pz-hop 0.5s ease-out both;
+    animation-delay: calc(var(--pz-delay, 0) * 1ms);
+}
+
+@keyframes pz-hop {
+    40% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+.pz-rules {
+    color: var(--text-dark);
+    line-height: 1.8;
+    padding-left: 22px;
+}
+
+.pz-rule-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.pz-records {
+    width: 100%;
+    max-width: 480px;
+    border-collapse: collapse;
+}
+
+.pz-records th,
+.pz-records td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.pz-records th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.message.pz-warning {
+    display: block;
+    background: var(--warning-bg);
+    color: var(--text-dark);
+}
+
+.message.pz-hint-message {
+    display: block;
+    background: var(--info-bg);
+    color: var(--text-dark);
+}
+
+.pz-cell.pz-hint-related {
+    box-shadow: inset 0 0 0 3px var(--pz-hint-color);
+}
+
+.pz-cell.pz-hint-target {
+    background: var(--info-bg);
+    box-shadow: inset 0 0 0 4px var(--pz-hint-color);
+    animation: pz-hint-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pz-hint-pulse {
+    50% { box-shadow: inset 0 0 0 7px var(--pz-hint-color); }
+}
+
+#tab-puzzle .buttons button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pz-guide-link {
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.pz-guide-intro,
+.pz-guide-section p {
+    line-height: 1.6;
+}
+
+.pz-guide-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg-lighter);
+}
+
+.pz-guide-toc a,
+.pz-guide-back {
+    color: var(--primary-color);
+}
+
+.pz-guide-section {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border-light);
+    scroll-margin-top: 16px;
+}
+
+.pz-guide-section h2 {
+    color: var(--primary-color);
+}
+
+.pz-guide-section:target h2::after {
+    content: ' 👈';
+}
+
+.pz-guide-tip {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--bg-lighter);
+    color: var(--text-dark);
+}
+
+.pz-guide-try {
+    font-weight: 600;
+}
+
+.pz-mini {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 44px);
+    grid-template-rows: repeat(var(--rows), 44px);
+    width: fit-content;
+    margin: 12px 0 16px;
+    border: 3px solid var(--primary-color);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-white);
+}
+
+.pz-mini .pz-cell {
+    font-size: 24px;
+    cursor: default;
+}
+
+.pz-mini button.pz-cell {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.pz-mini.pz-mini-solved {
+    border-color: var(--success-color);
+}
+
+.pz-mini .pz-marker {
+    width: 18px;
+    height: 18px;
+    font-size: 13px;
+}

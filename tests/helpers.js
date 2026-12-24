@@ -36,6 +36,7 @@ function createEnv() {
     loadModule('src/stats.js', env);
     loadModule('src/exercise-generator.js', env);
     loadModule('src/bird-levels.js', env);
+    loadModule('src/puzzle-logic.js', env);
 
     return env;
 }

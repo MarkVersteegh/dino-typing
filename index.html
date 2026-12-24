@@ -21,6 +21,7 @@
         <nav class="tabs" aria-label="Spelmodus">
             <button class="tab-button" type="button" data-tab="typing">⌨️ Typen</button>
             <button class="tab-button" type="button" data-tab="birds">🐦 Vlugge Vogels</button>
+            <button class="tab-button" type="button" data-tab="puzzle">🥚 Eitjes &amp; Botjes</button>
         </nav>
 
         <div class="tab-panel" id="tab-typing">
@@ -142,6 +143,53 @@
                 <div class="bird-grid" id="bi-birds"></div>
             </div>
         </div>
+        <div class="tab-panel" id="tab-puzzle" hidden>
+            <div class="header">
+                <div class="level-info">
+                    <div class="level-name" id="pz-level-name">Eitjes &amp; Botjes</div>
+                    <div class="pz-difficulty" id="pz-difficulty"></div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="pz-time">0:00</div>
+                        <div class="stat-label">Tijd</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="pz-best">—</div>
+                        <div class="stat-label">Beste tijd</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pz-board" id="pz-board" role="group" aria-label="Puzzel van 6 bij 6 vakjes"></div>
+
+            <div class="message" id="pz-message" role="status"></div>
+
+            <div class="buttons">
+                <button class="btn-secondary" type="button" id="pz-undo">↩️ Ongedaan maken</button>
+                <button class="btn-secondary" type="button" id="pz-clear">🧹 Wissen</button>
+                <button class="btn-secondary" type="button" id="pz-hint">💡 Hint</button>
+                <button class="btn-primary" type="button" id="pz-new">Nieuwe puzzel</button>
+            </div>
+
+            <div class="levels-section">
+                <h2>Zo werkt het <a class="pz-guide-link" href="eitjes-uitleg.html" target="_blank" rel="noopener">📖 Alle trucjes uitgelegd</a></h2>
+                <ul class="pz-rules">
+                    <li>Vul elk vakje met een 🥚 eitje of een 🦴 botje.</li>
+                    <li>Elke rij en elke kolom heeft precies 3 eitjes en 3 botjes.</li>
+                    <li>Er mogen nooit meer dan 2 dezelfde naast of onder elkaar staan.</li>
+                    <li><span class="pz-rule-marker">=</span> tussen twee vakjes: die zijn hetzelfde. <span class="pz-rule-marker">×</span> betekent: ze zijn verschillend.</li>
+                    <li>Klik op een vakje om te wisselen: leeg → 🥚 → 🦴 → leeg. Met rechtsklikken zet je meteen een 🦴 (nog een keer rechtsklikken maakt het vakje weer leeg). Met de pijltjestoetsen en spatie of Enter kan het ook.</li>
+                    <li>Kom je er niet uit? Klik op 💡 Hint: dan zie je welk vakje je nu kunt invullen en waarom. Zonder hints telt je tijd mee voor het record.</li>
+                    <li>Gekleurde vakjes staan al vast. Elke puzzel heeft precies één oplossing, en je kunt hem altijd oplossen door goed na te denken, zonder te gokken!</li>
+                </ul>
+            </div>
+
+            <div class="stats-section">
+                <h2>Records</h2>
+                <div id="pz-records"></div>
+            </div>
+        </div>
     </div>
 
     <div class="dino-info-overlay" id="dino-info-overlay" aria-hidden="true">
@@ -179,6 +227,8 @@
     <script src="src/bird-levels.js"></script>
     <script src="src/bird-detail.js"></script>
     <script src="src/bird-game.js"></script>
+    <script src="src/puzzle-logic.js"></script>
+    <script src="src/puzzle-game.js"></script>
     <script src="src/app.js"></script>
     <script>
         window.MousePracticeApp.theme.initTheme();

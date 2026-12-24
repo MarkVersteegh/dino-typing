@@ -17,6 +17,7 @@
         lineLengthVariation: 3,
         unlockAccuracyThreshold: 70,
         birdStorageKeyPrefix: 'typing-birds',
+        puzzleStorageKeyPrefix: 'typing-puzzle',
         birdLives: 3,
         birdsPerLevel: 2,
         birdMedals: [

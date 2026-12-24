@@ -157,8 +157,37 @@
         localStorage.setItem(birdStorageKey(), JSON.stringify(progress));
     }
 
+    function puzzleStorageKey() {
+        return `${app.config.puzzleStorageKeyPrefix}-${getActiveProfile()}`;
+    }
+
+    function loadPuzzleProgress() {
+        const progress = { difficulty: 'easy', bestTimes: {}, solved: {} };
+        const saved = localStorage.getItem(puzzleStorageKey());
+        if (!saved) return progress;
+
+        try {
+            const data = JSON.parse(saved);
+            if (typeof data.difficulty === 'string') progress.difficulty = data.difficulty;
+            ['bestTimes', 'solved'].forEach(field => {
+                if (data[field] && typeof data[field] === 'object') {
+                    Object.entries(data[field]).forEach(([id, value]) => {
+                        if (Number.isFinite(value) && value > 0) progress[field][id] = value;
+                    });
+                }
+            });
+        } catch {
+            localStorage.removeItem(puzzleStorageKey());
+        }
+        return progress;
+    }
+
+    function savePuzzleProgress(progress) {
+        localStorage.setItem(puzzleStorageKey(), JSON.stringify(progress));
+    }
+
     app.state = {
         defaultState, loadProgress, saveProgress, getActiveProfile, setActiveProfile,
-        loadBirdProgress, saveBirdProgress
+        loadBirdProgress, saveBirdProgress, loadPuzzleProgress, savePuzzleProgress
     };
 })();

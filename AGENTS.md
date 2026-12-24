@@ -8,10 +8,11 @@ Drie gebruikersprofielen: Emmy, Joris, Mark (hardcoded). Voortgang per profiel o
 ## Bestandsstructuur
 
 ```
-index.html           — Hoofdpagina met tabs: Typen (game + dino-collectie) en Vlugge Vogels (#vogels)
+index.html           — Hoofdpagina met tabs: Typen (game + dino-collectie), Vlugge Vogels (#vogels) en Eitjes & Botjes (#puzzel)
 dinoadmin.html       — Admin-overzicht van alle dino's (tabel)
 birdadmin.html       — Admin Vlugge Vogels: vogeltabel (foto's, licenties, links) + voortgang per profiel (niveaus/vogels instellen, potjes verwijderen, reset)
 dino-detail.html     — Detailpagina per dino (?id=<dino-id>; afbeeldingen, stats)
+eitjes-uitleg.html   — Uitlegpagina Eitjes & Botjes: regels + alle hint-trucjes met mini-voorbeelden (id per trucje = `HINT_GUIDE[rule].anchor`)
 styles.css           — Alle styling voor index.html (incl. thema's)
 robots.txt, sitemap.xml — SEO voor dinotypen.nl
 
@@ -27,6 +28,9 @@ src/
   typing-game.js     — Kern-gamelogica (input, cursor, voortgang, completer)
   bird-levels.js     — Vlugge Vogels: pure logica (niveaus, doelwitten, scores, unlocks, vogels)
   bird-game.js       — Vlugge Vogels: speelveld met vallende letters (requestAnimationFrame, keydown)
+  puzzle-logic.js    — Eitjes & Botjes: pure logica (oplossing genereren, solver, aanwijzingen weghalen, validatie, beredeneerde hints)
+  puzzle-game.js     — Eitjes & Botjes: bord, klik/rechtsklik/toetsenbord, hints, timer, records
+  puzzle-guide.js    — Eitjes & Botjes: tekent de mini-voorbeelden op eitjes-uitleg.html (data-rows/-markers/-target/-answer, data-try)
   bird-detail.js     — Vlugge Vogels: detailkaart per vogel (foto's, feiten, links)
   dino-collection.js — Dino-collectie weergave (rarity-secties)
   dino-modal.js      — Dino-info overlay (tabs: Basis / Extra)
@@ -47,7 +51,7 @@ data/
   images/footprints/ — Voetafdruk-decoraties
   images/birds/      — Vogelfoto's van Wikimedia Commons (gegenereerd)
 
-tests/               — node:test suites (levels, words, exercise-generator, state, stats, dinos, bird-levels, sound)
+tests/               — node:test suites (levels, words, exercise-generator, state, stats, dinos, bird-levels, sound, puzzle-logic)
   helpers.js         — Laadt modules in een mock-window zonder browser
 
 tools/
@@ -65,7 +69,7 @@ Alle modules leven in `window.MousePracticeApp` (alias `app`). Laadvolgorde in `
 data/dinos → data/dinosaur-pictures → data/levels → data/words → data/birds →
 config → theme → sound → footprints → state → profiles → stats →
 dino-modal → dino-collection → keyboard → exercise-generator → typing-game →
-bird-levels → bird-detail → bird-game → app
+bird-levels → bird-detail → bird-game → puzzle-logic → puzzle-game → app
 ```
 
 **Circulaire afhankelijkheid** tussen `dino-modal` en `dino-collection` is opgelost via `collection.setModal(modal)` dat na beide initialisaties wordt aangeroepen.
@@ -102,6 +106,18 @@ Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en klei
 - Detailkaart: foto's met naamsvermelding (verplicht voor CC BY/BY-SA), links naar Wikipedia (zoeken op Latijnse naam) en Birds of the World (`bow` = eBird-soortcode). BOW-teksten/foto's niet overnemen: auteursrechtelijk beschermd.
 - Vrijgespeelde niveaus (`unlockedLevels`) en gespotte vogels (`spottedBirds: [{ id, level }]`) worden opgeslagen, zodat birdadmin.html ze kan wijzigen; `recordAttempt` werkt ze bij na elk potje. Ontbreken ze (oude data), dan leidt `ensureUnlocks` ze eenmalig af uit `attempts`. Vogels die de admin aanzet hebben `level: null` en tellen niet mee voor de limiet per niveau. Medailles en records komen uit `attempts`.
 
+## Eitjes & Botjes (tab)
+
+Eigen logische puzzel (genre binaire puzzel / Takuzu) op een 6×6-bord met 🥚 en 🦴. Niet naar andere merken/spellen vernoemen of hun uiterlijk kopiëren.
+
+- Regels: per rij en kolom 3 eitjes en 3 botjes; nooit 3 dezelfde naast/onder elkaar; `=` tussen twee vakjes = hetzelfde, `×` = verschillend. Gekleurde vakjes zijn gegeven en niet klikbaar.
+- Bediening: klik wisselt leeg → 🥚 → 🦴 → leeg, rechtsklik zet/haalt direct een 🦴, pijltjes + spatie/Enter. Ongedaan maken, Wissen, 💡 Hint, Nieuwe puzzel.
+- Generator (`puzzle-logic.js`): random geldige oplossing (backtracking) → alle vakjes gegeven + 14 random markers → aanwijzingen één voor één weghalen (eerst vakjes, dan markers) zolang de logische solver de puzzel nog volledig oplost. De solver doet alleen afgedwongen deducties (tellen, geen drie op een rij, markers, de paarregels uit `pairDeductions`: `=`-paar naast een symbool, `=`-paar in een lijn met al 2 van een symbool, `×`-paar plus 2 van een symbool, en `lineDeductions`: per rij/kolom alle geldige invullingen (3/3, geen drie op een rij, tekentjes binnen de lijn) opsommen; wat in alle invullingen gelijk is, ligt vast; bij Moeilijk ook één stap vooruitkijken), dus als hij klaarkomt is de oplossing uniek en zonder gokken te vinden. Tests controleren dit ook met een brute-force `countSolutions`.
+- Moeilijkheid: Makkelijk = minimale puzzel + 6 extra gegeven vakjes; Normaal = minimaal met basis-deducties; Moeilijk = minimaal met vooruitkijken (bij voorkeur een puzzel die basis-deducties alleen níet oplossen).
+- Alle functies nemen een optionele `rand` (default `Math.random`) zodat tests deterministisch zijn.
+- Hints (`findHint(puzzle, board)` → `{ rule, index, row, col, value, cells, text }`): eerst fouten aanwijzen (`mistake`: regelbreuk met uitleg, anders "klopt niet met de oplossing"), daarna de eenvoudigste afgedwongen stap op het huidige bord, strikt op eenvoud (niet op positie): `marker` → `pair` → `gap` → `count` → `eq-neighbour` → `eq-count` → `x-count` → lijnpatronen `rand` / `bijna-vol` / `paar-in-rij` / `rij-afmaken` (samen `simpleHints`) → `verborgen` (afgeleide =/× tussen cellen, o.a. "twee lege vakjes, nog één van elk nodig", aan elkaar geregen en toegepast in een andere lijn; alleen hint-techniek, niet in de generator-solver) → `lookahead-short` → `lookahead`. Elke regel heeft een label + anker in `HINT_GUIDE`; de hint toont "💡 <label>: …" met een link "Meer uitleg" naar eitjes-uitleg.html#<anker>. Een test controleert dat elk anker bestaat en dat elk voorbeeld met `data-rule` door die regel wordt opgelost. Vooruitkijken kiest de kortste keten naar een tegenspraak (alleen de stappen die echt nodig zijn), noemt rij/kolom 1-based en omlijnt alleen de betrokken vakjes. De hint vult niets in; markering verdwijnt bij de volgende zet.
+- Beste tijd en aantal opgeloste puzzels per moeilijkheid per profiel in `typing-puzzle-<profiel>`. Tijd start bij de eerste zet. Alleen oplossingen zonder hints tellen voor het tijdrecord.
+
 ## Keyboard-layout (`keyboard.js`)
 
 `KB_ROWS` bevat rijen met toets-strings. **Leading spaces = extra breedte**: elke spatie voegt `KEY_W/16 = 2px` toe aan de basisbreedte van `KEY_W = 32px`.
@@ -127,6 +143,7 @@ Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy }`.
 | `typing-progress-joris` | voortgang Joris |
 | `typing-theme` | gekozen thema (`light`/`dinosaur`/`dark`) |
 | `typing-sound` | `off` als geluid uit staat (geldt voor alle profielen) |
+| `typing-puzzle-<profiel>` | Eitjes & Botjes: `{ difficulty, bestTimes: { easy/normal/hard: seconden }, solved: { easy/normal/hard: aantal } }` |
 | `typing-birds-<profiel>` | Vlugge Vogels: `{ currentLevel, unlockedLevels, spottedBirds: [{ id, level }], attempts: [{ ts, level, score, hits, accuracy, seconds }] }` |
 
 Attempts met > 1000 tekens/min worden bij het laden weggefilterd.

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eitjes &amp; Botjes: alle trucjes uitgelegd - Leren Typen</title>
+    <meta name="description" content="Zo los je de Eitjes &amp; Botjes-puzzel op: alle regels en slimme trucjes stap voor stap uitgelegd, met voorbeelden om zelf te proberen.">
+    <link rel="canonical" href="https://dinotypen.nl/eitjes-uitleg.html">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container pz-guide">
+        <p><a class="pz-guide-back" href="index.html#puzzel">← Terug naar de puzzel</a></p>
+        <h1>🥚 Eitjes &amp; Botjes: alle trucjes</h1>
+        <p class="pz-guide-intro">Op deze pagina staan alle trucjes die de 💡 Hint-knop gebruikt, van makkelijk naar moeilijk. Bij elk trucje zie je een voorbeeld: het vakje met de dikke rand is het vakje dat je kunt invullen, de omlijnde vakjes laten zien waarom. Bij <strong>Probeer zelf</strong> klik je op het vraagteken om te kijken of je het goed had.</p>
+
+        <nav class="pz-guide-toc" aria-label="Inhoud">
+            <a href="#regels">De regels</a>
+            <a href="#fouten">Foutje</a>
+            <a href="#tekentje">Tekentje</a>
+            <a href="#twee-naast-elkaar">Twee naast elkaar</a>
+            <a href="#gat">Gat ertussen</a>
+            <a href="#tellen">Tellen</a>
+            <a href="#is-paar-buur">=-paar met een buur</a>
+            <a href="#is-paar-tellen">=-paar en tellen</a>
+            <a href="#keer-paar-tellen">×-paar en tellen</a>
+            <a href="#rand">Aan beide randen</a>
+            <a href="#bijna-vol">Bijna vol</a>
+            <a href="#paar-in-rij">Paar in de rij</a>
+            <a href="#rij-afmaken">Rij afmaken</a>
+            <a href="#verborgen">Verborgen tekentjes</a>
+            <a href="#stel-dat">Stel dat…</a>
+        </nav>
+
+        <section class="pz-guide-section" id="regels">
+            <h2>De regels</h2>
+            <ul class="pz-rules">
+                <li>Elke rij en elke kolom heeft precies 3 🥚 en 3 🦴.</li>
+                <li>Er mogen nooit 3 dezelfde naast of onder elkaar staan.</li>
+                <li><span class="pz-rule-marker">=</span> tussen twee vakjes: die zijn hetzelfde. <span class="pz-rule-marker">×</span>: die zijn verschillend.</li>
+            </ul>
+            <p>Zo ziet een goede rij eruit:</p>
+            <div class="pz-mini" data-rows="E B E E B B"></div>
+            <p class="pz-guide-tip">Voor ouders: elke puzzel heeft precies één oplossing, en die is altijd te vinden zonder te gokken. De trucjes hieronder zijn alles wat je nodig hebt.</p>
+        </section>
+
+        <section class="pz-guide-section" id="fouten">
+            <h2>Foutje</h2>
+            <p>Staat er al iets verkeerd, dan wijst de hint eerst dat vakje aan. Hier staan 3 🥚 op een rij: één ervan moet weg.</p>
+            <div class="pz-mini" data-rows="E E E B _ _" data-related="0,0 0,1 0,2"></div>
+            <p>Soms breekt een vakje nog geen regel, maar klopt het toch niet met de oplossing. Dan zegt de hint dat ook: haal het weg en probeer opnieuw.</p>
+        </section>
+
+        <section class="pz-guide-section" id="tekentje">
+            <h2>Tekentje</h2>
+            <p>Een <span class="pz-rule-marker">=</span> betekent: hetzelfde. Links staat een 🥚, dus rechts ervan ook.</p>
+            <div class="pz-mini" data-rule="marker" data-rows="E _ _ _ _ _" data-markers="h0,0=" data-target="0,1" data-answer="E" data-related="0,0"></div>
+            <p class="pz-guide-try">Probeer zelf: een <span class="pz-rule-marker">×</span> betekent verschillend.</p>
+            <div class="pz-mini" data-try data-rule="marker" data-rows="_ _ _ _ B _" data-markers="h0,4×" data-target="0,5" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="twee-naast-elkaar">
+            <h2>Twee naast elkaar</h2>
+            <p>Staan er al twee dezelfde naast (of onder) elkaar, dan moet het vakje ernaast het andere zijn. Anders staan er 3 op een rij.</p>
+            <div class="pz-mini" data-rule="pair" data-rows="E E _ _ _ _" data-target="0,2" data-answer="B" data-related="0,0 0,1"></div>
+            <p class="pz-guide-try">Probeer zelf:</p>
+            <div class="pz-mini" data-try data-rule="pair" data-rows="_ _ _ _ B B" data-target="0,3" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="gat">
+            <h2>Gat ertussen</h2>
+            <p>Een leeg vakje tussen twee dezelfde moet het andere worden. Anders staan er weer 3 op een rij.</p>
+            <div class="pz-mini" data-rule="gap" data-rows="E _ E _ _ _" data-target="0,1" data-answer="B" data-related="0,0 0,2"></div>
+            <p class="pz-guide-try">Probeer zelf:</p>
+            <div class="pz-mini" data-try data-rule="gap" data-rows="_ _ B _ B _" data-target="0,3" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="tellen">
+            <h2>Tellen</h2>
+            <p>Heeft een rij al 3 🥚, dan is hij voor de eitjes vol: alle lege vakjes worden 🦴.</p>
+            <div class="pz-mini" data-rule="count" data-rows="E E B E _ _" data-target="0,4" data-answer="B" data-related="0,0 0,1 0,3"></div>
+            <p class="pz-guide-try">Probeer zelf: tel de botjes.</p>
+            <div class="pz-mini" data-try data-rule="count" data-rows="B E B _ E B" data-target="0,3" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="is-paar-buur">
+            <h2>=-paar met een buur</h2>
+            <p>Twee lege vakjes met een <span class="pz-rule-marker">=</span> worden hetzelfde. Staat er naast dat paar een 🥚, dan kunnen ze geen 🥚 worden: dan staan er 3 🥚 op een rij. Dus worden ze allebei 🦴.</p>
+            <div class="pz-mini" data-rule="eq-neighbour" data-rows="E _ _ _ _ _" data-markers="h0,1=" data-target="0,1" data-answer="B" data-related="0,0 0,2"></div>
+            <p class="pz-guide-try">Probeer zelf:</p>
+            <div class="pz-mini" data-try data-rule="eq-neighbour" data-rows="_ _ _ _ _ B" data-markers="h0,3=" data-target="0,3" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="is-paar-tellen">
+            <h2>=-paar en tellen</h2>
+            <p>Een <span class="pz-rule-marker">=</span>-paar telt als 2 van hetzelfde. Staan er in de rij al 2 🥚, dan past een paar 🥚 er niet meer bij (dat worden er 4). Dus wordt het paar 🦴.</p>
+            <div class="pz-mini" data-rule="eq-count" data-rows="E _ _ _ _ E" data-markers="h0,2=" data-target="0,2" data-answer="B" data-related="0,0 0,3 0,5"></div>
+        </section>
+
+        <section class="pz-guide-section" id="keer-paar-tellen">
+            <h2>×-paar en tellen</h2>
+            <p>In een <span class="pz-rule-marker">×</span>-paar zit altijd één 🥚 en één 🦴. Staan er in de rest van de rij al 2 🥚, dan is dat met die ene erbij al 3. De andere lege vakjes worden dus 🦴.</p>
+            <div class="pz-mini" data-rule="x-count" data-rows="E _ _ E _ _" data-markers="h0,1×" data-target="0,4" data-answer="B" data-related="0,0 0,1 0,2 0,3"></div>
+        </section>
+
+        <section class="pz-guide-section" id="rand">
+            <h2>Aan beide randen</h2>
+            <p>Staat er aan beide uiteinden van een rij een 🥚, dan moet de laatste 🥚 in het midden. Komt hij direct naast een rand, dan worden de drie vakjes ernaast allemaal 🦴, en dat is 3 op een rij.</p>
+            <div class="pz-mini" data-rule="rand" data-rows="E _ _ _ _ E" data-target="0,1" data-answer="B" data-related="0,0 0,5"></div>
+            <p class="pz-guide-try">Probeer zelf:</p>
+            <div class="pz-mini" data-try data-rule="rand" data-rows="B _ _ _ _ B" data-target="0,4" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="bijna-vol">
+            <h2>Bijna vol</h2>
+            <p>Staan er al 2 🥚 in een rij, dan moet er nog precies één bij. Probeer in gedachten elke lege plek: als die laatste 🥚 hier zou komen, worden alle andere lege vakjes 🦴. Geeft dat 3 🦴 op een rij, dan kan de 🥚 hier niet.</p>
+            <div class="pz-mini" data-rule="bijna-vol" data-rows="E _ _ _ E _" data-target="0,5" data-answer="B" data-related="0,0 0,4"></div>
+            <p class="pz-guide-try">Probeer zelf: waar kan het laatste botje níet?</p>
+            <div class="pz-mini" data-try data-rule="bijna-vol" data-rows="_ B _ _ _ B" data-target="0,0" data-answer="E"></div>
+        </section>
+
+        <section class="pz-guide-section" id="paar-in-rij">
+            <h2>Paar in de rij</h2>
+            <p>Een tekentje binnen een rij helpt ook bij het afmaken van die rij. Hier is het <span class="pz-rule-marker">=</span>-paar 2 van hetzelfde. Wordt het laatste vakje een 🥚, dan lukt het niet meer om de rij goed te krijgen.</p>
+            <div class="pz-mini" data-rule="paar-in-rij" data-rows="E _ _ _ _ _" data-markers="h0,2=" data-target="0,5" data-answer="B" data-related="0,0 0,2 0,3"></div>
+            <p class="pz-guide-tip">Voor ouders: probeer samen de mogelijkheden af. Een paar 🥚 erbij is te veel (dan zijn het er 3, plus de 🥚 hier al 4). Een paar 🦴 betekent dat er in de twee overgebleven vakjes nog één 🥚 en één 🦴 moet, en hoe je dat ook doet: er komen 3 🦴 naast elkaar.</p>
+        </section>
+
+        <section class="pz-guide-section" id="rij-afmaken">
+            <h2>Rij afmaken</h2>
+            <p>Soms past er maar één ding in een vakje, omdat de rij met het andere nooit goed afkomt (3 en 3, en nooit 3 op een rij). Probeer dan in gedachten allebei en kijk welke wel lukt.</p>
+        </section>
+
+        <section class="pz-guide-section" id="verborgen">
+            <h2>Verborgen tekentjes</h2>
+            <p>Je kunt zelf onzichtbare tekentjes vinden. Zijn er in een rij nog maar twee vakjes leeg, en moet er nog één 🥚 en één 🦴 bij, dan zijn die twee <strong>verschillend</strong>: een verborgen <span class="pz-rule-marker">×</span>.</p>
+            <p>Tekentjes kun je aan elkaar rijgen: verschillend, dan hetzelfde, dan weer verschillend, betekent samen <strong>hetzelfde</strong>. In dit voorbeeld zijn rij 4, kolom 2 en 3 verschillend (verborgen ×). Rij 4 en 5 in kolom 2 zijn hetzelfde (=). In rij 5 zijn kolom 2 en 3 ook verschillend. Dus zijn de vakjes in kolom 3 van rij 4 en 5 hetzelfde. Dan blijft er in kolom 3 maar één mogelijkheid over voor het vakje met de dikke rand.</p>
+            <div class="pz-mini" data-rule="verborgen"
+                data-rows="_ E B _ _ B / _ B _ _ _ E / _ _ _ _ _ E / E _ _ E B B / _ _ _ _ _ _ / _ _ _ _ _ _"
+                data-markers="h0,1× v0,4× v1,3× h2,2× v2,5× v3,1= h4,4= h5,2×"
+                data-target="1,2" data-answer="E" data-related="3,1 3,2 4,1 4,2"></div>
+        </section>
+
+        <section class="pz-guide-section" id="stel-dat">
+            <h2>Stel dat…</h2>
+            <p>Het moeilijkste trucje, vooral voor Moeilijk. Kies een vakje en doe in gedachten alsof er een 🥚 staat. Volg dan de makkelijke trucjes. Loop je vast, omdat een vakje tegelijk 🥚 en 🦴 zou moeten zijn of omdat er ergens 3 op een rij komen, dan was je gok fout. Dan moet er dus een 🦴 komen.</p>
+            <div class="pz-mini" data-rule="lookahead"
+                data-rows="_ _ _ _ B E / _ _ _ _ _ _ / _ _ _ _ _ _ / _ _ _ _ _ _ / _ _ _ _ _ _ / _ _ _ _ _ _"
+                data-markers="v2,1= h5,0= v4,1× h3,0= h0,1× h5,4× v3,3= h1,4="
+                data-target="5,4" data-answer="E" data-related="5,5 1,4 1,5 0,5"></div>
+            <p>Hier: stel dat er een 🦴 komt. Door de × wordt het vakje rechts ervan een 🥚. Volg je kolom 5 en 6 verder, dan moet het vakje in rij 2, kolom 6 tegelijk 🥚 en 🦴 zijn. Dat kan niet, dus komt er een 🥚.</p>
+            <p class="pz-guide-tip">Tip: gebruik eerst alle andere trucjes. Pas als die niets meer opleveren, is het tijd voor "Stel dat…".</p>
+        </section>
+
+        <p><a class="pz-guide-back" href="index.html#puzzel">← Terug naar de puzzel</a></p>
+    </div>
+
+    <script src="src/theme.js"></script>
+    <script src="src/puzzle-guide.js"></script>
+    <script>
+        window.MousePracticeApp.theme.initTheme();
+        window.MousePracticeApp.puzzleGuide.init();
+    </script>
+</body>
+</html>

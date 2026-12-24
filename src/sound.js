@@ -8,6 +8,7 @@
     }
 
     const SOUNDS = {
+        tap:      [{ f: 520, to: 640, t: 0, d: 0.06, type: 'sine', g: 0.07 }],
         shoot:    [{ f: 900, to: 1500, t: 0, d: 0.05, type: 'square', g: 0.03 }],
         hit:      [{ f: 660, to: 1100, t: 0, d: 0.1, type: 'triangle', g: 0.12 }],
         miss:     [{ f: 200, to: 150, t: 0, d: 0.1, type: 'sawtooth', g: 0.04 }],

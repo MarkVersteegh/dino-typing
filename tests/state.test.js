@@ -185,4 +185,31 @@ describe('state', () => {
             assert.strictEqual(loaded.achievements.latestUnlock, original.achievements.latestUnlock);
         });
     });
+
+    describe('puzzle progress', () => {
+        it('defaults to easy with no records', () => {
+            const env = createStateEnv();
+            const progress = env.window.MousePracticeApp.state.loadPuzzleProgress();
+            assert.deepStrictEqual(progress, { difficulty: 'easy', bestTimes: {}, solved: {} });
+        });
+
+        it('round-trips per profile and drops invalid values', () => {
+            const env = createStateEnv();
+            const { loadPuzzleProgress, savePuzzleProgress, setActiveProfile } = env.window.MousePracticeApp.state;
+            setActiveProfile('joris');
+            savePuzzleProgress({ difficulty: 'hard', bestTimes: { hard: 95, easy: 'x' }, solved: { hard: 2, normal: -1 } });
+            assert.ok(env.localStorage.getItem('typing-puzzle-joris'));
+            assert.deepStrictEqual(loadPuzzleProgress(), { difficulty: 'hard', bestTimes: { hard: 95 }, solved: { hard: 2 } });
+            setActiveProfile('emmy');
+            assert.deepStrictEqual(loadPuzzleProgress().bestTimes, {});
+        });
+
+        it('recovers from corrupt JSON', () => {
+            const env = createStateEnv();
+            env.localStorage.setItem('typing-profile', 'mark');
+            env.localStorage.setItem('typing-puzzle-mark', '{oops');
+            assert.strictEqual(env.window.MousePracticeApp.state.loadPuzzleProgress().difficulty, 'easy');
+            assert.strictEqual(env.localStorage.getItem('typing-puzzle-mark'), null);
+        });
+    });
 });
