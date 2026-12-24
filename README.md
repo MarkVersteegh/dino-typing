@@ -1,4 +1,4 @@
-# Typen Leren met Dino's
+# Leren Typen met Dino's
 
 A free touch-typing game for kids, in Dutch. Players learn the keyboard step by step, starting with `f` and `j`, and earn dinosaur cards for each exercise they finish accurately.
 

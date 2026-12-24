@@ -1,4 +1,4 @@
-# Typen Leren
+# Leren Typen
 
 ## Project overview
 Statische HTML/CSS/JS typegame voor kinderen, live op https://dinotypen.nl (Azure Static Web Apps, deploy bij push naar `main`). Geen build-stap, geen bundler, geen npm — alles draait direct in de browser via `file://` of een lokale HTTP-server. Python-scripts voor content-download.
