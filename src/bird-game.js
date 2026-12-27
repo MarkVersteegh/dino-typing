@@ -45,12 +45,8 @@
             return levels[progress.currentLevel];
         }
 
-        function waveAt(elapsed) {
-            return 1 + Math.floor(elapsed / SPEEDUP_EVERY_SECONDS);
-        }
-
-        function difficulty(elapsed) {
-            const steps = waveAt(elapsed) - 1;
+        function difficulty() {
+            const steps = game.wave - 1;
             return {
                 fall: Math.max(MIN_FALL_SECONDS, START_FALL_SECONDS * Math.pow(FALL_SPEEDUP_FACTOR, steps)),
                 spawn: Math.max(MIN_SPAWN_SECONDS, START_SPAWN_SECONDS * Math.pow(SPAWN_SPEEDUP_FACTOR, steps))
@@ -137,7 +133,10 @@
                 if (!text) break;
                 texts.push(text);
             }
-            const { spawn: interval } = difficulty(game.elapsed);
+            if (game.elapsed - game.waveStart < SPEEDUP_EVERY_SECONDS) {
+                game.waveSpawned += texts.reduce((sum, text) => sum + text.length, 0);
+            }
+            const { spawn: interval } = difficulty();
             const groupSeconds = texts.reduce((sum, text) => sum + interval * (0.6 + 0.4 * text.length), 0);
             game.nextSpawn = game.elapsed + groupSeconds;
         }
@@ -245,17 +244,21 @@
             game.lastFrame = now;
             game.elapsed += dt;
 
-            const wave = waveAt(game.elapsed);
-            if (wave > game.wave) {
-                game.wave = wave;
-                showBanner(wave, 'Sneller!');
+            const waveDone = game.elapsed - game.waveStart >= SPEEDUP_EVERY_SECONDS
+                && game.correct - game.waveCorrectStart >= game.waveSpawned;
+            if (waveDone) {
+                game.wave++;
+                game.waveStart = game.elapsed;
+                game.waveCorrectStart = game.correct;
+                game.waveSpawned = 0;
+                showBanner(game.wave, 'Sneller!');
                 app.sound.play('levelUp');
             }
 
             if (game.elapsed >= game.nextSpawn) spawn();
 
             const ground = groundY();
-            const speed = (ground + 40) / difficulty(game.elapsed).fall;
+            const speed = (ground + 40) / difficulty().fall;
             game.targets.slice().forEach(target => {
                 if (!game.targets.includes(target)) return;
                 target.y += speed * dt;
@@ -312,6 +315,9 @@
                 nextSpawn: 0,
                 over: false,
                 wave: 1,
+                waveStart: 0,
+                waveCorrectStart: 0,
+                waveSpawned: 0,
                 streak: 0,
                 bestStreak: 0,
                 levelBest,
