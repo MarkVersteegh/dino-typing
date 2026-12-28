@@ -164,6 +164,7 @@ describe('state', () => {
 
             const original = {
                 currentLevel: 3,
+                capitals: true,
                 unlockedLevels: env.window.TYPING_LEVELS.map((_, i) => i <= 3),
                 achievements: {
                     unlockedDinos: [dinos[0].id],
@@ -182,6 +183,7 @@ describe('state', () => {
             assert.deepStrictEqual(loaded.unlockedLevels, original.unlockedLevels);
             assert.deepStrictEqual(loaded.achievements.unlockedDinos, original.achievements.unlockedDinos);
             assert.deepStrictEqual(loaded.attempts, original.attempts);
+            assert.strictEqual(loaded.capitals, true);
             assert.strictEqual(loaded.achievements.latestUnlock, original.achievements.latestUnlock);
         });
     });

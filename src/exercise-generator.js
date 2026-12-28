@@ -3,6 +3,9 @@
 
     const NON_LETTER = new Set([' ', ';', 'Shift', ',', '.', ':', '!', '?']);
 
+    const CAPITALS_CHANCE = 0.7;
+    const CAPITAL_NOT_IN_FRONT_CHANCE = 0.15;
+
     function pick(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
     }
@@ -14,6 +17,16 @@
             [a[i], a[j]] = [a[j], a[i]];
         }
         return a;
+    }
+
+    function levelForMode(level, capitals) {
+        if (!capitals) return level;
+        return {
+            ...level,
+            name: `${level.name} ⇧`,
+            letters: [...new Set([...level.letters, 'Shift'])],
+            capitals: true
+        };
     }
 
     function getWordsForLevel(level) {
@@ -60,6 +73,7 @@
         if (hasShift) {
             if (isShiftNew) capChance = variant === 'a' ? 1.0 : variant === 'b' ? 0.7 : 0.3;
             else capChance = 0.15;
+            if (level.capitals) capChance = Math.max(capChance, CAPITALS_CHANCE);
         }
 
         let punctChance = 0;
@@ -68,14 +82,19 @@
             else punctChance = 0.1;
         }
 
-        return { capChance, punctChance, punct, newPunct };
+        const midCapChance = level.capitals ? CAPITAL_NOT_IN_FRONT_CHANCE : 0;
+
+        return { capChance, midCapChance, punctChance, punct, newPunct };
     }
 
-    function decorateWord(word, deco) {
+    function decorateWord(word, deco, isRealWord) {
         if (!deco) return word;
         let w = word;
         if (deco.capChance && Math.random() < deco.capChance) {
-            w = w[0].toUpperCase() + w.slice(1);
+            const at = !isRealWord && Math.random() < deco.midCapChance
+                ? 1 + Math.floor(Math.random() * (w.length - 1))
+                : 0;
+            w = w.slice(0, at) + w[at].toUpperCase() + w.slice(at + 1);
         }
         if (deco.punctChance && Math.random() < deco.punctChance) {
             const p = deco.newPunct.length ? pick(deco.newPunct) : pick(deco.punct);
@@ -132,10 +151,12 @@
     function buildLine(pool, targetLength, level, repeatChance) {
         const available = level.letters.filter(l => !NON_LETTER.has(l));
         const isC = (level.variant || 'c') === 'c';
-        const allWords = isC ? getWordsForLevel(level) : [];
+        const allWords = getWordsForLevel(level);
+        const realWords = new Set(allWords);
         const hasEnoughWords = allWords.length >= 3;
         const deco = getDecoConfig(level);
         const words = [];
+        let prev = null;
         let used = 0;
         while (true) {
             const space = words.length > 0 ? 1 : 0;
@@ -156,15 +177,15 @@
             } else {
                 const candidates = pool.filter(w => w.length <= remaining);
                 if (!candidates.length) break;
-                const prev = words[words.length - 1];
                 word = (prev && prev.length <= remaining && Math.random() < repeatChance)
                     ? prev
                     : pick(candidates);
             }
 
-            let decorated = decorateWord(word, deco);
+            let decorated = decorateWord(word, deco, realWords.has(word));
             if (decorated.length > remaining) decorated = word;
             words.push(decorated);
+            prev = word;
             used += space + decorated.length;
         }
         return words.join(' ') + ' ';
@@ -179,5 +200,5 @@
         return Array.from({ length: count }, () => buildLine(pool, target, level, repeatChance));
     }
 
-    app.exerciseGenerator = { generateExercise };
+    app.exerciseGenerator = { generateExercise, levelForMode };
 })();

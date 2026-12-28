@@ -92,6 +92,8 @@ Exercise-generator (`exercise-generator.js`):
 - **c**: elk woord los gekozen, geen pool.
 - Shift en leestekens worden als decoratie toegevoegd (hoofdletter / leesteken achter het woord), met hogere kans wanneer ze nieuw zijn in de groep.
 
+**Hoofdlettermodus**: schakelaar boven de niveaus (`state.capitals`, per profiel bewaard). `exerciseGenerator.levelForMode(level, capitals)` leidt van elk niveau een versie met Shift af (naam `1a ⇧`); `TYPING_LEVELS` blijft ongewijzigd. ~70% van de blokken krijgt precies één hoofdletter, vooraan; alleen bij willekeurige letterreeksen staat hij soms (15%) verderop. Unlocks zijn gedeeld tussen beide modi, highscores/trend/vaardigheidsniveau zijn gescheiden (`stats.attemptsForMode`).
+
 ## Vlugge Vogels (tab)
 
 Space-invaders-achtige modus: letters vallen, typen schiet ze af. Hoofd- en kleine letters door elkaar; `f` ≠ `F`. Hoofdletters worden oranje en iets groter getoond (`.bi-upper`, CSS-variabele `--upper-color` per thema).
@@ -131,7 +133,7 @@ Eigen logische puzzel (genre binaire puzzel / Takuzu) op een 6×6-bord met 🥚 
 
 `score = charsPerMinute × (accuracy / 100)²`
 
-Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy }`.
+Opgeslagen in `state.attempts[]`: `{ ts, level, speed, accuracy, capitals }` (`capitals` ontbreekt bij oude pogingen = gewone modus).
 
 ## Profielen & localStorage
 

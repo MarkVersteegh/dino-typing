@@ -22,6 +22,7 @@
             currentLevel: byId('current-level'),
             levelChars: byId('level-chars'),
             levelsGrid: byId('levels-grid'),
+            capitalsMode: byId('capitals-mode'),
             collectionCount: byId('collection-count'),
             latestUnlock: byId('latest-unlock'),
             dinoGrid: byId('dino-grid'),

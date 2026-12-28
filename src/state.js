@@ -4,6 +4,7 @@
     function defaultState() {
         return {
             currentLevel: 0,
+            capitals: false,
             unlockedLevels: app.config.levels.map((_, index) => index === 0),
             achievements: {
                 unlockedDinos: [],
@@ -59,6 +60,8 @@
                 state.currentLevel = data.currentLevel;
             }
 
+            state.capitals = data.capitals === true;
+
             if (Array.isArray(data.unlockedLevels) && data.unlockedLevels.length === app.config.levels.length) {
                 state.unlockedLevels = data.unlockedLevels.map(Boolean);
                 state.unlockedLevels[0] = true;
@@ -109,6 +112,7 @@
     function saveProgress(state) {
         localStorage.setItem(profileStorageKey(getActiveProfile()), JSON.stringify({
             currentLevel: state.currentLevel,
+            capitals: state.capitals,
             unlockedLevels: state.unlockedLevels,
             achievements: state.achievements,
             attempts: state.attempts

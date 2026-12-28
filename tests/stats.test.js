@@ -72,3 +72,12 @@ describe('getTrend', () => {
         ]), 'up');
     });
 });
+
+describe('attemptsForMode', () => {
+    it('separates modes and treats old attempts as normal mode', () => {
+        const { attemptsForMode } = createEnv().window.MousePracticeApp.stats;
+        const old = { speed: 1 }, normal = { speed: 2, capitals: false }, capitals = { speed: 3, capitals: true };
+        assert.deepStrictEqual(attemptsForMode([old, normal, capitals], false), [old, normal]);
+        assert.deepStrictEqual(attemptsForMode([old, normal, capitals], true), [capitals]);
+    });
+});

@@ -6,7 +6,7 @@ Live at **https://dinotypen.nl**.
 
 ## Features
 
-- **48 levels in 16 groups**, each group introducing new keys: the home row first, then the top and bottom rows, then Shift, `, .` and `: ! ?`. Exercises switch to real Dutch words (`data/words.js`) once enough words fit the keys learned so far.
+- **48 levels in 16 groups**, each group introducing new keys: the home row first, then the top and bottom rows, then Shift, `, .` and `: ! ?`. Exercises switch to real Dutch words (`data/words.js`) once enough words fit the keys learned so far. Every level also has a capitals version, switched on above the level list.
 - **Three variants per group:** `a` puts a new key in every block, `b` in about 70% of blocks, and `c` draws at random from every key learned so far.
 - **On-screen keyboard** that highlights the next key.
 - **Dino collection:** 171 dinosaurs (common, rare, epic, legendary). Finishing an exercise with at least 70% accuracy unlocks the next one. Each dino has an info card, and its "Extra" tab unlocks after a 4-line bonus exercise.

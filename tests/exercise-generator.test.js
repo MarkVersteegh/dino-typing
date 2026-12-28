@@ -89,6 +89,30 @@ describe('exercise-generator', () => {
         assert.ok(foundUpper, 'no uppercase found in 20 runs of Shift levels');
     });
 
+    it('capitals mode puts at most one capital per block, mostly in front, on every level', () => {
+        for (const base of levels) {
+            const level = app.exerciseGenerator.levelForMode(base, true);
+            const allowed = allowedChars(level);
+            const blocks = [];
+            for (let run = 0; run < 40; run++) {
+                blocks.push(...generate(level, config).flatMap(line => line.trim().split(' ')));
+            }
+            const withCapital = blocks.filter(b => /[A-Z]/.test(b));
+            const inFront = withCapital.filter(b => /^[A-Z]/.test(b));
+            assert.ok(blocks.every(b => [...b].every(c => allowed.has(c))), `invalid char in ${level.name}`);
+            assert.ok(withCapital.every(b => b.match(/[A-Z]/g).length === 1), `multiple capitals in ${level.name}`);
+            assert.ok(withCapital.length > blocks.length * 0.5, `too few capitals in ${level.name}`);
+            assert.ok(inFront.length > withCapital.length * 0.65, `too few leading capitals in ${level.name}`);
+        }
+    });
+
+    it('normal mode has no capitals before the Shift levels', () => {
+        for (const base of levels.filter(l => !l.letters.includes('Shift'))) {
+            const level = app.exerciseGenerator.levelForMode(base, false);
+            assert.ok(generate(level, config).every(line => !/[A-Z]/.test(line)));
+        }
+    });
+
     it('punctuation levels produce punctuation', () => {
         const punctLevels = levels.filter(l =>
             l.letters.includes(',') || l.letters.includes('.'));

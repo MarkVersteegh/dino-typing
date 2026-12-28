@@ -1785,6 +1785,11 @@ button.bird-card:hover {
 }
 .profile-option-active .profile-check { visibility: visible; }
 
+.capitals-mode {
+    margin-bottom: 16px;
+}
+
+.capitals-mode,
 .pz-difficulty {
     display: flex;
     justify-content: center;
@@ -1792,6 +1797,7 @@ button.bird-card:hover {
     flex-wrap: wrap;
 }
 
+.capitals-mode-button,
 .pz-difficulty-button {
     padding: 6px 14px;
     border: 2px solid var(--primary-color);
@@ -1801,10 +1807,12 @@ button.bird-card:hover {
     font-size: 14px;
 }
 
+.capitals-mode-button:hover,
 .pz-difficulty-button:hover {
     background: var(--bg-highlight);
 }
 
+.capitals-mode-button.active,
 .pz-difficulty-button.active {
     background: var(--primary-color);
     color: var(--bg-white);

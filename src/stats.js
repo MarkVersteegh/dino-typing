@@ -134,6 +134,10 @@
             </svg>`;
     }
 
+    function attemptsForMode(attempts, capitals) {
+        return attempts.filter(a => Boolean(a.capitals) === Boolean(capitals));
+    }
+
     function getTrend(levelIndex, attempts) {
         const lvl = attempts.filter(a => a.level === levelIndex);
         if (lvl.length < 2) return null;
@@ -145,8 +149,8 @@
 
     function createStats(elements, state) {
         function updateDisplay() {
-            const attempts = state.attempts || [];
-            const levels = app.config.levels;
+            const attempts = attemptsForMode(state.attempts || [], state.capitals);
+            const levels = app.config.levels.map(l => app.exerciseGenerator.levelForMode(l, state.capitals));
 
             if (attempts.length === 0) {
                 elements.statsGrid.innerHTML = '<p class="stats-empty">Nog geen pogingen geregistreerd.</p>';
@@ -199,5 +203,5 @@
         return { updateDisplay, calcScore };
     }
 
-    app.stats = { createStats, calcScore, getTrend, formatDate };
+    app.stats = { createStats, calcScore, getTrend, attemptsForMode, formatDate };
 })();

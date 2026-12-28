@@ -15,7 +15,7 @@
         let extraCompleteCallback = null;
 
         function currentLevel() {
-            return app.config.levels[state.currentLevel];
+            return app.exerciseGenerator.levelForMode(app.config.levels[state.currentLevel], state.capitals);
         }
 
         function generateExercise(lineCount) {
@@ -112,7 +112,7 @@
             elements.progressBar.style.width = Math.min((typedText.length / exerciseText.length) * 100, 100) + '%';
 
             if (elements.speedTrend) {
-                const trend = app.stats.getTrend(state.currentLevel, state.attempts || []);
+                const trend = app.stats.getTrend(state.currentLevel, app.stats.attemptsForMode(state.attempts || [], state.capitals));
                 elements.speedTrend.textContent = trend === 'up' ? '▲' : trend === 'down' ? '▼' : '';
                 elements.speedTrend.className = trend ? `trend-${trend}` : '';
             }
@@ -142,7 +142,8 @@
 
         function updateLevelsDisplay() {
             elements.levelsGrid.innerHTML = '';
-            app.config.levels.forEach((level, index) => {
+            app.config.levels.forEach((baseLevel, index) => {
+                const level = app.exerciseGenerator.levelForMode(baseLevel, state.capitals);
                 const btn = document.createElement('button');
                 btn.textContent = level.name;
                 btn.className = 'level-button';
@@ -188,7 +189,7 @@
             }
 
             if (recordAttempt && stats) {
-                recordAttempt({ ts: new Date().toISOString(), level: state.currentLevel, speed: stats.charsPerMinute, accuracy: stats.accuracy });
+                recordAttempt({ ts: new Date().toISOString(), level: state.currentLevel, speed: stats.charsPerMinute, accuracy: stats.accuracy, capitals: state.capitals });
             }
 
             const score = stats ? app.stats.calcScore(stats.charsPerMinute, stats.accuracy) : null;
@@ -264,6 +265,20 @@
             if (onLevelChange) onLevelChange();
         }
 
+        function updateCapitalsMode() {
+            elements.capitalsMode.querySelectorAll('button').forEach(btn => {
+                const active = (btn.dataset.capitals === 'true') === state.capitals;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', active);
+            });
+        }
+
+        function selectCapitalsMode(capitals) {
+            state.capitals = capitals;
+            updateCapitalsMode();
+            selectLevel(state.currentLevel);
+        }
+
         function handleInput(event) {
             if (event.target.value.endsWith('zxcvasdf')) {
                 if (!startTime) startTime = Date.now();
@@ -292,6 +307,7 @@
         }
 
         function init() {
+            updateCapitalsMode();
             updateLevelInfo();
             updateLevelsDisplay();
             newExercise();
@@ -299,6 +315,9 @@
         }
 
         elements.textInput.addEventListener('input', handleInput);
+        elements.capitalsMode.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => selectCapitalsMode(btn.dataset.capitals === 'true'));
+        });
         elements.displayContainer.addEventListener('click', () => elements.textInput.focus());
 
         return { init, resetExercise, newExercise, startExtraExercise, updateLevelsDisplay };
